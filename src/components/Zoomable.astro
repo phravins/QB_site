@@ -1,0 +1,48 @@
+---
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { Icon } from "astro-icon/components";
+
+/**
+ * Wraps a screenshot in a button that opens it at full size in the image
+ * viewer (ImageViewer.astro). Screenshots that share a group can be stepped
+ * through with the arrows. Pass the classes the screenshot's frame needs.
+ */
+interface Props {
+  src: ImageMetadata;
+  /** A dark-theme version, shown instead while the site is dark. */
+  srcDark?: ImageMetadata;
+  caption: string;
+  group: string;
+  class?: string;
+}
+
+const { src, srcDark, caption, group, class: className } = Astro.props;
+
+// The viewer shows the whole screenshot at its own size, sharp enough to read.
+const full = (image: ImageMetadata) => getImage({ src: image, width: image.width, format: "webp", quality: 90 });
+const light = await full(src);
+const dark = srcDark ? await full(srcDark) : undefined;
+---
+
+<button
+  type="button"
+  class:list={["group relative block cursor-zoom-in text-left", className]}
+  data-zoom={group}
+  data-full={light.src}
+  data-full-dark={dark?.src}
+  data-width={src.width}
+  data-height={src.height}
+  data-caption={caption}
+  aria-haspopup="dialog"
+  aria-label={`View larger: ${caption}`}
+>
+  <slot />
+  <span
+    class="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/75 px-3 py-1.5 text-xs font-medium text-white opacity-0 backdrop-blur transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 max-md:bottom-2 max-md:left-2 max-md:px-2 max-md:py-1 [@media(hover:none)]:opacity-100"
+    aria-hidden="true"
+  >
+    <Icon name="heroicons:magnifying-glass-plus" class="size-4" />
+    View larger
+  </span>
+</button>

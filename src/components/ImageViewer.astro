@@ -1,0 +1,133 @@
+---
+import { Icon } from "astro-icon/components";
+
+/**
+ * One full-screen viewer for every screenshot wrapped in Zoomable.astro.
+ * Esc, the close button or a click outside the picture closes it; the arrow
+ * buttons and the Left and Right keys step through the screenshot's group.
+ */
+const control =
+  "inline-flex cursor-pointer items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20";
+---
+
+<dialog
+  id="image-viewer"
+  class="m-0 h-full max-h-none w-full max-w-none bg-transparent p-0 text-white backdrop:bg-black/90"
+  aria-label="Screenshot viewer"
+>
+  <div class="grid h-full grid-rows-[auto_minmax(0,1fr)_auto] gap-3 p-3 sm:gap-4 sm:p-6" data-viewer-frame>
+    <div class="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3">
+      <p class="text-sm text-white/70 tabular-nums" data-viewer-count></p>
+      <div class="flex items-center gap-2">
+        <a class:list={[control, "h-10 gap-1.5 px-4 text-sm font-medium"]} target="_blank" rel="noopener" data-viewer-open>
+          <Icon name="heroicons:arrow-top-right-on-square" class="size-4" aria-hidden="true" />
+          Open full size<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <button type="button" class:list={[control, "size-10"]} aria-label="Close" autofocus data-viewer-close>
+          <Icon name="heroicons:x-mark" class="size-5" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+
+    <div class="relative flex min-h-0 items-center justify-center">
+      <img class="viewer-image h-auto max-h-full w-auto max-w-full rounded-xl object-contain shadow-[0_24px_80px_rgb(0_0_0/0.6)]" alt="" decoding="async" data-viewer-img />
+      <button
+        type="button"
+        class:list={[control, "absolute top-1/2 left-0 size-11 -translate-y-1/2 bg-black/60 sm:left-2"]}
+        aria-label="Previous screenshot"
+        data-viewer-prev
+      >
+        <Icon name="heroicons:chevron-left" class="size-5" aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        class:list={[control, "absolute top-1/2 right-0 size-11 -translate-y-1/2 bg-black/60 sm:right-2"]}
+        aria-label="Next screenshot"
+        data-viewer-next
+      >
+        <Icon name="heroicons:chevron-right" class="size-5" aria-hidden="true" />
+      </button>
+    </div>
+
+    <p class="mx-auto max-w-[80ch] text-center text-sm text-pretty text-white/80" data-viewer-caption></p>
+  </div>
+</dialog>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    dialog[open] .viewer-image {
+      animation: viewer-in 0.25s var(--ease-out-quad, ease-out);
+    }
+  }
+
+  @keyframes viewer-in {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+</style>
+
+<script>
+  const viewer = document.getElementById("image-viewer") as HTMLDialogElement | null;
+  const image = viewer?.querySelector<HTMLImageElement>("[data-viewer-img]");
+  const caption = viewer?.querySelector<HTMLElement>("[data-viewer-caption]");
+  const count = viewer?.querySelector<HTMLElement>("[data-viewer-count]");
+  const openLink = viewer?.querySelector<HTMLAnchorElement>("[data-viewer-open]");
+  const prev = viewer?.querySelector<HTMLButtonElement>("[data-viewer-prev]");
+  const next = viewer?.querySelector<HTMLButtonElement>("[data-viewer-next]");
+
+  let items: HTMLElement[] = [];
+  let index = 0;
+  let opener: HTMLElement | null = null;
+
+  function show(at: number) {
+    if (!image || items.length === 0) return;
+    index = (at + items.length) % items.length;
+    const item = items[index];
+    const dark = document.documentElement.dataset.theme === "dark";
+    const src = (dark && item.dataset.fullDark) || item.dataset.full || "";
+    image.src = src;
+    image.alt = item.dataset.caption ?? "";
+    image.width = Number(item.dataset.width) || 1440;
+    image.height = Number(item.dataset.height) || 900;
+    if (caption) caption.textContent = item.dataset.caption ?? "";
+    if (openLink) openLink.href = src;
+    const many = items.length > 1;
+    if (count) count.textContent = many ? `${index + 1} of ${items.length}` : "";
+    if (prev) prev.hidden = !many;
+    if (next) next.hidden = !many;
+  }
+
+  document.addEventListener("click", (event) => {
+    const trigger = (event.target as Element | null)?.closest<HTMLElement>("[data-zoom]");
+    if (!trigger || !viewer) return;
+    items = [...document.querySelectorAll<HTMLElement>(`[data-zoom="${CSS.escape(trigger.dataset.zoom ?? "")}"]`)];
+    opener = trigger;
+    show(items.indexOf(trigger));
+    viewer.showModal();
+  });
+
+  prev?.addEventListener("click", () => show(index - 1));
+  next?.addEventListener("click", () => show(index + 1));
+  viewer?.querySelector("[data-viewer-close]")?.addEventListener("click", () => viewer.close());
+
+  viewer?.addEventListener("keydown", (event) => {
+    if (items.length < 2) return;
+    if (event.key === "ArrowRight") show(index + 1);
+    else if (event.key === "ArrowLeft") show(index - 1);
+    else return;
+    event.preventDefault();
+  });
+
+  // A click anywhere but the picture and the controls closes it.
+  viewer?.addEventListener("click", (event) => {
+    if ((event.target as Element).closest("img, button, a")) return;
+    viewer.close();
+  });
+
+  viewer?.addEventListener("close", () => {
+    opener?.focus();
+    opener = null;
+  });
+</script>

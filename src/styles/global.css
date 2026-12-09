@@ -161,6 +161,11 @@
     background: rgb(8 8 8 / 0.72);
     backdrop-filter: blur(6px);
   }
+
+  /* The page behind an open dialog (the demo, the screenshot viewer) stays still. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
 }
 
 /* ---- Type scale ---------------------------------------------------------- */

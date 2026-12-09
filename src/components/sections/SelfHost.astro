@@ -14,21 +14,29 @@ import { installOptions, links } from "../../data/site";
       No plans, no seats, no per-invoice fees. Choose how you want to run it, and that's the whole bill.
     </SectionHeading>
 
-    <ul class="mx-auto grid w-full max-w-[480px] grid-cols-1 gap-4 lg:max-w-none lg:grid-cols-3 lg:items-start">
+    <!--
+      The recommended plan sits in a dark frame with its label on top. The other two start
+      lower and end higher by the same amounts, so the three white cards line up.
+    -->
+    <ul class="mx-auto grid w-full max-w-[480px] grid-cols-1 gap-4 lg:max-w-none lg:grid-cols-3">
       {
         installOptions.map((option, n) => (
           <li
-            class:list={[option.recommended ? "rounded-[32px] bg-[#2c2f32] pt-[18px] dark:bg-line-strong" : "lg:mt-[18px]"]}
+            class:list={[
+              "flex flex-col",
+              option.recommended ? "rounded-[32px] bg-[#2c2f32] p-1.5 pt-0 dark:bg-line-strong" : "lg:mt-10 lg:mb-1.5",
+            ]}
             data-reveal
             style={`--reveal-delay: ${n * 100}ms`}
           >
-            <div class="flex h-full flex-col rounded-[32px] bg-panel px-6 py-8 shadow-card">
-              <p class="mb-16 flex items-center justify-between gap-3 text-base font-medium text-muted max-sm:mb-8">
-                {option.name}
-                {option.recommended && (
-                  <span class="rounded-full bg-raised px-2.5 py-0.5 text-[13px] font-medium text-ink">Recommended</span>
-                )}
+            {option.recommended && (
+              <p class="flex h-10 items-center justify-center gap-1.5 text-sm font-medium text-white">
+                <Icon name="heroicons:sparkles" class="size-4" aria-hidden="true" />
+                Recommended
               </p>
+            )}
+            <div class:list={["flex flex-1 flex-col bg-panel px-6 py-8 shadow-card", option.recommended ? "rounded-[26px]" : "rounded-[32px]"]}>
+              <p class="mb-6 text-base font-medium text-muted">{option.name}</p>
               <h3 class="text-[20px] leading-7 font-medium tracking-[-0.7px] text-ink max-sm:text-base">{option.tagline}</h3>
               <p class="mt-2 flex items-baseline gap-1.5">
                 <span class="text-[40px] leading-[48px] font-medium text-ink">₹0</span>

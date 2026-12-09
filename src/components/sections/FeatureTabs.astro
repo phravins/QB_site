@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import SectionHeading from "../SectionHeading.astro";
 import RingIcon from "../RingIcon.astro";
+import Zoomable from "../Zoomable.astro";
 import { featureTabs, type ScreenshotKey } from "../../data/site";
 
 import invoice from "../../assets/screenshots/invoice.png";
@@ -74,17 +75,22 @@ const sizes = ({ w }: { w: number }) => `(min-width: 992px) ${Math.round((1440 /
               class="tab-panel rounded-3xl bg-panel p-10 shadow-pane max-md:p-4"
               hidden={n !== 0}
             >
-              <div class="relative aspect-[545/420] overflow-hidden rounded-xl shadow-shot">
+              <Zoomable
+                src={shots[tab.shot].src}
+                caption={tab.alt}
+                group="features"
+                class="aspect-[545/420] w-full overflow-hidden rounded-xl shadow-shot"
+              >
                 <Image
                   src={shots[tab.shot].src}
-                  alt={tab.alt}
+                  alt=""
                   widths={[800, 1100, 1440]}
                   sizes={sizes(shots[tab.shot])}
                   loading="lazy"
                   class="absolute top-0 left-0 h-auto max-w-none"
                   style={crop(shots[tab.shot])}
                 />
-              </div>
+              </Zoomable>
             </div>
           ))
         }

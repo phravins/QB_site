@@ -10,18 +10,40 @@ const stack = [
   { icon: "simple-icons:postgresql", label: "PostgreSQL" },
 ];
 
-// A loose cloud of faces: left and top as percentages of the cloud, size in px.
-const spots = [
-  { x: 38, y: 34, s: 104 },
-  { x: 8, y: 14, s: 72 },
-  { x: 70, y: 6, s: 80 },
-  { x: 78, y: 52, s: 68 },
-  { x: 4, y: 62, s: 64 },
-  { x: 24, y: 78, s: 76 },
-  { x: 58, y: 78, s: 60 },
-  { x: 40, y: 2, s: 56 },
-  { x: 88, y: 28, s: 52 },
+// Top contributors as a pyramid: 1st alone and largest, then 2nd–3rd, 4th–6th and the rest,
+// each row smaller. `basis` sets how many share a row; `size` is the photo in px.
+const stages = [
+  { size: 120, basis: "basis-full", name: "text-base" },
+  { size: 88, basis: "basis-1/2", name: "text-sm" },
+  { size: 68, basis: "basis-1/3", name: "text-sm" },
+  { size: 56, basis: "basis-1/3", name: "text-xs" },
 ];
+const stageFor = (index: number) => stages[index === 0 ? 0 : index < 3 ? 1 : index < 6 ? 2 : 3];
+
+// Gold, silver and bronze for the podium; a plain chip after that.
+const medals = [
+  "bg-[#fbbf24] text-[#451a03]",
+  "bg-[#d4d4d8] text-[#18181b]",
+  "bg-[#e7a46b] text-[#431407]",
+];
+const plainRank = "bg-raised text-ink";
+
+const ordinal = (n: number) => {
+  const suffix = ["th", "st", "nd", "rd"];
+  const v = n % 100;
+  return `${n}${suffix[(v - 20) % 10] ?? suffix[v] ?? suffix[0]}`;
+};
+
+// The verified tick stays on the same line as the last part of a name, so a
+// long login breaks after its last hyphen rather than leaving the tick alone.
+const splitName = (login: string) => {
+  const cut = login.lastIndexOf("-") + 1;
+  return [login.slice(0, cut), login.slice(cut)];
+};
+
+// Most commits first; equal counts keep the order in site.ts.
+const ranked = [...contributors].sort((a, b) => b.commits - a.commits);
+const joinStage = stageFor(ranked.length);
 ---
 
 <section class="pb-20" aria-labelledby="community-title">
@@ -30,8 +52,8 @@ const spots = [
       <Eyebrow>Join us</Eyebrow>
       <h2 id="community-title" class="t-h3 text-balance">Built in the open, with you.</h2>
       <p class="t-lead t-lead-soft max-w-[50ch] text-pretty">
-        QuantumBilling is a community project under OSWORKS and part of Winter of Code Social 2026. Star it, fork it, request a
-        feature, report a bug or a security issue, improve the docs or help us test. Every contribution is welcome.
+        QuantumBilling is a community project under OSWORKS. Star it, fork it, request a feature, report a bug or a security
+        issue, improve the docs or help us test. Every contribution is welcome.
       </p>
       <div class="mt-5 flex flex-wrap justify-center gap-6 max-md:gap-3">
         <Button href={links.repo} icon="simple-icons:github">Star on GitHub</Button>
@@ -54,46 +76,73 @@ const spots = [
       </p>
     </div>
 
-    <!-- The people who build it -->
-    <ul class="relative mx-auto aspect-[10/9] w-full max-w-[440px]" aria-label="Contributors" data-reveal="right">
-      {
-        contributors.map((person, n) => {
-          const spot = spots[n % spots.length];
-          return (
-            <li class="absolute" style={`left: ${spot.x}%; top: ${spot.y}%; width: ${(spot.s / 440) * 100}%`}>
-              <a
-                href={`https://github.com/${person.login}`}
-                target="_blank"
-                rel="noopener"
-                class="block rounded-full shadow-ring transition-transform duration-200 hover:-translate-y-1 hover:scale-105"
-                title={person.login}
-              >
-                <img
-                  src={person.avatar}
-                  alt={`${person.login} on GitHub`}
-                  width="96"
-                  height="96"
-                  loading="lazy"
-                  decoding="async"
-                  referrerpolicy="no-referrer"
-                  class="aspect-square w-full rounded-full border-4 border-panel bg-raised"
-                />
-              </a>
-            </li>
-          );
-        })
-      }
-      <li class="absolute" style="left: 76%; top: 80%; width: 16%">
-        <a
-          href={links.levelOneIssues}
-          target="_blank"
-          rel="noopener"
-          class="flex aspect-square w-full items-center justify-center rounded-full border-2 border-dashed border-line-strong bg-page text-sm font-medium text-muted transition-colors hover:border-ink hover:text-strong"
-          title="Pick a level-1 issue"
-        >
-          You?<span class="sr-only"> Pick a level-1 issue (opens in a new tab)</span>
-        </a>
-      </li>
-    </ul>
+    <!-- The people who build it, ranked by commits -->
+    <div class="mx-auto flex w-full max-w-[440px] flex-col items-center gap-8" data-reveal="right">
+      <div class="flex flex-col items-center gap-1 text-center">
+        <h3 id="top-contributors" class="t-tab-title">Top contributors</h3>
+        <p class="text-sm text-muted">Ranked by commits to QuantumBilling on GitHub.</p>
+      </div>
+      <ol class="flex w-full flex-wrap justify-center gap-y-8" aria-labelledby="top-contributors">
+        {
+          ranked.map((person, index) => {
+            const stage = stageFor(index);
+            return (
+              <li class:list={["flex min-w-0 justify-center px-1", stage.basis]}>
+                <a
+                  href={`https://github.com/${person.login}`}
+                  target="_blank"
+                  rel="noopener"
+                  class="group flex min-w-0 max-w-full flex-col items-center text-center"
+                >
+                  <span class="relative block shrink-0 transition-transform duration-200 group-hover:-translate-y-1" style={`width: ${stage.size}px`}>
+                    <img
+                      src={person.avatar}
+                      alt=""
+                      width={stage.size}
+                      height={stage.size}
+                      loading="lazy"
+                      decoding="async"
+                      referrerpolicy="no-referrer"
+                      class="aspect-square w-full rounded-full border-4 border-panel bg-raised shadow-ring"
+                    />
+                    <span
+                      class:list={[
+                        "absolute -bottom-2.5 left-1/2 -translate-x-1/2 rounded-full px-2 py-0.5 text-xs leading-4 font-semibold ring-2 ring-page",
+                        medals[index] ?? plainRank,
+                      ]}
+                    >
+                      {ordinal(index + 1)}
+                    </span>
+                  </span>
+                  <span class:list={["mt-4 max-w-full leading-tight font-medium break-words text-strong", stage.name]}>
+                    {splitName(person.login)[0]}<span class="whitespace-nowrap">{splitName(person.login)[1]}<span class="relative ml-1 inline-grid size-[1.15em] place-items-center align-[-0.2em]" aria-hidden="true">
+                        <span class="absolute inset-[24%] rounded-full bg-white" />
+                        <Icon name="heroicons:check-badge-20-solid" class="relative size-full text-tone-blue" />
+                      </span></span>
+                  </span>
+                  <span class="text-xs text-muted">
+                    {person.commits} {person.commits === 1 ? "commit" : "commits"}
+                  </span>
+                  <span class="sr-only">, verified contributor (opens in a new tab)</span>
+                </a>
+              </li>
+            );
+          })
+        }
+        <li class:list={["flex justify-center px-1", joinStage.basis]}>
+          <a href={links.levelOneIssues} target="_blank" rel="noopener" class="group flex flex-col items-center text-center">
+            <span
+              class="flex aspect-square items-center justify-center rounded-full border-2 border-dashed border-line-strong bg-page text-sm font-medium text-muted transition-colors group-hover:border-ink group-hover:text-strong"
+              style={`width: ${joinStage.size}px`}
+            >
+              You?
+            </span>
+            <span class="mt-4 text-xs font-medium text-strong">Your name here</span>
+            <span class="text-xs text-muted">Pick a first issue</span>
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+        </li>
+      </ol>
+    </div>
   </div>
 </section>

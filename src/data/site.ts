@@ -63,7 +63,6 @@ export const links = {
   codeOfConductFile: `${blob}/CODE_OF_CONDUCT.md`,
   accessibilityFile: `${blob}/ACCESSIBILITY.md`,
   siteRepo: "https://github.com/phravins/QB_site",
-  wocs: "https://woc.codesocial.tech",
   osworks: "https://osworks.in",
   // Code of Conduct sources
   covenant: "https://www.contributor-covenant.org/version/2/1/code_of_conduct.html",
@@ -151,7 +150,7 @@ export const reasons = [
     icon: "heroicons:user-group",
     tone: "orange",
     title: "Built by a community",
-    body: "A community project under OSWORKS and part of Winter of Code Social 2026. Your ideas and bug reports shape what comes next.",
+    body: "A community project under OSWORKS, built in the open. Your ideas and bug reports shape what comes next.",
   },
 ] as const;
 
@@ -298,18 +297,21 @@ export const faqs = [
 
 /* ---- Community ----------------------------------------------------------- */
 
-const avatar = (id: number) => `https://avatars.githubusercontent.com/u/${id}?s=96&v=4`;
+const avatar = (id: number) => `https://avatars.githubusercontent.com/u/${id}?s=240&v=4`;
 
+/*
+ * Top contributors to the app, with their commit counts on GitHub as of 9 December 2026.
+ * The maintainer and automated or AI accounts are left out. The Community section ranks
+ * them by commits; people with the same count keep the order they have here.
+ */
 export const contributors = [
-  { login: "phravins", avatar: avatar(164343676) },
-  { login: "WiseShrestha", avatar: avatar(84148379) },
-  { login: "priyanshiy1312-ui", avatar: avatar(285353667) },
-  { login: "Trunal2005", avatar: avatar(183263614) },
-  { login: "Nandaninaulaa", avatar: avatar(159722679) },
-  { login: "bhav-17", avatar: avatar(81704124) },
-  { login: "jerittajancy08-eng", avatar: avatar(228553216) },
-  { login: "CoderSoham345", avatar: avatar(184341131) },
-  { login: "agenticsymphony-tech", avatar: avatar(326739730) },
+  { login: "WiseShrestha", avatar: avatar(84148379), commits: 22 },
+  { login: "priyanshiy1312-ui", avatar: avatar(285353667), commits: 5 },
+  { login: "Trunal2005", avatar: avatar(183263614), commits: 3 },
+  { login: "Nandaninaulaa", avatar: avatar(159722679), commits: 2 },
+  { login: "bhav-17", avatar: avatar(81704124), commits: 1 },
+  { login: "jerittajancy08-eng", avatar: avatar(228553216), commits: 1 },
+  { login: "CoderSoham345", avatar: avatar(184341131), commits: 1 },
 ] as const;
 
 /* ---- Contributing -------------------------------------------------------- */

@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import SectionHeading from "../SectionHeading.astro";
 import Button from "../Button.astro";
+import Zoomable from "../Zoomable.astro";
 import { links } from "../../data/site";
 import dashboard from "../../assets/screenshots/dashboard.png";
 import dashboardDark from "../../assets/screenshots/dashboard-dark.png";
@@ -9,6 +10,9 @@ import invoices from "../../assets/screenshots/invoices.png";
 
 const widths = [480, 800, 1100, 1440];
 const sizes = "(min-width: 1600px) 780px, 50vw";
+const dashboardAlt =
+  "The QuantumBilling dashboard: invoices issued, tax liability, receivables, GST by month, invoices by status, top clients and the compliance calendar";
+const invoicesAlt = "The invoices list, with each invoice's client, dates, total and status";
 ---
 
 <section class="relative isolate section-y-sm" aria-labelledby="deal-title">
@@ -25,16 +29,27 @@ const sizes = "(min-width: 1600px) 780px, 50vw";
       </SectionHeading>
     </div>
 
-    <!-- Two screenshots, the second over the first -->
+    <!-- Two screenshots, the second over the first. Either opens full size in the viewer. -->
     <div class="wrap-wide">
       <div class="flex items-start justify-center" data-reveal="fade">
-        <div class="relative mt-[14px] w-[49.6%] overflow-hidden rounded-2xl shadow-image max-md:rounded-lg">
-          <Image src={dashboardDark} alt="The QuantumBilling dashboard: invoices issued, tax liability, receivables, GST by month, invoices by status, top clients and the compliance calendar" widths={widths} sizes={sizes} loading="lazy" class="hidden h-auto w-full dark:block" />
-          <Image src={dashboard} alt="The QuantumBilling dashboard: invoices issued, tax liability, receivables, GST by month, invoices by status, top clients and the compliance calendar" widths={widths} sizes={sizes} loading="lazy" class="block h-auto w-full dark:hidden" />
-        </div>
-        <div class="relative z-10 -ml-[5.6%] w-[49.6%] overflow-hidden rounded-2xl shadow-image max-md:rounded-lg">
-          <Image src={invoices} alt="The invoices list, with each invoice's client, dates, total and status" widths={widths} sizes={sizes} loading="lazy" class="block h-auto w-full" />
-        </div>
+        <Zoomable
+          src={dashboard}
+          srcDark={dashboardDark}
+          caption={dashboardAlt}
+          group="dashboard"
+          class="mt-[14px] w-[49.6%] overflow-hidden rounded-2xl shadow-image max-md:rounded-lg"
+        >
+          <Image src={dashboardDark} alt="" widths={widths} sizes={sizes} loading="lazy" class="hidden h-auto w-full dark:block" />
+          <Image src={dashboard} alt="" widths={widths} sizes={sizes} loading="lazy" class="block h-auto w-full dark:hidden" />
+        </Zoomable>
+        <Zoomable
+          src={invoices}
+          caption={invoicesAlt}
+          group="dashboard"
+          class="z-10 -ml-[5.6%] w-[49.6%] overflow-hidden rounded-2xl shadow-image max-md:rounded-lg"
+        >
+          <Image src={invoices} alt="" widths={widths} sizes={sizes} loading="lazy" class="block h-auto w-full" />
+        </Zoomable>
       </div>
     </div>
   </div>

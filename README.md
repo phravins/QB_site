@@ -59,7 +59,7 @@ public/
 ### Changing content
 
 - **Text, links and lists** are almost all in [`src/data/site.ts`](src/data/site.ts). A link changed there changes everywhere it is used.
-- **Contributors** shown in the "Join us" section are a static list in `site.ts`. Add a person with their GitHub login and avatar URL.
+- **Top contributors** in the "Join us" section come from a static list in `site.ts`: GitHub login, avatar URL and commit count. The section ranks them by commits, largest photo first. To refresh the counts, run `gh api repos/phravins/QuantumBilling/contributors --jq '.[] | "\(.login) \(.contributions)"'` and update the list, leaving out the maintainer and automated or AI accounts.
 - **Screenshots** come from the main repository's `docs/assets/screenshots/`. Replace a PNG in `src/assets/screenshots/` with the same name and rebuild.
 - **Colours** for both themes are the `--qb-*` variables at the top of [`src/styles/global.css`](src/styles/global.css). Components use the semantic names (`bg-page`, `text-muted`, `border-line`, ...), so a change there reaches every section.
 - **Type** uses a small set of classes in `global.css` (`t-h1`, `t-h2`, `t-h3`, `t-h4`, `t-lead`, `t-eyebrow`, `t-letter`, `t-card-title`, `t-tab-title`, ...). Each class carries its own sizes for every screen width, so sections only pick a class.

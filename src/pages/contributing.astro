@@ -25,7 +25,7 @@ mix sobelow --config              # reads .sobelow-conf`;
   eyebrow="Join in!"
   title="Contributing"
   lead="Every contribution is welcome. Star it, fork it, request a feature, report a bug or a security issue, improve the docs, help us test, or write code. Here is how to start."
-  description="Every way to contribute to QuantumBilling: stars, forks, feature requests, bug and security reports, documentation, testing and code. Plus Winter of Code Social 2026."
+  description="Every way to contribute to QuantumBilling: stars, forks, feature requests, bug and security reports, documentation, testing and code."
 >
   <Fragment slot="actions">
     <Button href={links.levelOneIssues} icon="simple-icons:github">Find a first issue</Button>
@@ -119,20 +119,14 @@ mix sobelow --config              # reads .sobelow-conf`;
   <p>Start the subject with the kind of change, then say what it does. Use the body for the why.</p>
   <CodeBlock code={commits} label="Examples" />
 
-  <h2 id="winter-of-code">Winter of Code Social 2026</h2>
+  <h2 id="claiming-an-issue">Claiming an issue</h2>
   <p>
-    QuantumBilling is a project in <A href={links.wocs}>Winter of Code Social</A> 2026. If you are contributing through the programme, these steps apply on
-    top of the rest of this page.
+    Open issues are labelled <code>level 1</code>, <code>level 2</code> or <code>level 3</code> by difficulty. If this is your first contribution, start with
+    a <A href={links.levelOneIssues}>level 1 issue</A>.
   </p>
   <ol class="steps">
     <li>
-      <strong>Register</strong> at <A href={links.wocs}>woc.codesocial.tech</A> before your first pull request. Merged pull requests from contributors who
-      haven't registered don't earn points.
-    </li>
-    <li>
-      <strong>Claim an issue.</strong> Find one labelled <code>level 1</code>, <code>level 2</code> or <code>level 3</code>; start with a{" "}
-      <A href={links.levelOneIssues}>level 1 issue</A>. Comment to ask for it with a line on how you plan to solve it, and wait until a maintainer or mentor
-      assigns it to you.
+      <strong>Ask for it.</strong> Comment on the issue with a line on how you plan to solve it, and wait until a maintainer assigns it to you.
     </li>
     <li>
       <strong>Keep it moving.</strong> If there's no update from you for about a week, the issue may be given to someone else.
@@ -141,18 +135,6 @@ mix sobelow --config              # reads .sobelow-conf`;
       <strong>Open your pull request</strong> as described above, and run <code>mix precommit</code> first.
     </li>
   </ol>
-  <p>Maintainers and mentors add the labels. Each merged pull request gets the <code>wocs</code> label and one level:</p>
-  <TableCard label="Winter of Code Social points">
-    <thead>
-      <tr><th scope="col">Label</th><th scope="col">Points</th></tr>
-    </thead>
-    <tbody>
-      <tr><td><code>level 1</code></td><td>2</td></tr>
-      <tr><td><code>level 2</code></td><td>5</td></tr>
-      <tr><td><code>level 3</code></td><td>11</td></tr>
-    </tbody>
-  </TableCard>
-  <p>The maintainer or mentors decide the level, and it is final once the pull request is merged.</p>
 
   <h2 id="ai-policy">AI policy</h2>
   <p>AI tools are allowed, with these limits:</p>
@@ -162,7 +144,7 @@ mix sobelow --config              # reads .sobelow-conf`;
     <li><strong>You are responsible for correctness.</strong> Test it yourself, run <code>mix precommit</code>, and follow the rules on this page.</li>
     <li><strong>No bulk generated changes:</strong> large rewrites, mass reformatting, or pull requests that don't solve a real issue.</li>
   </ul>
-  <p>Pull requests that break this policy are closed, and repeated cases may be reported to the Winter of Code Social team.</p>
+  <p>Pull requests that break this policy are closed.</p>
 
   <h2 id="checks">Checks before review</h2>
   <p>

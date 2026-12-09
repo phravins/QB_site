@@ -1,0 +1,95 @@
+---
+import { Icon } from "astro-icon/components";
+
+/**
+ * The one-minute product tour in a native <dialog>. Any element with
+ * data-open-demo opens it. The video only downloads once it is opened.
+ */
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<dialog
+  id="demo-dialog"
+  class="m-auto w-[min(960px,calc(100vw-2rem))] overflow-visible bg-transparent p-0 text-ink backdrop:bg-black/70"
+  aria-labelledby="demo-title"
+>
+  <div class="overflow-hidden rounded-card border border-line bg-panel card-shadow">
+    <div class="flex items-center justify-between gap-4 border-b border-line px-5 py-3">
+      <h2 id="demo-title" class="text-sm font-medium">QuantumBilling in one minute</h2>
+      <button
+        type="button"
+        class="demo-close inline-flex size-9 items-center justify-center rounded-full text-muted transition hover:bg-raised hover:text-ink"
+        aria-label="Close the demo"
+      >
+        <Icon name="heroicons:x-mark" class="size-5" aria-hidden="true" />
+      </button>
+    </div>
+    <video
+      class="demo-video block aspect-video w-full bg-black"
+      controls
+      playsinline
+      muted
+      preload="none"
+      poster={`${base}/demo/demo-poster.webp`}
+      data-webm={`${base}/demo/quantumbilling-demo.webm`}
+      data-mp4={`${base}/demo/quantumbilling-demo.mp4`}
+    >
+      <p class="p-6 text-sm text-muted">
+        Your browser can't play this video. <a class="underline" href={`${base}/demo/quantumbilling-demo.mp4`}>Download it instead</a>.
+      </p>
+    </video>
+    <p class="px-5 py-3 text-xs text-subtle">
+      GST invoices, e-way bills, HSN search, filing deadlines and the dashboard. Shown with fictional demo data; nothing was filed.
+    </p>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById("demo-dialog") as HTMLDialogElement | null;
+  const video = dialog?.querySelector<HTMLVideoElement>(".demo-video");
+  let opener: HTMLElement | null = null;
+
+  function loadSources() {
+    if (!video || video.dataset.loaded) return;
+    for (const [type, key] of [["video/webm", "webm"], ["video/mp4", "mp4"]] as const) {
+      const source = document.createElement("source");
+      source.src = video.dataset[key] ?? "";
+      source.type = type;
+      video.prepend(source);
+    }
+    video.dataset.loaded = "true";
+    video.load();
+  }
+
+  function open(trigger: HTMLElement) {
+    if (!dialog) return;
+    opener = trigger;
+    loadSources();
+    dialog.showModal();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce) video?.play().catch(() => {});
+  }
+
+  function close() {
+    dialog?.close();
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-open-demo]").forEach((el) =>
+    el.addEventListener("click", (event) => {
+      event.preventDefault();
+      open(el);
+    }),
+  );
+
+  dialog?.querySelector(".demo-close")?.addEventListener("click", close);
+
+  // A click on the backdrop (the dialog itself, outside the card) closes it.
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog) close();
+  });
+
+  dialog?.addEventListener("close", () => {
+    video?.pause();
+    opener?.focus();
+  });
+</script>

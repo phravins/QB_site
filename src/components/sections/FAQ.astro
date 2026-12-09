@@ -1,0 +1,38 @@
+---
+import { Icon } from "astro-icon/components";
+import SectionHeading from "../SectionHeading.astro";
+import { faqs, links } from "../../data/site";
+---
+
+<section id="faq" class="py-24 sm:py-32" aria-labelledby="faq-title">
+  <div class="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+    <div class="lg:sticky lg:top-32 lg:self-start">
+      <SectionHeading id="faq-title" eyebrow="Questions?" title="Answers, before you ask." align="left">
+        Something else on your mind? Ask the community on{" "}
+        <a href={links.discord} target="_blank" rel="noopener" class="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink">
+          Discord<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        {" "}or open an{" "}
+        <a href={links.issues} target="_blank" rel="noopener" class="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink">
+          issue on GitHub<span class="sr-only"> (opens in a new tab)</span></a
+        >.
+      </SectionHeading>
+    </div>
+
+    <div class="divide-y divide-line border-y border-line" data-reveal>
+      {
+        faqs.map((faq, n) => (
+          <details class="faq group" open={n === 0}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-left text-base font-medium text-ink sm:text-lg [&::-webkit-details-marker]:hidden">
+              {faq.q}
+              <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-line text-muted transition-transform duration-300 group-open:rotate-45">
+                <Icon name="heroicons:plus" class="size-4" aria-hidden="true" />
+              </span>
+            </summary>
+            <p class="-mt-1 max-w-2xl pr-12 pb-6 text-[0.95rem] leading-relaxed text-muted">{faq.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+/* `dark:` follows the data-theme attribute that the head script sets, not the OS. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Semantic colours. Each one points at a --qb-* variable, so a whole subtree can
+ * switch palette by redefining the variables (see .theme-dark-island).
+ */
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-script: "Caveat", "Segoe Script", cursive;
+
+  --color-page: var(--qb-page);
+  --color-panel: var(--qb-panel);
+  --color-raised: var(--qb-raised);
+  --color-raised-2: var(--qb-raised-2);
+  --color-line: var(--qb-line);
+  --color-line-strong: var(--qb-line-strong);
+  --color-ink: var(--qb-ink);
+  --color-muted: var(--qb-muted);
+  --color-subtle: var(--qb-subtle);
+  --color-invert: var(--qb-invert);
+  --color-invert-ink: var(--qb-invert-ink);
+}
+
+@theme {
+  /* Taken from the app's dashboard chart: CGST + SGST blue, IGST violet. */
+  --color-brand-blue: #3b82f6;
+  --color-brand-violet: #8b5cf6;
+
+  --radius-card: 1.25rem;
+  --radius-panel: 2rem;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -10px, 0);
+    }
+  }
+}
+
+/* ---- Palettes ------------------------------------------------------------ */
+
+/* Dark is the default, so the page is dark even before the script runs. */
+:root,
+.theme-dark-island {
+  --qb-page: #09090b;
+  --qb-panel: #111113;
+  --qb-raised: #18181b;
+  --qb-raised-2: #202024;
+  --qb-line: #232327;
+  --qb-line-strong: #34343a;
+  --qb-ink: #f4f4f5;
+  --qb-muted: #a1a1aa;
+  --qb-subtle: #8b8b94;
+  --qb-invert: #f4f4f5;
+  --qb-invert-ink: #09090b;
+  --qb-grid: rgb(255 255 255 / 0.05);
+  --qb-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --qb-page: #fafafa;
+  --qb-panel: #ffffff;
+  --qb-raised: #f4f4f5;
+  --qb-raised-2: #ececee;
+  --qb-line: #e5e7eb;
+  --qb-line-strong: #d4d4d8;
+  --qb-ink: #111827;
+  --qb-muted: #4b5563;
+  --qb-subtle: #6b7280;
+  --qb-invert: #111827;
+  --qb-invert-ink: #ffffff;
+  --qb-grid: rgb(17 24 39 / 0.06);
+  --qb-shadow: 0 24px 60px -24px rgb(17 24 39 / 0.25);
+  color-scheme: light;
+}
+
+/* Panels that stay dark in both themes, like the "Why" panel and the footer. */
+.theme-dark-island {
+  color: var(--qb-ink);
+}
+
+/* ---- Base ---------------------------------------------------------------- */
+
+@layer base {
+  html {
+    background-color: var(--qb-page);
+    color: var(--qb-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgb(139 92 246 / 0.35);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-blue);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Native dialog backdrop for the demo video. */
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.72);
+    backdrop-filter: blur(6px);
+  }
+}
+
+/* ---- Effects ------------------------------------------------------------- */
+
+@layer components {
+  /* Square grid behind the hero, fading out from the centre. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, var(--qb-grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--qb-grid) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 75%);
+  }
+
+  /* Soft blue and violet light, as in the promo video. */
+  .glow {
+    background:
+      radial-gradient(40% 50% at 30% 55%, rgb(59 130 246 / 0.28), transparent 70%),
+      radial-gradient(40% 50% at 70% 45%, rgb(139 92 246 / 0.3), transparent 70%);
+    filter: blur(40px);
+  }
+
+  /* Text with a gentle blue-to-violet sweep. */
+  .text-gradient {
+    background: linear-gradient(100deg, var(--qb-ink) 20%, #a78bfa 55%, #60a5fa 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Open-letter words light up as the reader scrolls (letter.ts sets --lit). */
+  .letter-word {
+    opacity: clamp(0.18, calc(var(--lit, 9999) - var(--i)), 1);
+    transition: opacity 0.25s linear;
+  }
+}
+
+/* A utility, so it also works with variants such as aria-selected:. */
+@utility card-shadow {
+  box-shadow: var(--qb-shadow);
+}
+
+/* ---- Hero entrance (once, on load) --------------------------------------- */
+
+html.js .hero-in {
+  animation: hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- Scroll reveal (only when JavaScript is running) --------------------- */
+
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .letter-word {
+    opacity: 1;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

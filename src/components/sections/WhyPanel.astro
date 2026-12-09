@@ -1,0 +1,32 @@
+---
+import SectionHeading from "../SectionHeading.astro";
+import IconBubble from "../IconBubble.astro";
+import { reasons } from "../../data/site";
+---
+
+<section class="px-3 py-6 sm:px-6" aria-labelledby="why-title">
+  <!-- Stays dark in both themes, like a spotlight. -->
+  <div class="theme-dark-island relative isolate mx-auto max-w-7xl overflow-hidden rounded-panel border border-line bg-panel px-5 py-20 sm:px-10 sm:py-28 lg:px-16">
+    <div class="glow pointer-events-none absolute -top-40 left-1/2 -z-10 h-80 w-[60rem] max-w-full -translate-x-1/2 opacity-60" aria-hidden="true"></div>
+
+    <SectionHeading id="why-title" eyebrow="Why us?" title="Why QuantumBilling?">
+      Billing software for a small business shouldn't cost a fortune, or keep your records somewhere you can't see.
+    </SectionHeading>
+
+    <ul class="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-2 sm:gap-5">
+      {
+        reasons.map((reason, n) => (
+          <li
+            class="rounded-card border border-line bg-raised/70 p-7 transition-colors duration-300 hover:border-line-strong sm:p-8"
+            data-reveal
+            style={`--reveal-delay: ${(n % 2) * 90}ms`}
+          >
+            <IconBubble icon={reason.icon} tone={reason.tone} />
+            <h3 class="mt-6 text-lg font-medium tracking-tight text-ink">{reason.title}</h3>
+            <p class="mt-2 text-[0.95rem] leading-relaxed text-muted">{reason.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

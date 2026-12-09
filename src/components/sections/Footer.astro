@@ -1,0 +1,81 @@
+---
+import { Icon } from "astro-icon/components";
+import Logo from "../Logo.astro";
+import { footerLinks, links, site } from "../../data/site";
+import osworksMark from "../../assets/osworks-mark.svg";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="px-3 pb-3 sm:px-6 sm:pb-6">
+  <!-- Stays dark in both themes. -->
+  <div class="theme-dark-island relative isolate mx-auto max-w-7xl overflow-hidden rounded-panel border border-line bg-panel px-5 pt-20 pb-10 text-center sm:px-10">
+    <div class="glow pointer-events-none absolute -bottom-40 left-1/2 -z-10 h-72 w-[48rem] max-w-full -translate-x-1/2 opacity-50" aria-hidden="true"></div>
+
+    <Logo markOnly markClass="mx-auto size-14 text-ink" />
+    <p class="mt-5 text-2xl font-medium tracking-tight text-ink sm:text-3xl">{site.name}</p>
+    <p class="mx-auto mt-3 max-w-md text-muted">Free, open-source GST billing for Indian businesses. On your server, in your control.</p>
+
+    <p class="mt-8 text-sm text-muted">
+      Questions or ideas?{" "}
+      <a href={links.discord} target="_blank" rel="noopener" class="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink">
+        Talk to us on Discord<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </p>
+
+    <nav class="mt-14 border-t border-line pt-8" aria-label="Footer">
+      <ul class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
+        {
+          footerLinks.map((link) => (
+            <li>
+              <a href={link.href} target="_blank" rel="noopener" class="text-muted transition hover:text-ink">
+                {link.label}
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="mt-8 flex flex-col items-center justify-between gap-5 text-sm text-subtle sm:flex-row">
+      <p class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+        <span>&copy; {year} {site.name}</span>
+        <span aria-hidden="true">·</span>
+        <a href={links.license} target="_blank" rel="noopener" class="transition hover:text-ink">
+          MIT License<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        <span aria-hidden="true">·</span>
+        <span class="inline-flex items-center gap-1.5">
+          A community project by
+          <a href={links.osworks} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-medium text-muted transition hover:text-ink">
+            <img src={osworksMark.src} width="16" height="16" alt="" class="size-4" />
+            OSWORKS<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </span>
+      </p>
+
+      <div class="flex items-center gap-2">
+        <span class="mr-2 rounded-full border border-line px-2.5 py-0.5 text-xs text-subtle">{site.version}</span>
+        <a
+          href={links.repo}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex size-9 items-center justify-center rounded-full text-muted transition hover:bg-raised hover:text-ink"
+          aria-label="QuantumBilling on GitHub (opens in a new tab)"
+        >
+          <Icon name="simple-icons:github" class="size-[18px]" aria-hidden="true" />
+        </a>
+        <a
+          href={links.discord}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex size-9 items-center justify-center rounded-full text-muted transition hover:bg-raised hover:text-ink"
+          aria-label="QuantumBilling on Discord (opens in a new tab)"
+        >
+          <Icon name="simple-icons:discord" class="size-[18px]" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

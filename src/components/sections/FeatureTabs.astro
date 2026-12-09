@@ -1,0 +1,138 @@
+---
+import { Icon } from "astro-icon/components";
+import SectionHeading from "../SectionHeading.astro";
+import BrowserFrame from "../BrowserFrame.astro";
+import { featureTabs, type ScreenshotKey } from "../../data/site";
+import type { ImageMetadata } from "astro";
+
+import invoice from "../../assets/screenshots/invoice.png";
+import ewayBills from "../../assets/screenshots/e-way-bills.png";
+import designer from "../../assets/screenshots/designer.png";
+import recurring from "../../assets/screenshots/recurring.png";
+import clients from "../../assets/screenshots/clients.png";
+import invoices from "../../assets/screenshots/invoices.png";
+
+const shots: Record<ScreenshotKey, ImageMetadata> = {
+  invoice,
+  "e-way-bills": ewayBills,
+  designer,
+  recurring,
+  clients,
+  invoices,
+};
+
+const paths: Record<ScreenshotKey, string> = {
+  invoice: "invoices/INV-2026-0003",
+  "e-way-bills": "e-way-bills",
+  designer: "settings/invoice-designer",
+  recurring: "recurring",
+  clients: "clients",
+  invoices: "invoices",
+};
+---
+
+<section id="features" class="py-24 sm:py-32" aria-labelledby="features-title">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <SectionHeading id="features-title" eyebrow="Features" title="Everything you need to bill. Nothing you don't.">
+      The daily work of a GST-registered business, from the first invoice to the e-way bill, in one place.
+    </SectionHeading>
+
+    <div class="feature-tabs mt-14 grid grid-cols-1 gap-8 lg:mt-16 lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] lg:gap-12" data-tabs data-reveal>
+      <div
+        role="tablist"
+        aria-label="Features"
+        aria-orientation="vertical"
+        class="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0"
+      >
+        {
+          featureTabs.map((tab, n) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${tab.id}`}
+              aria-controls={`panel-${tab.id}`}
+              aria-selected={n === 0 ? "true" : "false"}
+              tabindex={n === 0 ? 0 : -1}
+              class="tab group relative flex shrink-0 items-start gap-3.5 overflow-hidden rounded-2xl border border-transparent px-4 py-3 text-left transition-colors duration-200 hover:bg-raised/60 aria-selected:border-line aria-selected:bg-panel aria-selected:card-shadow lg:px-5 lg:py-3.5"
+            >
+              <span class="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-line bg-raised text-muted transition-colors group-aria-selected:border-transparent group-aria-selected:bg-invert group-aria-selected:text-invert-ink">
+                <Icon name={tab.icon} class="size-[18px]" aria-hidden="true" />
+              </span>
+              <span class="min-w-0">
+                <span class="block text-sm font-medium whitespace-nowrap text-muted transition-colors group-aria-selected:text-ink lg:text-[0.95rem]">
+                  {tab.title}
+                </span>
+                <span class="mt-1 hidden text-sm leading-snug text-subtle lg:group-aria-selected:block">{tab.summary}</span>
+              </span>
+              <span class="tab-progress pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-linear-to-r from-brand-blue to-brand-violet opacity-0" aria-hidden="true"></span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="relative">
+        <div class="glow pointer-events-none absolute inset-8 -z-10 opacity-70" aria-hidden="true"></div>
+        {
+          featureTabs.map((tab, n) => (
+            <div
+              role="tabpanel"
+              id={`panel-${tab.id}`}
+              aria-labelledby={`tab-${tab.id}`}
+              tabindex="0"
+              class="tab-panel rounded-card"
+              hidden={n !== 0}
+            >
+              <p class="mb-4 text-sm text-muted lg:hidden">{tab.summary}</p>
+              <BrowserFrame
+                src={shots[tab.shot]}
+                alt={tab.alt}
+                url={`billing.yourcompany.in/${paths[tab.shot]}`}
+                sizes="(min-width: 1280px) 760px, (min-width: 1024px) 62vw, 94vw"
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tab-panel:not([hidden]) {
+    animation: panel-in 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.99);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* The bar under the selected tab fills while autoplay waits to move on. */
+  :global([data-autoplay="on"]) .tab[aria-selected="true"] .tab-progress {
+    opacity: 1;
+    animation: tab-progress var(--tab-duration, 6s) linear forwards;
+  }
+
+  :global([data-autoplay="on"][data-paused]) .tab-progress {
+    animation-play-state: paused;
+  }
+
+  @keyframes tab-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+</style>
+
+<script>
+  import "../../scripts/tabs";
+</script>

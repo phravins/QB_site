@@ -1,0 +1,32 @@
+---
+import { Icon } from "astro-icon/components";
+import SectionHeading from "../SectionHeading.astro";
+import { links, moreFeatures } from "../../data/site";
+---
+
+<section class="pb-24 sm:pb-32" aria-labelledby="more-title">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <SectionHeading id="more-title" eyebrow="And a lot more" title="The small things that save you hours." />
+
+    <ul data-reveal class="mt-14 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+      {
+        moreFeatures.map((feature) => (
+          <li class="group bg-page p-7 transition-colors duration-300 hover:bg-panel">
+            <span class="inline-flex size-10 items-center justify-center rounded-xl border border-line bg-raised text-ink transition-colors duration-300 group-hover:border-line-strong">
+              <Icon name={feature.icon} class="size-5" aria-hidden="true" />
+            </span>
+            <h3 class="mt-5 font-medium tracking-tight text-ink">{feature.title}</h3>
+            <p class="mt-1.5 text-[0.95rem] leading-relaxed text-muted">{feature.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-8 text-center text-sm text-muted" data-reveal>
+      Want the details?{" "}
+      <a href={links.businessGuide} target="_blank" rel="noopener" class="font-medium text-ink underline decoration-line-strong underline-offset-4 transition hover:decoration-ink">
+        Read the business guide<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </p>
+  </div>
+</section>

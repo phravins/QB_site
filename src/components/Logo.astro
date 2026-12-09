@@ -1,0 +1,20 @@
+---
+import { Icon } from "astro-icon/components";
+
+/**
+ * The QuantumBilling mark (a receipt with a percent sign) plus the wordmark.
+ * It draws with currentColor, so one component serves both themes.
+ */
+interface Props {
+  markOnly?: boolean;
+  class?: string;
+  markClass?: string;
+}
+
+const { markOnly = false, class: className = "", markClass = "size-7" } = Astro.props;
+---
+
+<span class:list={["inline-flex items-center gap-2.5", className]}>
+  <Icon name="qb-mark" class={markClass} aria-hidden="true" />
+  {markOnly ? <span class="sr-only">QuantumBilling</span> : <span class="text-[1.05rem] font-semibold tracking-tight">QuantumBilling</span>}
+</span>

@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import DemoDialog from "../components/DemoDialog.astro";
+import Hero from "../components/sections/Hero.astro";
+import OpenLetter from "../components/sections/OpenLetter.astro";
+import WhyPanel from "../components/sections/WhyPanel.astro";
+import FeatureTabs from "../components/sections/FeatureTabs.astro";
+import MoreFeatures from "../components/sections/MoreFeatures.astro";
+import Dashboard from "../components/sections/Dashboard.astro";
+import SelfHost from "../components/sections/SelfHost.astro";
+import FAQ from "../components/sections/FAQ.astro";
+import Community from "../components/sections/Community.astro";
+import Footer from "../components/sections/Footer.astro";
+---
+
+<Base>
+  <Nav />
+  <main id="main">
+    <Hero />
+    <OpenLetter />
+    <WhyPanel />
+    <FeatureTabs />
+    <MoreFeatures />
+    <Dashboard />
+    <SelfHost />
+    <FAQ />
+    <Community />
+  </main>
+  <Footer />
+  <DemoDialog />
+</Base>

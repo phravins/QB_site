@@ -1,0 +1,40 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
+<button
+  type="button"
+  class="theme-toggle relative inline-flex size-10 items-center justify-center rounded-full border border-line text-muted transition hover:bg-raised hover:text-ink"
+  aria-label="Use light theme"
+  aria-pressed="false"
+  title="Toggle theme"
+>
+  <Icon name="heroicons:sun" class="size-5 dark:hidden" aria-hidden="true" />
+  <Icon name="heroicons:moon" class="hidden size-5 dark:block" aria-hidden="true" />
+</button>
+
+<script>
+  const root = document.documentElement;
+
+  function sync(button: HTMLButtonElement) {
+    const dark = root.getAttribute("data-theme") !== "light";
+    // Pressed means "light mode is on", which is the non-default state.
+    button.setAttribute("aria-pressed", String(!dark));
+    button.setAttribute("aria-label", dark ? "Use light theme" : "Use dark theme");
+  }
+
+  document.querySelectorAll<HTMLButtonElement>(".theme-toggle").forEach((button) => {
+    sync(button);
+    button.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("qb-theme", next);
+      } catch {
+        /* private mode: the choice lasts for this page only */
+      }
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "light" ? "#fafafa" : "#09090b");
+      document.querySelectorAll<HTMLButtonElement>(".theme-toggle").forEach(sync);
+    });
+  });
+</script>

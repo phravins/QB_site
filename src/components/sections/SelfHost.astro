@@ -1,0 +1,109 @@
+---
+import { Icon } from "astro-icon/components";
+import SectionHeading from "../SectionHeading.astro";
+import Button from "../Button.astro";
+import { installOptions, links } from "../../data/site";
+---
+
+<section id="pricing" class="py-24 sm:py-32" aria-labelledby="pricing-title">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <SectionHeading id="pricing-title" eyebrow="Pricing" title="Free. Forever. Seriously.">
+      No plans, no seats, no per-invoice fees. Choose how you want to run it, and that's the whole bill.
+    </SectionHeading>
+
+    <ul class="mt-14 grid gap-5 lg:grid-cols-3">
+      {
+        installOptions.map((option, n) => (
+          <li
+            class:list={[
+              "relative flex flex-col rounded-card border p-7 sm:p-8 lg:p-7",
+              option.recommended ? "border-line-strong bg-panel card-shadow" : "border-line bg-page",
+            ]}
+            data-reveal
+            style={`--reveal-delay: ${n * 90}ms`}
+          >
+            {option.recommended && (
+              <span class="absolute -top-3 left-7 inline-flex items-center gap-1 rounded-full bg-invert px-3 py-1 text-xs font-medium text-invert-ink">
+                <Icon name="heroicons:sparkles" class="size-3.5" aria-hidden="true" />
+                Recommended
+              </span>
+            )}
+
+            <h3 class="text-lg font-medium tracking-tight text-ink">{option.name}</h3>
+            <p class="mt-1 text-sm text-muted">{option.tagline}</p>
+
+            <p class="mt-6 flex items-baseline gap-2">
+              <span class="text-5xl font-medium tracking-tight text-ink">₹0</span>
+              <span class="text-sm text-subtle">/ forever</span>
+            </p>
+
+            <div class="mt-6 flex items-center gap-1.5 rounded-xl border border-line bg-raised py-2.5 pr-2 pl-3">
+              <span class="font-mono text-[0.8rem] text-subtle select-none" aria-hidden="true">$</span>
+              <code class="min-w-0 flex-1 truncate font-mono text-[0.78rem] text-ink" title={option.command}>{option.command}</code>
+              <button
+                type="button"
+                class="copy-command inline-flex size-7 shrink-0 items-center justify-center rounded-md text-subtle transition hover:bg-raised-2 hover:text-ink"
+                data-command={option.command}
+                aria-label={`Copy the command: ${option.command}`}
+              >
+                <Icon name="heroicons:clipboard-document" class="copy-idle size-4" aria-hidden="true" />
+                <Icon name="heroicons:check" class="copy-done hidden size-4 text-emerald-500" aria-hidden="true" />
+              </button>
+            </div>
+
+            <ul class="mt-7 mb-8 space-y-3 text-[0.95rem] text-muted">
+              {option.points.map((point) => (
+                <li class="flex gap-3">
+                  <Icon name="heroicons:check" class="mt-0.5 size-5 shrink-0 text-ink" aria-hidden="true" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+
+            <Button
+              href={option.href}
+              variant={option.recommended ? "primary" : "ghost"}
+              class="mt-auto w-full"
+              trailingIcon="heroicons:arrow-up-right"
+            >
+              {option.cta}
+            </Button>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mx-auto mt-10 flex max-w-3xl items-start gap-3 rounded-2xl border border-line bg-panel/60 px-5 py-4 text-sm text-muted" data-reveal>
+      <Icon name="heroicons:information-circle" class="mt-px size-5 shrink-0 text-brand-blue" aria-hidden="true" />
+      <span>
+        IRP e-invoice registration and e-way bills run in a clearly labelled demo mode until you add your own portal credentials.{" "}
+        <a href={links.limits} target="_blank" rel="noopener" class="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink">
+          See what's supported today<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </span>
+    </p>
+    <p class="sr-only" aria-live="polite" data-copy-status></p>
+  </div>
+</section>
+
+<script>
+  const status = document.querySelector<HTMLElement>("[data-copy-status]");
+
+  document.querySelectorAll<HTMLButtonElement>(".copy-command").forEach((button) =>
+    button.addEventListener("click", async () => {
+      const command = button.dataset.command ?? "";
+      try {
+        await navigator.clipboard.writeText(command);
+      } catch {
+        return;
+      }
+      if (status) status.textContent = `Copied: ${command}`;
+      button.querySelector(".copy-idle")?.classList.add("hidden");
+      button.querySelector(".copy-done")?.classList.remove("hidden");
+      window.setTimeout(() => {
+        button.querySelector(".copy-idle")?.classList.remove("hidden");
+        button.querySelector(".copy-done")?.classList.add("hidden");
+      }, 1600);
+    }),
+  );
+</script>

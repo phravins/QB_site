@@ -2,114 +2,107 @@
 import { Icon } from "astro-icon/components";
 import Eyebrow from "../Eyebrow.astro";
 import Button from "../Button.astro";
-import BrowserFrame from "../BrowserFrame.astro";
 import { links, quickActions } from "../../data/site";
-import dashboard from "../../assets/screenshots/dashboard.png";
-import dashboardDark from "../../assets/screenshots/dashboard-dark.png";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
+// Little status chips scattered around the cards, like moments from a working day.
 const chips = [
-  { icon: "heroicons:check-badge", text: "IRN generated", tone: "text-emerald-500", pos: "left-[-2.5rem] top-[14%] animate-float" },
-  { icon: "heroicons:receipt-percent", text: "CGST 9% + SGST 9%", tone: "text-violet-400", pos: "right-[-2rem] top-[6%] animate-float-slow [animation-delay:-3s]" },
-  { icon: "heroicons:bell-alert", text: "GSTR-1 due in 9 days", tone: "text-amber-500", pos: "right-[-1.5rem] bottom-[18%] animate-float [animation-delay:-1.5s]" },
+  { icon: "heroicons:check-badge", text: "IRN generated", tone: "text-tone-green", pos: "left-[4%] top-[10%]", d: 500 },
+  { icon: "heroicons:receipt-percent", text: "CGST 9% + SGST 9%", tone: "text-tone-violet", pos: "left-[12%] top-[46%]", d: 600 },
+  { icon: "heroicons:truck", text: "E-way bill ready", tone: "text-tone-orange", pos: "left-[1%] top-[76%]", d: 700 },
+  { icon: "heroicons:bell-alert", text: "GSTR-1 due in 9 days", tone: "text-tone-red", pos: "right-[3%] top-[14%]", d: 550 },
+  { icon: "heroicons:qr-code", text: "Paid by UPI · ₹18,880", tone: "text-tone-blue", pos: "right-[10%] top-[50%]", d: 650 },
+  { icon: "heroicons:magnifying-glass", text: "HSN 998314", tone: "text-tone-violet", pos: "right-[0%] top-[80%]", d: 750 },
 ];
 ---
 
-<section class="relative isolate overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28" aria-labelledby="hero-title">
-  <div class="bg-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+<section class="relative isolate pt-8 pb-[124px] max-md:pb-[50px]" aria-labelledby="hero-title">
+  <!-- 100px grid, brightest in the middle -->
+  <div class="tex-hero-grid pointer-events-none absolute inset-x-0 -top-[110px] -z-10 h-[820px]" aria-hidden="true"></div>
 
-  <div class="mx-auto max-w-6xl px-5 text-center sm:px-8">
-    <Eyebrow class="hero-in">Bill it right!</Eyebrow>
+  <div class="wrap flex flex-col items-center">
+    <div class="flex max-w-[744px] flex-col items-center gap-5 text-center">
+      <Eyebrow class="hero-in">Bill it right!</Eyebrow>
+      <h1 id="hero-title" class="t-h1 hero-in max-w-[18ch] text-balance" style="--d: 100ms">
+        Bill in minutes. Stay GST-compliant.
+      </h1>
+      <p class="t-lead hero-in max-w-[50ch] text-pretty" style="--d: 200ms">
+        Free, open-source billing for Indian businesses. Send GST-correct invoices, raise e-way bills and get paid, on a server
+        you control.
+      </p>
+    </div>
 
-    <h1
-      id="hero-title"
-      class="hero-in mx-auto mt-4 max-w-4xl text-[2.6rem] leading-[1.05] font-medium tracking-[-0.035em] text-balance text-ink sm:text-6xl lg:text-7xl"
-      style="--d: 80ms"
-    >
-      Bill in Minutes.<br />
-      <span class="text-gradient">Stay GST-Compliant.</span>
-    </h1>
-
-    <p class="hero-in mx-auto mt-6 max-w-2xl text-base text-pretty text-muted sm:text-lg" style="--d: 160ms">
-      Free, open-source billing for Indian businesses. Send GST-correct invoices, register e-invoices, raise e-way bills and
-      get paid, on a server you control.
-    </p>
-
-    <div class="hero-in mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row" style="--d: 240ms">
-      <Button href={links.repo} size="lg" trailingIcon="heroicons:arrow-right">Get started on GitHub</Button>
-      <Button href={`${base}/demo/quantumbilling-demo.mp4`} variant="ghost" size="lg" icon="heroicons:play-circle" data-open-demo external={false}>
+    <div class="hero-in mt-8 flex flex-wrap items-center justify-center gap-6 max-md:gap-3" style="--d: 300ms">
+      <Button href={links.repo}>Get started on GitHub</Button>
+      <Button href={`${base}/demo/quantumbilling-demo.mp4`} variant="outline" icon="heroicons:play-circle" data-open-demo external={false}>
         Watch the demo
       </Button>
     </div>
-
-    <ul class="hero-in mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-subtle" style="--d: 320ms">
-      {
-        ["Free and open source", "MIT licence", "Self-hosted", "Your data stays yours"].map((item) => (
-          <li class="inline-flex items-center gap-1.5">
-            <Icon name="heroicons:check-circle" class="size-4 text-emerald-500" aria-hidden="true" />
-            {item}
-          </li>
-        ))
-      }
-    </ul>
   </div>
 
-  <!-- Product visual -->
-  <div class="hero-in relative mx-auto mt-16 max-w-6xl px-5 sm:mt-20 sm:px-8" style="--d: 420ms">
-    <div class="glow pointer-events-none absolute inset-x-10 top-10 bottom-0 -z-10" aria-hidden="true"></div>
+  <!-- The cards, with chips on either side -->
+  <div class="relative mx-auto mt-12 max-w-[1440px]">
+    <div class="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
+      {
+        chips.map((chip) => (
+          <span
+            class:list={[
+              "hero-in absolute inline-flex items-center gap-2 rounded-full bg-panel px-4 py-2.5 text-[15px] font-medium whitespace-nowrap text-ink shadow-card",
+              chip.pos,
+            ]}
+            style={`--d: ${chip.d}ms`}
+          >
+            <Icon name={chip.icon} class:list={["size-5", chip.tone]} />
+            {chip.text}
+          </span>
+        ))
+      }
+    </div>
 
-    <div class="relative">
-      <BrowserFrame
-        src={dashboard}
-        darkSrc={dashboardDark}
-        alt="The QuantumBilling dashboard: invoices issued, tax liability, receivables, GST by month, invoices by status, top clients and the compliance calendar"
-        url="billing.yourcompany.in/dashboard"
-        eager
-      />
+    <!-- Fades the lower chips into the page, under the cards -->
+    <div class="tex-hero-fade pointer-events-none absolute inset-x-0 bottom-0 hidden h-[260px] lg:block" aria-hidden="true"></div>
 
-      <!-- Floating quick-action card, like a command menu over the app -->
-      <div
-        class="absolute -bottom-10 left-6 hidden w-72 -rotate-3 rounded-card border border-line bg-panel/95 p-2 text-left shadow-2xl backdrop-blur-xl md:block lg:-left-8 lg:w-80"
-        aria-hidden="true"
-      >
-        <div class="flex items-center justify-between px-3 pt-2 pb-2.5">
-          <span class="text-xs font-medium text-subtle">Quick actions</span>
-          <kbd class="rounded-md border border-line px-1.5 py-0.5 font-sans text-[0.65rem] text-subtle">Ctrl K</kbd>
+    <div class="hero-in relative mx-auto w-[min(385px,calc(100vw-60px))]" style="--d: 400ms" aria-hidden="true">
+      <!-- Behind: an invoice, tipped over -->
+      <div class="hero-card-back h-[382px] rounded-2xl bg-panel p-6 shadow-image" style="--d: 500ms">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-strong">INV-2026-0042</span>
+          <span class="rounded-full bg-tone-green/15 px-2.5 py-0.5 text-xs font-medium text-tone-green">Paid</span>
         </div>
-        <ul class="space-y-0.5">
+        <div class="mt-6 space-y-3">
+          <div class="h-2.5 w-3/4 rounded-full bg-raised"></div>
+          <div class="h-2.5 w-1/2 rounded-full bg-raised"></div>
+          <div class="h-2.5 w-2/3 rounded-full bg-raised"></div>
+        </div>
+      </div>
+
+      <!-- In front: the quick-action menu -->
+      <div class="absolute inset-0 -rotate-1 rounded-2xl bg-panel p-4 shadow-image">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-sm font-medium text-subtle">Quick actions</span>
+          <kbd class="rounded-md bg-raised px-2 py-0.5 font-sans text-xs text-subtle">Ctrl K</kbd>
+        </div>
+        <div class="mt-3 flex items-center gap-2.5 rounded-xl bg-raised px-3.5 py-3 text-[15px] text-faint">
+          <Icon name="heroicons:magnifying-glass" class="size-[18px]" />
+          What would you like to do?
+        </div>
+        <ul class="mt-2">
           {
             quickActions.map((action, i) => (
-              <li class:list={["flex items-center gap-3 rounded-xl px-3 py-2.5", i === 0 && "bg-raised"]}>
-                <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-line bg-page text-ink">
-                  <Icon name={action.icon} class="size-[18px]" />
+              <li class:list={["flex items-center gap-3 rounded-xl px-2.5 py-2.5", i === 0 && "bg-raised"]}>
+                <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-panel text-strong shadow-ring">
+                  <Icon name={action.icon} class="size-5" />
                 </span>
                 <span class="min-w-0">
-                  <span class="block text-sm font-medium text-ink">{action.title}</span>
-                  <span class="block truncate text-xs text-subtle">{action.hint}</span>
+                  <span class="block text-[15px] leading-5 font-medium text-strong">{action.title}</span>
+                  <span class="block truncate text-[13px] leading-5 text-subtle">{action.hint}</span>
                 </span>
               </li>
             ))
           }
         </ul>
       </div>
-
-      <!-- Floating status chips -->
-      {
-        chips.map((chip) => (
-          <div
-            class:list={[
-              "absolute hidden items-center gap-2 rounded-full border border-line bg-panel/90 px-3.5 py-2 text-xs font-medium text-ink shadow-xl backdrop-blur-xl lg:inline-flex",
-              chip.pos,
-            ]}
-            aria-hidden="true"
-          >
-            <Icon name={chip.icon} class:list={["size-4", chip.tone]} />
-            {chip.text}
-          </div>
-        ))
-      }
     </div>
   </div>
 </section>
-

@@ -4,13 +4,13 @@ import { Icon } from "astro-icon/components";
 
 <button
   type="button"
-  class="theme-toggle relative inline-flex size-10 items-center justify-center rounded-full border border-line text-muted transition hover:bg-raised hover:text-ink"
+  class="theme-toggle inline-flex size-[46px] shrink-0 items-center justify-center rounded-full text-ink transition-colors duration-200 hover:bg-raised hover:text-strong"
   aria-label="Use light theme"
   aria-pressed="false"
   title="Toggle theme"
 >
-  <Icon name="heroicons:sun" class="size-5 dark:hidden" aria-hidden="true" />
-  <Icon name="heroicons:moon" class="hidden size-5 dark:block" aria-hidden="true" />
+  <Icon name="heroicons:sun" class="size-[22px] dark:hidden" aria-hidden="true" />
+  <Icon name="heroicons:moon" class="hidden size-[22px] dark:block" aria-hidden="true" />
 </button>
 
 <script>
@@ -33,7 +33,7 @@ import { Icon } from "astro-icon/components";
       } catch {
         /* private mode: the choice lasts for this page only */
       }
-      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "light" ? "#fafafa" : "#09090b");
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "light" ? "#fafafa" : "#0c0c0c");
       document.querySelectorAll<HTMLButtonElement>(".theme-toggle").forEach(sync);
     });
   });

@@ -9,78 +9,87 @@ const stack = [
   { icon: "simple-icons:phoenixframework", label: "Phoenix LiveView" },
   { icon: "simple-icons:postgresql", label: "PostgreSQL" },
 ];
+
+// A loose cloud of faces: left and top as percentages of the cloud, size in px.
+const spots = [
+  { x: 38, y: 34, s: 104 },
+  { x: 8, y: 14, s: 72 },
+  { x: 70, y: 6, s: 80 },
+  { x: 78, y: 52, s: 68 },
+  { x: 4, y: 62, s: 64 },
+  { x: 24, y: 78, s: 76 },
+  { x: 58, y: 78, s: 60 },
+  { x: 40, y: 2, s: 56 },
+  { x: 88, y: 28, s: 52 },
+];
 ---
 
-<section class="relative isolate overflow-hidden py-24 sm:py-32" aria-labelledby="community-title">
-  <div class="bg-grid pointer-events-none absolute inset-0 -z-10 rotate-180" aria-hidden="true"></div>
-
-  <div class="mx-auto max-w-3xl px-5 text-center sm:px-8">
-    <div data-reveal>
+<section class="pb-20" aria-labelledby="community-title">
+  <div class="wrap grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+    <div class="flex flex-col items-center gap-3 text-center" data-reveal>
       <Eyebrow>Join us</Eyebrow>
-      <h2 id="community-title" class="mt-3 text-3xl font-medium tracking-tight text-balance text-ink sm:text-5xl sm:leading-[1.08]">
-        Built in the open, with you.
-      </h2>
-      <p class="mx-auto mt-5 max-w-xl text-base text-pretty text-muted sm:text-lg">
-        QuantumBilling is a community project under OSWORKS and part of Winter of Code Social 2026. Fix a bug, suggest an idea, or
-        just come and say hello.
+      <h2 id="community-title" class="t-h3 text-balance">Built in the open, with you.</h2>
+      <p class="t-lead t-lead-soft max-w-[50ch] text-pretty">
+        QuantumBilling is a community project under OSWORKS and part of Winter of Code Social 2026. Fix a bug, suggest an idea,
+        or just come and say hello.
+      </p>
+      <div class="mt-5 flex flex-wrap justify-center gap-6 max-md:gap-3">
+        <Button href={links.repo} icon="simple-icons:github">Star on GitHub</Button>
+        <Button href={links.discord} variant="outline" icon="simple-icons:discord">Join the Discord</Button>
+      </div>
+      <p class="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-subtle">
+        <span>Built with</span>
+        {
+          stack.map((item) => (
+            <span class="inline-flex items-center gap-1.5 text-muted">
+              <Icon name={item.icon} class="size-4" aria-hidden="true" />
+              {item.label}
+            </span>
+          ))
+        }
       </p>
     </div>
 
-    <!-- The people who build it. -->
-    <ul class="mt-12 flex flex-wrap items-center justify-center" aria-label="Contributors" data-reveal style="--reveal-delay: 100ms">
+    <!-- The people who build it -->
+    <ul class="relative mx-auto aspect-[10/9] w-full max-w-[440px]" aria-label="Contributors" data-reveal="right">
       {
-        contributors.map((person, n) => (
-          <li class:list={["-ml-2.5 first:ml-0 sm:-ml-3", n % 2 ? "translate-y-2" : "-translate-y-1"]} style={`z-index: ${contributors.length - n}`}>
-            <a
-              href={`https://github.com/${person.login}`}
-              target="_blank"
-              rel="noopener"
-              class="block rounded-full ring-4 ring-page transition-transform duration-200 hover:z-10 hover:-translate-y-1 hover:scale-110"
-              title={person.login}
-            >
-              <img
-                src={person.avatar}
-                alt={`${person.login} on GitHub`}
-                width="56"
-                height="56"
-                loading="lazy"
-                decoding="async"
-                referrerpolicy="no-referrer"
-                class="size-10 rounded-full bg-raised sm:size-14"
-              />
-            </a>
-          </li>
-        ))
+        contributors.map((person, n) => {
+          const spot = spots[n % spots.length];
+          return (
+            <li class="absolute" style={`left: ${spot.x}%; top: ${spot.y}%; width: ${(spot.s / 440) * 100}%`}>
+              <a
+                href={`https://github.com/${person.login}`}
+                target="_blank"
+                rel="noopener"
+                class="block rounded-full shadow-ring transition-transform duration-200 hover:-translate-y-1 hover:scale-105"
+                title={person.login}
+              >
+                <img
+                  src={person.avatar}
+                  alt={`${person.login} on GitHub`}
+                  width="96"
+                  height="96"
+                  loading="lazy"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                  class="aspect-square w-full rounded-full border-4 border-panel bg-raised"
+                />
+              </a>
+            </li>
+          );
+        })
       }
-      <li class="-ml-2.5 translate-y-2 sm:-ml-3">
+      <li class="absolute" style="left: 76%; top: 80%; width: 16%">
         <a
-          href={links.contributing}
+          href={links.levelOneIssues}
           target="_blank"
           rel="noopener"
-          class="flex size-10 items-center justify-center rounded-full border-2 border-dashed border-line-strong bg-page text-xs font-medium text-muted ring-4 ring-page transition hover:border-ink hover:text-ink sm:size-14"
-          title="Read the contributing guide"
+          class="flex aspect-square w-full items-center justify-center rounded-full border-2 border-dashed border-line-strong bg-page text-sm font-medium text-muted transition-colors hover:border-ink hover:text-strong"
+          title="Pick a level-1 issue"
         >
-          You?<span class="sr-only"> Read the contributing guide (opens in a new tab)</span>
+          You?<span class="sr-only"> Pick a level-1 issue (opens in a new tab)</span>
         </a>
       </li>
     </ul>
-
-    <div class="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row" data-reveal style="--reveal-delay: 160ms">
-      <Button href={links.repo} size="lg" icon="simple-icons:github">Star on GitHub</Button>
-      <Button href={links.discord} variant="ghost" size="lg" icon="simple-icons:discord">Join the Discord</Button>
-      <Button href={links.levelOneIssues} variant="ghost" size="lg" icon="heroicons:sparkles">Pick a level-1 issue</Button>
-    </div>
-
-    <p class="mt-12 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-subtle" data-reveal>
-      <span>Built with</span>
-      {
-        stack.map((item) => (
-          <span class="inline-flex items-center gap-1.5 text-muted">
-            <Icon name={item.icon} class="size-4" aria-hidden="true" />
-            {item.label}
-          </span>
-        ))
-      }
-    </p>
   </div>
 </section>

@@ -10,15 +10,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 <dialog
   id="demo-dialog"
-  class="m-auto w-[min(960px,calc(100vw-2rem))] overflow-visible bg-transparent p-0 text-ink backdrop:bg-black/70"
+  class="m-auto w-[min(960px,calc(100vw-2rem))] overflow-visible bg-transparent p-0 text-ink"
   aria-labelledby="demo-title"
 >
-  <div class="overflow-hidden rounded-card border border-line bg-panel card-shadow">
+  <div class="overflow-hidden rounded-3xl bg-panel shadow-card">
     <div class="flex items-center justify-between gap-4 border-b border-line px-5 py-3">
-      <h2 id="demo-title" class="text-sm font-medium">QuantumBilling in one minute</h2>
+      <h2 id="demo-title" class="text-base font-medium text-strong">QuantumBilling in one minute</h2>
       <button
         type="button"
-        class="demo-close inline-flex size-9 items-center justify-center rounded-full text-muted transition hover:bg-raised hover:text-ink"
+        class="demo-close inline-flex size-10 cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:bg-raised hover:text-strong"
         aria-label="Close the demo"
       >
         <Icon name="heroicons:x-mark" class="size-5" aria-hidden="true" />
@@ -38,7 +38,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
         Your browser can't play this video. <a class="underline" href={`${base}/demo/quantumbilling-demo.mp4`}>Download it instead</a>.
       </p>
     </video>
-    <p class="px-5 py-3 text-xs text-subtle">
+    <p class="px-5 py-3 text-sm text-muted">
       GST invoices, e-way bills, HSN search, filing deadlines and the dashboard. Shown with fictional demo data; nothing was filed.
     </p>
   </div>

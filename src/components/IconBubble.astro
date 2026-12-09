@@ -2,18 +2,16 @@
 import { Icon } from "astro-icon/components";
 import { tones, type Tone } from "../data/site";
 
-/** A solid coloured circle holding a white icon. */
+/** A solid coloured circle holding a white icon, 60px with a 32px icon. */
 interface Props {
   icon: string;
   tone: Tone;
-  size?: "sm" | "md";
   class?: string;
 }
 
-const { icon, tone, size = "md", class: className = "" } = Astro.props;
-const dims = size === "sm" ? "size-9 [&>svg]:size-[18px]" : "size-11 [&>svg]:size-[22px]";
+const { icon, tone, class: className = "" } = Astro.props;
 ---
 
-<span class:list={["inline-flex shrink-0 items-center justify-center rounded-full text-white shadow-lg", tones[tone], dims, className]}>
-  <Icon name={icon} aria-hidden="true" />
+<span class:list={["inline-flex size-[60px] shrink-0 items-center justify-center rounded-full", tones[tone], className]}>
+  <Icon name={icon} class="size-8" aria-hidden="true" />
 </span>

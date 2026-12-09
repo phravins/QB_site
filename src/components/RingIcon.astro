@@ -1,0 +1,26 @@
+---
+import { Icon } from "astro-icon/components";
+import { lineTones, type LineTone } from "../data/site";
+
+/**
+ * A plain circle with a soft ring shadow and a coloured icon: the feature tabs,
+ * the feature cards and the bubbles along the wave.
+ */
+interface Props {
+  icon: string;
+  tone: LineTone;
+  /** Circle and icon size as CSS lengths; defaults to 64px and 32px. */
+  size?: string;
+  iconSize?: string;
+  class?: string;
+}
+
+const { icon, tone, size = "64px", iconSize = "32px", class: className = "" } = Astro.props;
+---
+
+<span
+  class:list={["inline-flex shrink-0 items-center justify-center rounded-full bg-panel shadow-ring", lineTones[tone], className]}
+  style={`width: ${size}; height: ${size}`}
+>
+  <Icon name={icon} style={`width: ${iconSize}; height: ${iconSize}`} aria-hidden="true" />
+</span>

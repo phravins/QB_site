@@ -1,11 +1,14 @@
 ---
 import { Icon } from "astro-icon/components";
 
-/** Pill-shaped link button. "primary" is the inverted pill; "ghost" is outlined. */
+/**
+ * Pill-shaped link button. "primary" is the solid pill (charcoal in light mode,
+ * white on dark surfaces); "outline" is text only until hovered.
+ */
 interface Props {
   href: string;
-  variant?: "primary" | "ghost";
-  size?: "md" | "lg";
+  variant?: "primary" | "outline";
+  size?: "md" | "big";
   icon?: string;
   trailingIcon?: string;
   external?: boolean;
@@ -23,36 +26,23 @@ const {
   class: className = "",
   ...rest
 } = Astro.props;
-
-const variants = {
-  primary: "bg-invert text-invert-ink hover:opacity-90 shadow-sm",
-  ghost: "border border-line-strong bg-panel/60 text-ink hover:bg-raised backdrop-blur",
-};
-// A caller's "hidden" must win over the button's own display, whatever order the CSS lands in.
-const display = /(^|\s)hidden(\s|$)/.test(className) ? "" : "inline-flex";
-const sizes = {
-  md: "h-10 px-5 text-sm",
-  lg: "h-12 px-6 text-[0.95rem]",
-};
 ---
 
 <a
   href={href}
-  class:list={[
-    "group items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition duration-200 active:scale-[0.98]",
-    display,
-    variants[variant],
-    sizes[size],
-    className,
-  ]}
+  class:list={["btn group", variant === "primary" ? "btn-dark" : "btn-outline", size === "big" && "btn-big", className]}
   {...external ? { target: "_blank", rel: "noopener" } : {}}
   {...rest}
 >
-  {icon && <Icon name={icon} class="size-[1.1em]" aria-hidden="true" />}
+  {icon && <Icon name={icon} class="size-[1.1em] shrink-0" aria-hidden="true" />}
   <slot />
   {
     trailingIcon && (
-      <Icon name={trailingIcon} class="size-[1.05em] transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+      <Icon
+        name={trailingIcon}
+        class="size-[1.05em] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+        aria-hidden="true"
+      />
     )
   }
   {external && <span class="sr-only">(opens in a new tab)</span>}

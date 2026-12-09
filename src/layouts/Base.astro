@@ -1,6 +1,6 @@
 ---
 import "@fontsource-variable/inter";
-import "@fontsource/caveat/500.css";
+import "@fontsource/fasthand/400.css";
 import "../styles/global.css";
 import { site } from "../data/site";
 
@@ -26,7 +26,7 @@ const ogImage = new URL(`${base}/og-image.png`, Astro.site);
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#09090b" />
+    <meta name="theme-color" content="#0c0c0c" />
 
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
 
@@ -59,11 +59,11 @@ const ogImage = new URL(`${base}/og-image.png`, Astro.site);
         } catch (e) {}
         root.setAttribute("data-theme", theme);
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", theme === "light" ? "#fafafa" : "#09090b");
+        if (meta) meta.setAttribute("content", theme === "light" ? "#fafafa" : "#0c0c0c");
       })();
     </script>
   </head>
-  <body class="min-h-dvh bg-page text-ink antialiased">
+  <body class="min-h-dvh bg-page text-muted antialiased">
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-invert focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-invert-ink"

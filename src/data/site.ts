@@ -58,21 +58,24 @@ export const quickActions = [
 
 export const letter = {
   greeting: "Hey Business Owner!",
-  headline: "Your business deserves billing that works as hard as you do.",
+  headline: "Your billing should work as hard as you do.",
   paragraphs: [
-    "You started this to build something of your own. Not to fight spreadsheets at midnight, chase payments by phone, or wonder whether you split CGST and SGST correctly.",
-    "Every month brings another return, another due date, another e-way bill. The tools that promise to help charge you per invoice, per user, per year, and keep your records on their servers.",
-    "Billing should be simple. Your data should be yours. And software for small businesses should not cost like enterprise software.",
+    "You started your business to build something of your own, not to wrestle spreadsheets at midnight or chase payments over the phone.",
+    "Yet every month brings another return, another due date, another e-way bill, and tools that charge per invoice while keeping your records on their servers.",
+    "Billing should be simple. Your data should be yours.",
   ],
   closing: "That's why we built QuantumBilling, and made it free for everyone.",
 } as const;
 
+/* Bubbles along the dashed wave under the letter: white circles, coloured icons. */
 export const letterIcons = [
   { icon: "heroicons:receipt-percent", tone: "violet" },
-  { icon: "heroicons:truck", tone: "amber" },
-  { icon: "heroicons:calendar-days", tone: "rose" },
-  { icon: "heroicons:currency-rupee", tone: "emerald" },
+  { icon: "heroicons:truck", tone: "orange" },
+  { icon: "heroicons:calendar-days", tone: "red" },
+  { icon: "heroicons:currency-rupee", tone: "green" },
   { icon: "heroicons:shield-check", tone: "blue" },
+  { icon: "heroicons:qr-code", tone: "violet" },
+  { icon: "heroicons:document-check", tone: "orange" },
 ] as const;
 
 /* ---- Why ----------------------------------------------------------------- */
@@ -80,7 +83,7 @@ export const letterIcons = [
 export const reasons = [
   {
     icon: "heroicons:heart",
-    tone: "rose",
+    tone: "red",
     title: "Free, and open to everyone",
     body: "MIT licensed. No plans, no seats, no per-invoice fees. Read every line of code that touches your money.",
   },
@@ -92,13 +95,13 @@ export const reasons = [
   },
   {
     icon: "heroicons:receipt-percent",
-    tone: "violet",
+    tone: "white",
     title: "Made for Indian GST",
     body: "CGST, SGST and IGST from the place of supply, IRP e-invoices, e-way bills and GSTR-1 export. VAT for the UAE, the Gulf, the UK and the EU as well.",
   },
   {
     icon: "heroicons:user-group",
-    tone: "amber",
+    tone: "orange",
     title: "Built by a community",
     body: "A community project under OSWORKS and part of Winter of Code Social 2026. Your ideas and bug reports shape what comes next.",
   },
@@ -106,17 +109,12 @@ export const reasons = [
 
 /* ---- Feature tabs -------------------------------------------------------- */
 
-export type ScreenshotKey =
-  | "invoice"
-  | "e-way-bills"
-  | "designer"
-  | "recurring"
-  | "clients"
-  | "invoices";
+export type ScreenshotKey = "invoice" | "e-way-bills" | "designer" | "recurring";
 
 export const featureTabs: ReadonlyArray<{
   id: string;
   icon: string;
+  tone: LineTone;
   title: string;
   summary: string;
   shot: ScreenshotKey;
@@ -125,65 +123,53 @@ export const featureTabs: ReadonlyArray<{
   {
     id: "invoicing",
     icon: "heroicons:document-text",
+    tone: "blue",
     title: "GST invoicing",
-    summary: "Tax worked out from the place of supply, in numbered series.",
+    summary: "CGST, SGST or IGST worked out from the place of supply, in numbered series you control.",
     shot: "invoice",
     alt: "A paid GST tax invoice in QuantumBilling, with its tax breakdown and a demo IRN banner",
   },
   {
     id: "eway",
     icon: "heroicons:truck",
+    tone: "orange",
     title: "E-way bills",
-    summary: "Raise them from invoices and track every consignment.",
+    summary: "Raise them straight from an invoice and track every consignment until it arrives.",
     shot: "e-way-bills",
     alt: "The e-way bills list, showing route, value and status for each bill",
   },
   {
     id: "designer",
     icon: "heroicons:paint-brush",
+    tone: "violet",
     title: "Invoice designer",
-    summary: "Letterheads, watermarks and layout blocks, with a live preview.",
+    summary: "Letterheads, watermarks and layout blocks, with a live preview as you go.",
     shot: "designer",
     alt: "The invoice designer with type, spacing, layout blocks and a live preview",
   },
   {
     id: "recurring",
     icon: "heroicons:arrow-path",
+    tone: "green",
     title: "Recurring billing",
-    summary: "Monthly, quarterly or yearly invoices that send themselves.",
+    summary: "Monthly, quarterly or yearly invoices that create and send themselves.",
     shot: "recurring",
     alt: "Recurring billing profiles with frequency, next run date and status",
-  },
-  {
-    id: "clients",
-    icon: "heroicons:users",
-    title: "Clients",
-    summary: "GSTIN, contacts and what each client owes you, in one list.",
-    shot: "clients",
-    alt: "The clients list with GSTIN, contact details and outstanding amounts",
-  },
-  {
-    id: "invoices",
-    icon: "heroicons:queue-list",
-    title: "Every invoice, searchable",
-    summary: "Filter by status, search anything, export to CSV.",
-    shot: "invoices",
-    alt: "The invoices list with client, dates, total and status, plus search and CSV export",
   },
 ];
 
 /* ---- More features ------------------------------------------------------- */
 
 export const moreFeatures = [
-  { icon: "heroicons:check-badge", title: "IRP e-invoices", body: "Register invoices and get the IRN and signed QR." },
-  { icon: "heroicons:arrow-down-tray", title: "GSTR-1 export", body: "Export your outward supplies, ready to file." },
-  { icon: "heroicons:magnifying-glass", title: "HSN/SAC finder", body: "Find the right code for any product or service." },
-  { icon: "heroicons:calendar-days", title: "Filing calendar", body: "Due dates and your own reminders, synced to Google Calendar." },
-  { icon: "heroicons:qr-code", title: "Get paid faster", body: "Razorpay payment links or a direct UPI QR on every invoice." },
-  { icon: "heroicons:globe-alt", title: "Seven currencies", body: "Bill in INR, AED, SAR, QAR, GBP, EUR or USD." },
-  { icon: "heroicons:lock-closed", title: "Teams and 2FA", body: "Owner and Staff roles, invitations, TOTP and an audit trail." },
-  { icon: "heroicons:code-bracket", title: "REST API and webhooks", body: "Scoped API keys, idempotent writes and signed webhooks." },
-  { icon: "heroicons:cloud-arrow-up", title: "Backup and restore", body: "Export a whole business to JSON and bring it back any time." },
+  { tone: "green", icon: "heroicons:check-badge", title: "IRP e-invoices", body: "Register invoices and get the IRN and signed QR." },
+  { tone: "blue", icon: "heroicons:arrow-down-tray", title: "GSTR-1 export", body: "Export your outward supplies, ready to file." },
+  { tone: "violet", icon: "heroicons:magnifying-glass", title: "HSN/SAC finder", body: "Find the right code for any product or service." },
+  { tone: "red", icon: "heroicons:calendar-days", title: "Filing calendar", body: "Due dates and your own reminders, synced to Google Calendar." },
+  { tone: "orange", icon: "heroicons:qr-code", title: "Get paid faster", body: "Razorpay payment links or a direct UPI QR on every invoice." },
+  { tone: "blue", icon: "heroicons:globe-alt", title: "Seven currencies", body: "Bill in INR, AED, SAR, QAR, GBP, EUR or USD." },
+  { tone: "violet", icon: "heroicons:lock-closed", title: "Teams and 2FA", body: "Owner and Staff roles, invitations, TOTP and an audit trail." },
+  { tone: "green", icon: "heroicons:code-bracket", title: "REST API and webhooks", body: "Scoped API keys, idempotent writes and signed webhooks." },
+  { tone: "orange", icon: "heroicons:cloud-arrow-up", title: "Backup and restore", body: "Export a whole business to JSON and bring it back any time." },
 ] as const;
 
 /* ---- Self-host ("pricing") ----------------------------------------------- */
@@ -286,12 +272,25 @@ export const footerLinks = [
   { label: "Security", href: links.security },
 ] as const;
 
+/* Solid circles with a white icon (the "Why" cards). */
 export const tones = {
-  blue: "bg-blue-500 shadow-blue-500/30",
-  violet: "bg-violet-500 shadow-violet-500/30",
-  emerald: "bg-emerald-500 shadow-emerald-500/30",
-  amber: "bg-amber-500 shadow-amber-500/30",
-  rose: "bg-rose-500 shadow-rose-500/30",
+  blue: "bg-tone-blue text-white",
+  red: "bg-tone-red text-white",
+  orange: "bg-tone-orange text-white",
+  green: "bg-tone-green text-white",
+  violet: "bg-tone-violet text-white",
+  white: "bg-white text-[#080808]",
 } as const;
 
 export type Tone = keyof typeof tones;
+
+/* Coloured icons on a plain circle (the wave, tabs and feature cards). */
+export const lineTones = {
+  blue: "text-tone-blue",
+  red: "text-tone-red",
+  orange: "text-tone-orange",
+  green: "text-tone-green",
+  violet: "text-tone-violet",
+} as const;
+
+export type LineTone = keyof typeof lineTones;

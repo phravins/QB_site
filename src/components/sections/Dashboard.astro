@@ -1,62 +1,41 @@
 ---
-import { Icon } from "astro-icon/components";
-import Eyebrow from "../Eyebrow.astro";
+import { Image } from "astro:assets";
+import SectionHeading from "../SectionHeading.astro";
 import Button from "../Button.astro";
-import BrowserFrame from "../BrowserFrame.astro";
 import { links } from "../../data/site";
+import dashboard from "../../assets/screenshots/dashboard.png";
+import dashboardDark from "../../assets/screenshots/dashboard-dark.png";
 import invoices from "../../assets/screenshots/invoices.png";
-import invoice from "../../assets/screenshots/invoice.png";
 
-const points = [
-  "Paid, sent, overdue: every invoice's status at a glance",
-  "Tax you owe each month, split into CGST, SGST and IGST",
-  "Who owes you, and how long they've owed it",
-  "The next filing due date, before it sneaks up on you",
-];
+const widths = [480, 800, 1100, 1440];
+const sizes = "(min-width: 1600px) 780px, 50vw";
 ---
 
-<section class="overflow-hidden py-24 sm:py-32" aria-labelledby="deal-title">
-  <div class="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-    <div data-reveal>
-      <Eyebrow>Here's the deal</Eyebrow>
-      <h2 id="deal-title" class="mt-3 text-3xl font-medium tracking-tight text-balance text-ink sm:text-[2.6rem] sm:leading-[1.1]">
-        Know where your money is. Always.
-      </h2>
-      <p class="mt-4 text-base text-pretty text-muted sm:text-lg">
-        Sign in and see the whole business on one screen. No exports, no pivot tables, no guessing.
-      </p>
-      <ul class="mt-8 space-y-3.5">
-        {
-          points.map((point) => (
-            <li class="flex gap-3 text-[0.95rem] text-ink">
-              <Icon name="heroicons:check-circle" class="mt-0.5 size-5 shrink-0 text-emerald-500" aria-hidden="true" />
-              {point}
-            </li>
-          ))
-        }
-      </ul>
-      <div class="mt-10">
-        <Button href={links.repo} size="lg" trailingIcon="heroicons:arrow-right">Get started on GitHub</Button>
-      </div>
+<section class="relative isolate section-y-sm" aria-labelledby="deal-title">
+  <!-- A fainter grid behind the heading -->
+  <div class="tex-deal-grid pointer-events-none absolute inset-x-0 top-0 -z-10 h-[640px]" aria-hidden="true"></div>
+
+  <div class="flex flex-col gap-[60px] max-md:gap-10">
+    <div class="wrap">
+      <SectionHeading id="deal-title" eyebrow="Here's the deal" title="Know where your money is. Always.">
+        Invoices, tax owed, who owes you and the next filing date, on one screen. No exports, no pivot tables, no guessing.
+        <Fragment slot="actions">
+          <Button href={links.repo}>Get started on GitHub</Button>
+        </Fragment>
+      </SectionHeading>
     </div>
 
-    <!-- Two screenshots, one over the other. -->
-    <div class="relative pb-16 sm:pb-24 lg:pb-28" data-reveal style="--reveal-delay: 120ms">
-      <div class="glow pointer-events-none absolute inset-0 -z-10 opacity-80" aria-hidden="true"></div>
-      <BrowserFrame
-        src={invoices}
-        alt="The invoices list, with each invoice's client, dates, total and status"
-        url="billing.yourcompany.in/invoices"
-        sizes="(min-width: 1024px) 560px, 88vw"
-        class="w-[88%] lg:w-[92%]"
-      />
-      <BrowserFrame
-        src={invoice}
-        alt="A paid invoice with its tax breakdown, payment history and e-invoice details"
-        url="billing.yourcompany.in/invoices/INV-2026-0003"
-        sizes="(min-width: 1024px) 420px, 66vw"
-        class="absolute right-0 bottom-0 w-[66%] rotate-[1.5deg] lg:-right-6 lg:w-[70%]"
-      />
+    <!-- Two screenshots, the second over the first -->
+    <div class="wrap-wide">
+      <div class="flex items-start justify-center" data-reveal="fade">
+        <div class="relative mt-[14px] w-[49.6%] overflow-hidden rounded-2xl shadow-image max-md:rounded-lg">
+          <Image src={dashboardDark} alt="The QuantumBilling dashboard: invoices issued, tax liability, receivables, GST by month, invoices by status, top clients and the compliance calendar" widths={widths} sizes={sizes} loading="lazy" class="hidden h-auto w-full dark:block" />
+          <Image src={dashboard} alt="The QuantumBilling dashboard: invoices issued, tax liability, receivables, GST by month, invoices by status, top clients and the compliance calendar" widths={widths} sizes={sizes} loading="lazy" class="block h-auto w-full dark:hidden" />
+        </div>
+        <div class="relative z-10 -ml-[5.6%] w-[49.6%] overflow-hidden rounded-2xl shadow-image max-md:rounded-lg">
+          <Image src={invoices} alt="The invoices list, with each invoice's client, dates, total and status" widths={widths} sizes={sizes} loading="lazy" class="block h-auto w-full" />
+        </div>
+      </div>
     </div>
   </div>
 </section>

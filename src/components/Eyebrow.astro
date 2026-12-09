@@ -2,10 +2,11 @@
 /** The handwritten label that opens every section. */
 interface Props {
   class?: string;
+  style?: string;
 }
-const { class: className = "" } = Astro.props;
+const { class: className = "", style } = Astro.props;
 ---
 
-<p class:list={["font-script text-2xl leading-none text-subtle sm:text-[1.7rem]", className]}>
+<p class:list={["t-eyebrow", className]} style={style}>
   <slot />
 </p>

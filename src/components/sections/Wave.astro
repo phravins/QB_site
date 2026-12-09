@@ -1,0 +1,44 @@
+---
+import RingIcon from "../RingIcon.astro";
+import { letterIcons } from "../../data/site";
+
+/*
+ * The dashed wave under the open letter, with a bubble at seven points on it.
+ * Positions are percentages of the wave's own box, so the bubbles stay on the
+ * line at every width. Decorative only.
+ */
+const points = [
+  [16, 0],
+  [27, 17.8],
+  [38, 42.7],
+  [51, 75.8],
+  [64, 94.8],
+  [80, 87.8],
+  [91, 61.7],
+] as const;
+---
+
+<div class="wave relative mt-[-100px] mb-[100px] h-[426px] max-lg:mt-14 max-lg:mb-[50px] max-lg:h-[300px] max-md:h-[200px]" aria-hidden="true">
+  <div class="absolute inset-0" data-reveal="zoom">
+    <svg class="size-full overflow-visible text-line-strong" viewBox="0 0 1440 426" preserveAspectRatio="none" fill="none">
+      <path
+        d="M-60 -120 C-11.7 -100 155.2 -32.7 230 0 C304.8 32.7 336.2 45.7 389 76 C441.8 106.3 489.5 140.8 547 182 C604.5 223.2 671.5 286 734 323 C796.5 360 852.3 395.5 922 404 C991.7 412.5 1087.3 397.5 1152 374 C1216.7 350.5 1252 310.3 1310 263 C1368 215.7 1468.3 118.8 1500 90"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-dasharray="8 8"
+        vector-effect="non-scaling-stroke"></path>
+    </svg>
+  </div>
+  {
+    letterIcons.map((item, n) => {
+      const [x, y] = points[n];
+      return (
+        <div class="absolute -translate-x-1/2 -translate-y-1/2" style={`left: ${x}%; top: ${y}%`}>
+          <div data-reveal="pop" style={`--reveal-delay: ${200 + n * 90}ms`}>
+            <RingIcon icon={item.icon} tone={item.tone} size="max(4vw, 40px)" iconSize="max(2vw, 20px)" />
+          </div>
+        </div>
+      );
+    })
+  }
+</div>

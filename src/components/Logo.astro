@@ -9,12 +9,19 @@ interface Props {
   markOnly?: boolean;
   class?: string;
   markClass?: string;
+  wordClass?: string;
 }
 
-const { markOnly = false, class: className = "", markClass = "size-7" } = Astro.props;
+const { markOnly = false, class: className = "", markClass = "size-9", wordClass = "" } = Astro.props;
 ---
 
 <span class:list={["inline-flex items-center gap-2.5", className]}>
   <Icon name="qb-mark" class={markClass} aria-hidden="true" />
-  {markOnly ? <span class="sr-only">QuantumBilling</span> : <span class="text-[1.05rem] font-semibold tracking-tight">QuantumBilling</span>}
+  {
+    markOnly ? (
+      <span class="sr-only">QuantumBilling</span>
+    ) : (
+      <span class:list={["text-[20px] leading-none font-medium tracking-[-0.4px]", wordClass]}>QuantumBilling</span>
+    )
+  }
 </span>

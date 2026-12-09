@@ -11,17 +11,15 @@ const home = import.meta.env.BASE_URL;
 
 <Base noindex title="Page not found · QuantumBilling" description="This page doesn't exist. Head back to the QuantumBilling home page.">
   <Nav />
-  <main id="main" class="relative isolate flex min-h-[80dvh] items-center justify-center px-5 pt-28 pb-20 text-center">
-    <div class="bg-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
-    <div>
+  <main id="main" class="relative isolate flex min-h-[70dvh] items-center justify-center pt-8 pb-[124px] max-md:pb-[50px]">
+    <div class="tex-hero-grid pointer-events-none absolute inset-x-0 -top-[110px] -z-10 h-[820px]" aria-hidden="true"></div>
+    <div class="wrap flex flex-col items-center gap-5 text-center">
       <Eyebrow>Oops!</Eyebrow>
-      <h1 class="mt-3 text-7xl font-medium tracking-tight text-ink sm:text-8xl">404</h1>
-      <p class="mx-auto mt-5 max-w-md text-lg text-muted">
-        This page isn't on the invoice. It may have moved, or the link may be mistyped.
-      </p>
-      <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-        <Button href={home} size="lg" icon="heroicons:arrow-left">Back to home</Button>
-        <Button href={links.docs} variant="ghost" size="lg" trailingIcon="heroicons:arrow-up-right">Read the docs</Button>
+      <h1 class="t-h1">404</h1>
+      <p class="t-lead max-w-[40ch] text-pretty">This page isn't on the invoice. It may have moved, or the link may be mistyped.</p>
+      <div class="mt-3 flex flex-wrap items-center justify-center gap-6 max-md:gap-3">
+        <Button href={home} icon="heroicons:arrow-left">Back to home</Button>
+        <Button href={links.docs} variant="outline">Read the docs</Button>
       </div>
     </div>
   </main>

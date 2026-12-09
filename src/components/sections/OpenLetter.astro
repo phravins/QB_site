@@ -1,84 +1,27 @@
 ---
+import { Icon } from "astro-icon/components";
 import Eyebrow from "../Eyebrow.astro";
-import IconBubble from "../IconBubble.astro";
-import { letter, letterIcons } from "../../data/site";
-
-// Every word gets an index so letter.ts can light them up in reading order.
-let index = 0;
-const paragraphs = letter.paragraphs.map((text) => text.split(" ").map((word) => ({ word, i: index++ })));
-const count = index;
-
-// Where the icon bubbles sit on the dashed curve, in the curve's own 1000 x 160 units.
-const points = [
-  [100, 110],
-  [300, 40],
-  [500, 100],
-  [700, 30],
-  [900, 90],
-] as const;
+import { letter } from "../../data/site";
 ---
 
-<section class="relative py-24 sm:py-32" aria-labelledby="letter-title">
-  <div class="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-    <div class="lg:sticky lg:top-32 lg:self-start" data-reveal>
-      <Eyebrow>An open letter</Eyebrow>
-      <h2 id="letter-title" class="mt-3 text-4xl font-medium tracking-tight text-ink sm:text-5xl">
-        {letter.greeting}
-      </h2>
-      <p class="mt-5 max-w-sm text-lg text-pretty text-muted">{letter.headline}</p>
+<section class="relative z-10 pt-[150px] max-lg:pt-[100px] max-md:pt-[50px]" aria-labelledby="letter-title">
+  <div class="wrap flex flex-col gap-5">
+    <div class="flex items-center gap-6" data-reveal="left">
+      <Icon name="qb-mark" class="size-11 text-strong" aria-hidden="true" />
+      <Eyebrow>Open letter</Eyebrow>
     </div>
 
-    <div class="letter" data-letter style={`--count: ${count}`}>
-      {
-        paragraphs.map((words) => (
-          <p class="mb-7 text-xl leading-relaxed font-medium tracking-tight text-ink sm:text-[1.6rem] sm:leading-[1.55]">
-            {words.map(({ word, i }) => (
-              <>
-                <span class="letter-word" style={`--i: ${i}`}>
-                  {word}
-                </span>{" "}
-              </>
-            ))}
-          </p>
-        ))
-      }
-      <p class="text-xl leading-relaxed font-medium tracking-tight sm:text-[1.6rem]" data-reveal>
-        <span class="text-gradient">{letter.closing}</span>
-      </p>
-      <p class="mt-8 font-script text-2xl text-subtle" data-reveal>With care, the QuantumBilling contributors</p>
-    </div>
-  </div>
+    <div class="grid grid-cols-1 gap-[50px] lg:grid-cols-2">
+      <div data-reveal="left">
+        <h2 id="letter-title" class="t-h2">{letter.greeting}</h2>
+        <p class="t-h2-soft text-pretty">{letter.headline}</p>
+      </div>
 
-  <!-- A dashed path through the things billing involves. Decorative. -->
-  <div class="mx-auto mt-20 max-w-6xl px-5 sm:px-8" aria-hidden="true" data-reveal>
-    <div class="relative hidden h-40 md:block">
-      <svg class="absolute inset-0 size-full text-line-strong" viewBox="0 0 1000 160" preserveAspectRatio="none" fill="none">
-        <path
-          d="M0 150 C 50 150 50 110 100 110 C 200 110 200 40 300 40 C 400 40 400 100 500 100 C 600 100 600 30 700 30 C 800 30 800 90 900 90 C 950 90 960 70 1000 70"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-dasharray="6 8"
-          stroke-linecap="round"
-          vector-effect="non-scaling-stroke"
-        ></path>
-      </svg>
-      {
-        letterIcons.map((item, n) => {
-          const [x, y] = points[n];
-          return (
-            <div class="absolute -translate-x-1/2 -translate-y-1/2" style={`left: ${x / 10}%; top: ${(y / 160) * 100}%`}>
-              <IconBubble icon={item.icon} tone={item.tone} class="ring-8 ring-page" />
-            </div>
-          );
-        })
-      }
-    </div>
-    <div class="flex justify-center gap-4 md:hidden">
-      {letterIcons.map((item) => <IconBubble icon={item.icon} tone={item.tone} size="sm" />)}
+      <div class="t-letter" data-reveal="right">
+        {letter.paragraphs.map((text) => <p class="mb-[1.375em] text-pretty">{text}</p>)}
+        <p class="font-medium text-pretty text-strong">{letter.closing}</p>
+        <p class="t-eyebrow mt-8">With care, the QuantumBilling contributors</p>
+      </div>
     </div>
   </div>
 </section>
-
-<script>
-  import "../../scripts/letter";
-</script>

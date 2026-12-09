@@ -5,79 +5,73 @@ import Button from "../Button.astro";
 import { installOptions, links } from "../../data/site";
 ---
 
-<section id="pricing" class="py-24 sm:py-32" aria-labelledby="pricing-title">
-  <div class="mx-auto max-w-6xl px-5 sm:px-8">
-    <SectionHeading id="pricing-title" eyebrow="Pricing" title="Free. Forever. Seriously.">
+<section id="pricing" class="relative isolate section-y-sm" aria-labelledby="pricing-title">
+  <!-- Dashed squares, fading out from the left -->
+  <div class="tex-dashed pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <div class="wrap flex flex-col gap-16 max-md:gap-10">
+    <SectionHeading id="pricing-title" eyebrow="Pricing" title="Free. Forever. Seriously." soft>
       No plans, no seats, no per-invoice fees. Choose how you want to run it, and that's the whole bill.
     </SectionHeading>
 
-    <ul class="mt-14 grid gap-5 lg:grid-cols-3">
+    <ul class="mx-auto grid w-full max-w-[480px] grid-cols-1 gap-4 lg:max-w-none lg:grid-cols-3 lg:items-start">
       {
         installOptions.map((option, n) => (
           <li
-            class:list={[
-              "relative flex flex-col rounded-card border p-7 sm:p-8 lg:p-7",
-              option.recommended ? "border-line-strong bg-panel card-shadow" : "border-line bg-page",
-            ]}
+            class:list={[option.recommended ? "rounded-[32px] bg-[#2c2f32] pt-[18px] dark:bg-line-strong" : "lg:mt-[18px]"]}
             data-reveal
-            style={`--reveal-delay: ${n * 90}ms`}
+            style={`--reveal-delay: ${n * 100}ms`}
           >
-            {option.recommended && (
-              <span class="absolute -top-3 left-7 inline-flex items-center gap-1 rounded-full bg-invert px-3 py-1 text-xs font-medium text-invert-ink">
-                <Icon name="heroicons:sparkles" class="size-3.5" aria-hidden="true" />
-                Recommended
-              </span>
-            )}
+            <div class="flex h-full flex-col rounded-[32px] bg-panel px-6 py-8 shadow-card">
+              <p class="mb-16 flex items-center justify-between gap-3 text-base font-medium text-muted max-sm:mb-8">
+                {option.name}
+                {option.recommended && (
+                  <span class="rounded-full bg-raised px-2.5 py-0.5 text-[13px] font-medium text-ink">Recommended</span>
+                )}
+              </p>
+              <h3 class="text-[20px] leading-7 font-medium tracking-[-0.7px] text-ink max-sm:text-base">{option.tagline}</h3>
+              <p class="mt-2 flex items-baseline gap-1.5">
+                <span class="text-[40px] leading-[48px] font-medium text-ink">₹0</span>
+                <span class="text-base text-faint">/ forever</span>
+              </p>
 
-            <h3 class="text-lg font-medium tracking-tight text-ink">{option.name}</h3>
-            <p class="mt-1 text-sm text-muted">{option.tagline}</p>
+              <div class="mt-6 flex items-center gap-1.5 rounded-xl bg-raised py-2 pr-1.5 pl-3">
+                <span class="font-mono text-[13px] text-subtle select-none" aria-hidden="true">$</span>
+                <code class="min-w-0 flex-1 truncate font-mono text-[13px] text-ink" title={option.command}>{option.command}</code>
+                <button
+                  type="button"
+                  class="copy-command inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-subtle transition-colors hover:bg-raised-2 hover:text-strong"
+                  data-command={option.command}
+                  aria-label={`Copy the command: ${option.command}`}
+                >
+                  <Icon name="heroicons:clipboard-document" class="copy-idle size-4" aria-hidden="true" />
+                  <Icon name="heroicons:check" class="copy-done hidden size-4 text-tone-green" aria-hidden="true" />
+                </button>
+              </div>
 
-            <p class="mt-6 flex items-baseline gap-2">
-              <span class="text-5xl font-medium tracking-tight text-ink">₹0</span>
-              <span class="text-sm text-subtle">/ forever</span>
-            </p>
+              <Button href={option.href} variant={option.recommended ? "primary" : "outline"} class={option.recommended ? "mt-6 w-full" : "mt-6 w-full bg-raised hover:bg-raised-2"}>
+                {option.cta}
+              </Button>
 
-            <div class="mt-6 flex items-center gap-1.5 rounded-xl border border-line bg-raised py-2.5 pr-2 pl-3">
-              <span class="font-mono text-[0.8rem] text-subtle select-none" aria-hidden="true">$</span>
-              <code class="min-w-0 flex-1 truncate font-mono text-[0.78rem] text-ink" title={option.command}>{option.command}</code>
-              <button
-                type="button"
-                class="copy-command inline-flex size-7 shrink-0 items-center justify-center rounded-md text-subtle transition hover:bg-raised-2 hover:text-ink"
-                data-command={option.command}
-                aria-label={`Copy the command: ${option.command}`}
-              >
-                <Icon name="heroicons:clipboard-document" class="copy-idle size-4" aria-hidden="true" />
-                <Icon name="heroicons:check" class="copy-done hidden size-4 text-emerald-500" aria-hidden="true" />
-              </button>
+              <ul class="mt-8 flex flex-col gap-2">
+                {option.points.map((point) => (
+                  <li class="flex gap-2.5 text-base font-medium text-ink">
+                    <Icon name="heroicons:check-circle" class="mt-0.5 size-5 shrink-0 text-tone-green" aria-hidden="true" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
             </div>
-
-            <ul class="mt-7 mb-8 space-y-3 text-[0.95rem] text-muted">
-              {option.points.map((point) => (
-                <li class="flex gap-3">
-                  <Icon name="heroicons:check" class="mt-0.5 size-5 shrink-0 text-ink" aria-hidden="true" />
-                  {point}
-                </li>
-              ))}
-            </ul>
-
-            <Button
-              href={option.href}
-              variant={option.recommended ? "primary" : "ghost"}
-              class="mt-auto w-full"
-              trailingIcon="heroicons:arrow-up-right"
-            >
-              {option.cta}
-            </Button>
           </li>
         ))
       }
     </ul>
 
-    <p class="mx-auto mt-10 flex max-w-3xl items-start gap-3 rounded-2xl border border-line bg-panel/60 px-5 py-4 text-sm text-muted" data-reveal>
-      <Icon name="heroicons:information-circle" class="mt-px size-5 shrink-0 text-brand-blue" aria-hidden="true" />
+    <p class="mx-auto flex max-w-[744px] items-start gap-3 text-base text-pretty text-muted" data-reveal>
+      <Icon name="heroicons:information-circle" class="mt-0.5 size-5 shrink-0 text-tone-blue" aria-hidden="true" />
       <span>
         IRP e-invoice registration and e-way bills run in a clearly labelled demo mode until you add your own portal credentials.{" "}
-        <a href={links.limits} target="_blank" rel="noopener" class="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink">
+        <a href={links.limits} target="_blank" rel="noopener" class="text-ink underline underline-offset-4 transition-colors hover:text-strong">
           See what's supported today<span class="sr-only"> (opens in a new tab)</span>
         </a>
       </span>

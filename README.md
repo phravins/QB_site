@@ -28,10 +28,10 @@ src/
 ├─ data/site.ts            every link and every list of copy: nav, features, FAQ, install options, contributors
 ├─ pages/                  index.astro (the home page) and 404.astro
 ├─ layouts/Base.astro      <head>, SEO and social meta tags, the theme script
-├─ components/             shared pieces: Nav, Button, BrowserFrame, ThemeToggle, DemoDialog, ...
+├─ components/             shared pieces: Nav, Button, SectionHeading, RingIcon, ThemeToggle, DemoDialog, ...
 │  └─ sections/            one file per section of the home page, in page order in index.astro
-├─ scripts/                reveal on scroll, feature tabs, open-letter highlight
-├─ styles/global.css       Tailwind, colour tokens for both themes, shared effects
+├─ scripts/                reveal on scroll, feature tabs
+├─ styles/global.css       Tailwind, colour tokens for both themes, type scale, buttons, textures, animations
 ├─ icons/                  local SVG icons (the QuantumBilling mark)
 └─ assets/screenshots/     app screenshots, resized and converted to WebP at build time
 public/
@@ -47,6 +47,13 @@ public/
 - **Contributors** shown in the "Join us" section are a static list in `site.ts`. Add a person with their GitHub login and avatar URL.
 - **Screenshots** come from the main repository's `docs/assets/screenshots/`. Replace a PNG in `src/assets/screenshots/` with the same name and rebuild.
 - **Colours** for both themes are the `--qb-*` variables at the top of [`src/styles/global.css`](src/styles/global.css). Components use the semantic names (`bg-page`, `text-muted`, `border-line`, ...), so a change there reaches every section.
+- **Type** uses a small set of classes in `global.css` (`t-h1`, `t-h2`, `t-h3`, `t-h4`, `t-lead`, `t-eyebrow`, `t-letter`, `t-card-title`, `t-tab-title`, ...). Each class carries its own sizes for every screen width, so sections only pick a class.
+
+### Fonts
+
+- Body and headings use the font stack `"Aspekta", "Inter Variable", system-ui, sans-serif`. Inter is self-hosted through `@fontsource-variable/inter` and is what visitors see unless Aspekta is added.
+- To use [Aspekta](https://github.com/ivodolenc/aspekta) (SIL Open Font License), put its WOFF2 files in `public/fonts/` and add an `@font-face` rule for each weight at the top of `global.css`. Nothing else needs to change.
+- The handwritten labels above each heading use Fasthand, self-hosted through `@fontsource/fasthand`.
 
 ### Icons
 
@@ -54,9 +61,9 @@ Icons are [Heroicons](https://heroicons.com) and [Simple Icons](https://simpleic
 
 ### Accessibility and motion
 
-- The feature tabs follow the WAI-ARIA tabs pattern: arrow keys, Home and End move between them. They rotate on their own, but stop as soon as someone uses them, and pause on hover, on focus and when off screen.
+- The feature tabs follow the WAI-ARIA tabs pattern: arrow keys, Home and End move between them.
 - The demo opens in a native `<dialog>`. Esc closes it, and focus goes back to the button that opened it.
-- With *reduce motion* turned on in the operating system, nothing animates. Sections appear at once, the tabs do not rotate, and the video does not autoplay.
+- With *reduce motion* turned on in the operating system, nothing animates. Sections appear at once, the hero cards do not tip, and the video does not autoplay.
 
 ## Deploying
 

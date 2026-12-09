@@ -1,29 +1,35 @@
 ---
 import Eyebrow from "./Eyebrow.astro";
 
-/** Eyebrow, headline and sub-line: the rhythm every section follows. */
+/**
+ * Eyebrow, headline and sub-line, centred: the header every section opens with.
+ * `size="h4"` gives the panel headline with a brighter sub-line; `soft` sets
+ * the sub-line at regular weight.
+ */
 interface Props {
   eyebrow: string;
   title: string;
   id?: string;
-  align?: "center" | "left";
+  size?: "h3" | "h4";
+  soft?: boolean;
   class?: string;
+  reveal?: boolean;
 }
 
-const { eyebrow, title, id, align = "center", class: className = "" } = Astro.props;
-const centered = align === "center";
+const { eyebrow, title, id, size = "h3", soft = false, class: className = "", reveal = true } = Astro.props;
 ---
 
-<div class:list={[centered ? "mx-auto max-w-2xl text-center" : "max-w-xl", className]} data-reveal>
-  <Eyebrow>{eyebrow}</Eyebrow>
-  <h2 id={id} class="mt-3 text-3xl font-medium tracking-tight text-balance text-ink sm:text-[2.6rem] sm:leading-[1.1]">
-    {title}
-  </h2>
+<div class:list={["mx-auto flex max-w-[744px] flex-col items-center gap-3 text-center", className]} {...reveal ? { "data-reveal": "" } : {}}>
+  <div class="flex flex-col items-center gap-2">
+    <Eyebrow>{eyebrow}</Eyebrow>
+    <h2 id={id} class:list={[size === "h4" ? "t-h4" : "t-h3", "text-balance"]}>{title}</h2>
+  </div>
   {
     Astro.slots.has("default") && (
-      <p class="mt-4 text-base text-pretty text-muted sm:text-lg">
+      <p class:list={["t-lead max-w-[50ch] text-pretty", soft && "t-lead-soft", size === "h4" && "text-ink"]}>
         <slot />
       </p>
     )
   }
+  {Astro.slots.has("actions") && <div class="mt-5 flex flex-wrap justify-center gap-6"><slot name="actions" /></div>}
 </div>

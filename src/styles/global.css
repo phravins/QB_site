@@ -8,8 +8,9 @@
  * switch palette by redefining the variables (see .theme-dark-island).
  */
 @theme inline {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-script: "Caveat", "Segoe Script", cursive;
+  /* Aspekta is the house typeface; Inter stands in until its files are added. */
+  --font-sans: "Aspekta", "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-script: "Fasthand", "Segoe Script", cursive;
 
   --color-page: var(--qb-page);
   --color-panel: var(--qb-panel);
@@ -17,53 +18,61 @@
   --color-raised-2: var(--qb-raised-2);
   --color-line: var(--qb-line);
   --color-line-strong: var(--qb-line-strong);
+  --color-strong: var(--qb-strong);
   --color-ink: var(--qb-ink);
   --color-muted: var(--qb-muted);
   --color-subtle: var(--qb-subtle);
+  --color-faint: var(--qb-faint);
   --color-invert: var(--qb-invert);
   --color-invert-ink: var(--qb-invert-ink);
 }
 
 @theme {
-  /* Taken from the app's dashboard chart: CGST + SGST blue, IGST violet. */
-  --color-brand-blue: #3b82f6;
-  --color-brand-violet: #8b5cf6;
+  /* The same steps as the layout grid: phone, tablet, laptop, wide. */
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 62rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 120rem;
 
-  --radius-card: 1.25rem;
-  --radius-panel: 2rem;
+  /* Solid circles behind white icons. */
+  --color-tone-blue: #0ba5ec;
+  --color-tone-red: #f04438;
+  --color-tone-orange: #f79009;
+  --color-tone-green: #12b76a;
+  --color-tone-violet: #7a5af8;
 
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-float-slow: float 9s ease-in-out infinite;
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0);
-    }
-    50% {
-      transform: translate3d(0, -10px, 0);
-    }
-  }
+  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 /* ---- Palettes ------------------------------------------------------------ */
 
 /* Dark is the default, so the page is dark even before the script runs. */
-:root,
-.theme-dark-island {
-  --qb-page: #09090b;
-  --qb-panel: #111113;
-  --qb-raised: #18181b;
-  --qb-raised-2: #202024;
-  --qb-line: #232327;
-  --qb-line-strong: #34343a;
-  --qb-ink: #f4f4f5;
-  --qb-muted: #a1a1aa;
-  --qb-subtle: #8b8b94;
-  --qb-invert: #f4f4f5;
-  --qb-invert-ink: #09090b;
-  --qb-grid: rgb(255 255 255 / 0.05);
-  --qb-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.7);
+:root {
+  --qb-page: #0c0c0c;
+  --qb-panel: #161616;
+  --qb-raised: #1f1f1f;
+  --qb-raised-2: #292929;
+  --qb-line: #262626;
+  --qb-line-strong: #3d3d3d;
+  --qb-strong: #fafafa;
+  --qb-ink: #e5e5e5;
+  --qb-muted: #9a9a9a;
+  --qb-subtle: #8d8d8d;
+  --qb-faint: #7a7a7a;
+  --qb-invert: #fafafa;
+  --qb-invert-ink: #141414;
+  --qb-invert-hover: #e5e5e5;
+  --qb-grid: rgb(255 255 255 / 0.09);
+  --qb-dash: #333333;
+
+  --qb-shadow-card: 0 0 0 1px rgb(255 255 255 / 0.07), 0 2px 4px rgb(0 0 0 / 0.5);
+  --qb-shadow-tab: 0 0 0 1px rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.6);
+  --qb-shadow-ring: 0 0 0 1px rgb(255 255 255 / 0.08), 0 2px 3px rgb(0 0 0 / 0.4), 0 24px 68px rgb(0 0 0 / 0.35);
+  --qb-shadow-pane: 0 0 0 1px rgb(255 255 255 / 0.06), 0 2px 4px rgb(0 0 0 / 0.4);
+  --qb-shadow-image: 0 0 0 1px rgb(255 255 255 / 0.07), 0 17px 23px -6px rgb(0 0 0 / 0.6), 0 6px 9px -3px rgb(0 0 0 / 0.4);
+  --qb-shadow-shot: 0 0 0 1px rgb(255 255 255 / 0.07), 0 12px 16px -4px rgb(0 0 0 / 0.5), 0 4px 6px -2px rgb(0 0 0 / 0.3);
   color-scheme: dark;
 }
 
@@ -71,22 +80,49 @@
   --qb-page: #fafafa;
   --qb-panel: #ffffff;
   --qb-raised: #f4f4f5;
-  --qb-raised-2: #ececee;
-  --qb-line: #e5e7eb;
-  --qb-line-strong: #d4d4d8;
-  --qb-ink: #111827;
-  --qb-muted: #4b5563;
-  --qb-subtle: #6b7280;
-  --qb-invert: #111827;
-  --qb-invert-ink: #ffffff;
-  --qb-grid: rgb(17 24 39 / 0.06);
-  --qb-shadow: 0 24px 60px -24px rgb(17 24 39 / 0.25);
+  --qb-raised-2: #ececec;
+  --qb-line: #e5e5e5;
+  --qb-line-strong: #d1d5db;
+  --qb-strong: #080808;
+  --qb-ink: #292929;
+  --qb-muted: #696969;
+  --qb-subtle: #8d8d8d;
+  --qb-faint: #999999;
+  --qb-invert: #292929;
+  --qb-invert-ink: #fafafa;
+  --qb-invert-hover: #3d3d3d;
+  --qb-grid: rgb(113 119 132 / 0.24);
+  --qb-dash: #d1d5db;
+
+  --qb-shadow-card: 0 0 0.5px 0.5px rgb(0 0 0 / 0.2), 0 1px 1px -0.5px rgb(0 0 0 / 0.08), 0 2px 4px rgb(0 0 0 / 0.1);
+  --qb-shadow-tab: 0 1px 2px rgb(0 0 0 / 0.1);
+  --qb-shadow-ring:
+    0 0 0 1px rgb(19 19 22 / 0.05), 0 2px 3px rgb(0 0 0 / 0.04), 0 24px 68px rgb(47 48 55 / 0.05), 0 4px 6px rgb(34 42 53 / 0.04),
+    0 1px 1px rgb(0 0 0 / 0.05);
+  --qb-shadow-pane: 0 2px 4px rgb(0 0 0 / 0.05);
+  --qb-shadow-image: 0 17px 23px -6px rgb(16 24 40 / 0.08), 0 6px 9px -3px rgb(16 24 40 / 0.03);
+  --qb-shadow-shot: 0 12px 16px -4px rgb(16 24 40 / 0.08), 0 4px 6px -2px rgb(16 24 40 / 0.03);
   color-scheme: light;
 }
 
-/* Panels that stay dark in both themes, like the "Why" panel and the footer. */
+/* Rounded charcoal panels that look the same in both themes (the "Why" panel, the footer). */
 .theme-dark-island {
+  --qb-page: #292929;
+  --qb-panel: #292929;
+  --qb-raised: #3d3d3d;
+  --qb-raised-2: #4a4a4a;
+  --qb-line: #3d3d3d;
+  --qb-line-strong: #525252;
+  --qb-strong: #ffffff;
+  --qb-ink: #e5e5e5;
+  --qb-muted: #b2b2b2;
+  --qb-subtle: #8d8d8d;
+  --qb-faint: #8d8d8d;
+  --qb-invert: #ffffff;
+  --qb-invert-ink: #292929;
+  --qb-invert-hover: #ececec;
   color: var(--qb-ink);
+  color-scheme: dark;
 }
 
 /* ---- Base ---------------------------------------------------------------- */
@@ -94,103 +130,438 @@
 @layer base {
   html {
     background-color: var(--qb-page);
-    color: var(--qb-ink);
+    color: var(--qb-muted);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    overflow-x: clip;
   }
 
   body {
     font-family: var(--font-sans);
-    font-feature-settings: "cv11", "ss01";
+    font-size: 16px;
+    line-height: 1.5;
     text-rendering: optimizeLegibility;
+    /* Sections slide in sideways; that must never cause a sideways scrollbar. */
+    overflow-x: clip;
   }
 
   ::selection {
-    background: rgb(139 92 246 / 0.35);
+    background: rgb(11 165 236 / 0.28);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand-blue);
+    outline: 2px solid var(--color-tone-blue);
     outline-offset: 3px;
     border-radius: 6px;
   }
 
   /* Native dialog backdrop for the demo video. */
   dialog::backdrop {
-    background: rgb(0 0 0 / 0.72);
+    background: rgb(8 8 8 / 0.72);
     backdrop-filter: blur(6px);
   }
 }
 
-/* ---- Effects ------------------------------------------------------------- */
+/* ---- Type scale ---------------------------------------------------------- */
 
 @layer components {
-  /* Square grid behind the hero, fading out from the centre. */
-  .bg-grid {
+  .t-h1 {
+    font-size: 56px;
+    line-height: 1.14286;
+    font-weight: 500;
+    letter-spacing: -1.68px;
+    color: var(--qb-strong);
+  }
+
+  .t-h2 {
+    font-size: 48px;
+    line-height: 1.16667;
+    font-weight: 500;
+    letter-spacing: -1px;
+    color: var(--qb-strong);
+  }
+
+  /* The lighter second line under an h2. */
+  .t-h2-soft {
+    font-size: 48px;
+    line-height: 1.16667;
+    font-weight: 400;
+    letter-spacing: -1.44px;
+    color: var(--qb-ink);
+  }
+
+  .t-h3 {
+    font-size: 40px;
+    line-height: 1.2;
+    font-weight: 400;
+    letter-spacing: -0.8px;
+    color: var(--qb-strong);
+  }
+
+  /* The heading on the dark panel. */
+  .t-h4 {
+    font-size: 32px;
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.64px;
+    color: var(--qb-strong);
+  }
+
+  .t-lead {
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 500;
+    color: var(--qb-muted);
+  }
+
+  .t-lead-soft {
+    font-weight: 400;
+  }
+
+  .t-eyebrow {
+    font-family: var(--font-script);
+    font-size: 32px;
+    line-height: 1.375;
+    font-weight: 400;
+    letter-spacing: -0.32px;
+    color: var(--qb-subtle);
+  }
+
+  .t-letter {
+    font-size: 32px;
+    line-height: 1.375;
+    font-weight: 400;
+    color: var(--qb-muted);
+  }
+
+  .t-card-title {
+    font-size: 24px;
+    line-height: 1.33333;
+    font-weight: 500;
+    letter-spacing: -0.24px;
+    color: var(--qb-strong);
+  }
+
+  .t-card-text {
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--qb-muted);
+  }
+
+  .t-tab-title {
+    font-size: 18px;
+    line-height: 1.33333;
+    font-weight: 500;
+    color: var(--qb-strong);
+  }
+
+  .t-tab-text {
+    font-size: 18px;
+    line-height: 1.55556;
+    color: var(--qb-muted);
+  }
+
+  @media (min-width: 1920px) {
+    .t-h3 {
+      letter-spacing: -0.64px;
+    }
+
+    .t-h4 {
+      font-size: 40px;
+    }
+
+    .t-lead {
+      font-size: 24px;
+    }
+
+    .t-tab-title {
+      font-size: 20px;
+    }
+  }
+
+  @media (max-width: 991px) {
+    .t-letter {
+      font-size: 24px;
+    }
+
+    .t-tab-title {
+      font-size: 20px;
+    }
+
+    .t-tab-text {
+      font-size: 16px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .t-h1,
+    .t-h2,
+    .t-h2-soft {
+      font-size: 32px;
+      line-height: 1.25;
+      letter-spacing: -0.96px;
+    }
+
+    .t-lead {
+      font-size: 16px;
+      line-height: 1.5;
+      letter-spacing: -0.16px;
+    }
+
+    .t-letter {
+      font-size: 20px;
+      line-height: 1.4;
+      letter-spacing: -0.2px;
+    }
+
+    .t-card-text {
+      font-size: 16px;
+      letter-spacing: -0.16px;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .t-h3 {
+      font-size: 28px;
+      line-height: 1.1;
+      letter-spacing: -0.64px;
+    }
+
+    .t-card-title,
+    .t-tab-title {
+      font-size: 20px;
+    }
+  }
+
+  /* ---- Buttons ----------------------------------------------------------- */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 10px 16px;
+    border-radius: 100px;
+    font-size: 18px;
+    line-height: 1.42857;
+    font-weight: 500;
+    letter-spacing: -0.28px;
+    white-space: nowrap;
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+  }
+
+  .btn-dark {
+    background-color: var(--qb-invert);
+    color: var(--qb-invert-ink);
+  }
+
+  .btn-dark:hover {
+    background-color: var(--qb-invert-hover);
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    color: var(--qb-ink);
+  }
+
+  .btn-outline:hover {
+    color: var(--qb-strong);
+    background-color: var(--qb-raised);
+  }
+
+  .btn-big {
+    padding-inline: 32px;
+  }
+
+  @media (max-width: 991px) {
+    .btn {
+      font-size: 14px;
+    }
+  }
+
+  /* ---- Textures ---------------------------------------------------------- */
+
+  /* 100px squares behind the hero, brightest in the middle. */
+  .tex-hero-grid {
     background-image:
       linear-gradient(to right, var(--qb-grid) 1px, transparent 1px),
       linear-gradient(to bottom, var(--qb-grid) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 75%);
+    background-size: 100px 100px;
+    background-position: calc(50% + 50px) -1px;
+    mask-image: radial-gradient(ellipse 50% 60% at 50% 40%, #000 15%, transparent 100%);
   }
 
-  /* Soft blue and violet light, as in the promo video. */
-  .glow {
-    background:
-      radial-gradient(40% 50% at 30% 55%, rgb(59 130 246 / 0.28), transparent 70%),
-      radial-gradient(40% 50% at 70% 45%, rgb(139 92 246 / 0.3), transparent 70%);
-    filter: blur(40px);
+  /* Fades the bottom of the hero into the page. */
+  .tex-hero-fade {
+    background-image: linear-gradient(to bottom, transparent, var(--qb-page) 70%);
   }
 
-  /* Text with a gentle blue-to-violet sweep. */
-  .text-gradient {
-    background: linear-gradient(100deg, var(--qb-ink) 20%, #a78bfa 55%, #60a5fa 90%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  /* A fainter grid behind the dashboard heading. */
+  .tex-deal-grid {
+    background-image:
+      linear-gradient(to right, var(--qb-grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--qb-grid) 1px, transparent 1px);
+    background-size: 98px 98px;
+    background-position: calc(50% + 49px) 0;
+    opacity: 0.7;
+    mask-image: radial-gradient(ellipse 40% 50% at 50% 40%, #000 10%, transparent 100%);
   }
 
-  /* Open-letter words light up as the reader scrolls (letter.ts sets --lit). */
-  .letter-word {
-    opacity: clamp(0.18, calc(var(--lit, 9999) - var(--i)), 1);
-    transition: opacity 0.25s linear;
+  /* Dashed squares that fade out from the left edge, behind pricing. */
+  .tex-dashed {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M89.5 0V90M0 89.5H90' fill='none' stroke='%23333333' stroke-dasharray='4 4'/%3E%3C/svg%3E");
+    background-size: 90px 90px;
+    mask-image: radial-gradient(ellipse 45% 75% at 0% 35%, #000 0%, transparent 100%);
+  }
+
+  :root[data-theme="light"] .tex-dashed {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M89.5 0V90M0 89.5H90' fill='none' stroke='%23D1D5DB' stroke-dasharray='4 4'/%3E%3C/svg%3E");
   }
 }
 
-/* A utility, so it also works with variants such as aria-selected:. */
-@utility card-shadow {
-  box-shadow: var(--qb-shadow);
+/* ---- Layout and surfaces ------------------------------------------------- */
+
+@utility wrap {
+  width: 100%;
+  max-width: 1166px;
+  margin-inline: auto;
+  padding-inline: 15px;
+}
+
+@utility wrap-narrow {
+  width: 100%;
+  max-width: 950px;
+  margin-inline: auto;
+  padding-inline: 15px;
+}
+
+@utility wrap-wide {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: 15px;
+}
+
+/* Section rhythm: 150px, then 100px on tablets and 50px on phones. */
+@utility section-y {
+  padding-block: 150px;
+
+  @media (max-width: 991px) {
+    padding-block: 100px;
+  }
+
+  @media (max-width: 767px) {
+    padding-block: 50px;
+  }
+}
+
+@utility section-y-sm {
+  padding-block: 100px;
+
+  @media (max-width: 991px) {
+    padding-block: 50px;
+  }
+}
+
+/* Utilities, so they also work with variants such as aria-selected:. */
+@utility shadow-card {
+  box-shadow: var(--qb-shadow-card);
+}
+
+@utility shadow-tab {
+  box-shadow: var(--qb-shadow-tab);
+}
+
+@utility shadow-ring {
+  box-shadow: var(--qb-shadow-ring);
+}
+
+@utility shadow-pane {
+  box-shadow: var(--qb-shadow-pane);
+}
+
+@utility shadow-image {
+  box-shadow: var(--qb-shadow-image);
+}
+
+@utility shadow-shot {
+  box-shadow: var(--qb-shadow-shot);
 }
 
 /* ---- Hero entrance (once, on load) --------------------------------------- */
 
+/* Pieces fade in one after another, 300 ms each. */
 html.js .hero-in {
-  animation: hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-in 0.3s var(--ease-out-quad) both;
   animation-delay: var(--d, 0ms);
 }
 
 @keyframes hero-in {
   from {
     opacity: 0;
-    transform: translateY(16px);
   }
   to {
     opacity: 1;
-    transform: none;
+  }
+}
+
+/* The card behind tips over to 4 degrees once it has appeared. */
+.hero-card-back {
+  transform: rotate(4deg);
+}
+
+html.js .hero-card-back {
+  animation: hero-tip 0.3s var(--ease-out-quad) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes hero-tip {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(4deg);
   }
 }
 
 /* ---- Scroll reveal (only when JavaScript is running) --------------------- */
 
+/*
+ * One second, easing out. data-reveal="up" (the default) rises 100px,
+ * "left" and "right" slide in 100px from that side, "fade" only fades,
+ * "zoom" shrinks from four times its size and "pop" grows from nothing.
+ */
 html.js [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translate3d(0, 100px, 0);
   transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 1s var(--ease-out-quart),
+    transform 1s var(--ease-out-quart);
   transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js [data-reveal="left"] {
+  transform: translate3d(-100px, 0, 0);
+}
+
+html.js [data-reveal="right"] {
+  transform: translate3d(100px, 0, 0);
+}
+
+html.js [data-reveal="fade"] {
+  transform: none;
+}
+
+html.js [data-reveal="zoom"] {
+  transform: scale(4);
+}
+
+html.js [data-reveal="pop"] {
+  transform: scale(0);
 }
 
 html.js [data-reveal].is-visible {
@@ -209,9 +580,9 @@ html.js [data-reveal].is-visible {
     transition: none;
   }
 
-  .letter-word {
-    opacity: 1;
-    transition: none;
+  html.js .hero-in,
+  html.js .hero-card-back {
+    animation: none;
   }
 
   *,

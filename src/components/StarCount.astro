@@ -1,0 +1,32 @@
+---
+import { Icon } from "astro-icon/components";
+import { links } from "../data/site";
+import { buildStars } from "../data/stars";
+import { formatStars } from "../scripts/stars-format";
+
+/**
+ * "★ 12": the repository's GitHub star count. It shows the count from the build and is
+ * refreshed in the browser by src/scripts/stars.ts. It stays hidden until a count is known.
+ * Screen readers hear "12 stars". Put it inside a link to the repository marked
+ * data-star-link, so the count is checked again when the visitor comes back from GitHub.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+---
+
+<span
+  class:list={["inline-flex items-center gap-1 tabular-nums", className]}
+  data-stars
+  data-api={links.repoApi}
+  hidden={buildStars === null}
+>
+  <Icon name="heroicons:star-20-solid" class="size-[0.95em] shrink-0" aria-hidden="true" />
+  <span data-stars-value>{buildStars === null ? "" : formatStars(buildStars)}</span><span class="sr-only">&nbsp;stars</span>
+</span>
+
+<script>
+  import "../scripts/stars";
+</script>

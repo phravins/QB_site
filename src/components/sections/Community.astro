@@ -2,6 +2,7 @@
 import { Icon } from "astro-icon/components";
 import Eyebrow from "../Eyebrow.astro";
 import Button from "../Button.astro";
+import StarCount from "../StarCount.astro";
 import { contact, contributors, links, pages } from "../../data/site";
 
 const stack = [
@@ -56,7 +57,10 @@ const joinStage = stageFor(ranked.length);
         issue, improve the docs or help us test. Every contribution is welcome.
       </p>
       <div class="mt-5 flex flex-wrap justify-center gap-6 max-md:gap-3">
-        <Button href={links.repo} icon="simple-icons:github">Star on GitHub</Button>
+        <Button href={links.repo} icon="simple-icons:github" data-star-link>
+          Star on GitHub{" "}
+          <StarCount class="ml-0.5 border-l border-current/25 pl-2.5" />
+        </Button>
         <Button href={pages.contributing} variant="outline" icon="heroicons:heart">Ways to contribute</Button>
       </div>
       <p class="mt-2 text-base text-muted">

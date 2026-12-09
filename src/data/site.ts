@@ -31,6 +31,8 @@ export const links = {
   repo,
   clone: `${repo}.git`,
   stars: `${repo}/stargazers`,
+  /** GitHub's API for the repository; the star count comes from here. */
+  repoApi: repo.replace("https://github.com/", "https://api.github.com/repos/"),
   fork: `${repo}/fork`,
   issues: `${repo}/issues`,
   pulls: `${repo}/pulls`,

@@ -3,9 +3,9 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import icon from "astro-icon";
 
-// SITE_URL and BASE_PATH let the same build work on a custom domain ("/")
+// SITE_URL and BASE_PATH let the same build work on the custom domain ("/")
 // or on a project page such as https://phravins.github.io/QB_site ("/QB_site").
-const site = process.env.SITE_URL ?? "https://phravins.github.io";
+const site = process.env.SITE_URL ?? "https://quantumbilling.online";
 const base = process.env.BASE_PATH ?? "/";
 
 export default defineConfig({
@@ -16,7 +16,7 @@ export default defineConfig({
     icon({
       include: {
         heroicons: ["*"],
-        "simple-icons": ["github", "discord", "elixir", "phoenixframework", "postgresql"],
+        "simple-icons": ["github", "elixir", "phoenixframework", "postgresql"],
       },
     }),
   ],

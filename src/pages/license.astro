@@ -1,0 +1,113 @@
+---
+import DocPage from "../layouts/DocPage.astro";
+import Button from "../components/Button.astro";
+import A from "../components/A.astro";
+import CodeBlock from "../components/CodeBlock.astro";
+import InfoCard from "../components/InfoCard.astro";
+import { contact, links, pages } from "../data/site";
+
+/* Word for word from LICENSE in the repository. */
+const license = `MIT License
+
+Copyright (c) 2026 phravins
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.`;
+---
+
+<DocPage
+  page="license"
+  eyebrow="Yours to use!"
+  title="License"
+  lead="QuantumBilling is free and open-source software under the MIT License. Use it, change it and share it, for any purpose, at no cost."
+  description="QuantumBilling is released under the MIT License. A plain-language summary, the full licence text, and how it applies to contributions."
+>
+  <Fragment slot="actions">
+    <Button href={links.licenseFile} icon="simple-icons:github">LICENSE on GitHub</Button>
+    <Button href={pages.contributing} variant="outline" icon="heroicons:heart">Ways to contribute</Button>
+  </Fragment>
+
+  <h2 id="in-short">The licence in plain words</h2>
+  <p>
+    The MIT License is one of the shortest and most permissive open-source licences. Here is what it means for you, in brief. The full text below is what
+    actually applies.
+  </p>
+  <ul class="not-prose grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <li>
+      <InfoCard icon="heroicons:check-circle" tone="green" title="You can">
+        Use it for any purpose, including in your business. Run it, copy it, change it, merge it into your own work, share it, sublicense it, and sell it or
+        services around it.
+      </InfoCard>
+    </li>
+    <li>
+      <InfoCard icon="heroicons:document-text" tone="blue" title="You must">
+        Keep the copyright notice and the licence text in every copy, or substantial portion, of the software you pass on.
+      </InfoCard>
+    </li>
+    <li class="sm:col-span-2">
+      <InfoCard icon="heroicons:exclamation-triangle" tone="orange" title="No warranty">
+        It comes as it is. The authors give no warranty and aren't liable for any claim or damage that comes from using it.
+      </InfoCard>
+    </li>
+  </ul>
+  <div class="callout">
+    <p>
+      <strong>This summary is not legal advice.</strong> It is here to help you read the licence, and it doesn't change it. If you need certainty for your
+      situation, ask a lawyer.
+    </p>
+  </div>
+
+  <h2 id="full-text">The full licence text</h2>
+  <p>This is the licence exactly as it appears in the <A href={links.licenseFile}>LICENSE</A> file in the repository.</p>
+  <CodeBlock code={license} label="LICENSE" />
+
+  <h2 id="running-it" data-toc="Running it for a business">Running it for your business</h2>
+  <p>
+    You don't need to ask, register or pay to run QuantumBilling, whether for one shop or for many clients. Billing your customers with it, hosting it for
+    others, and charging for setup or support are all allowed.
+  </p>
+  <p>
+    If you change the code, you don't have to publish your changes. If you share a copy, changed or not, include the copyright notice and the licence text with
+    it. We'd love it if you also sent useful changes back as a pull request, but that is up to you.
+  </p>
+
+  <h2 id="contributions">Your contributions</h2>
+  <p>
+    By contributing to QuantumBilling, you agree that your contribution is licensed under the same MIT License. There is no separate contributor agreement to
+    sign. Only send work you have the right to share under this licence.
+  </p>
+  <p>
+    See <A href={pages.contributing}>Contributing</A> for every way to help, from a star to a pull request.
+  </p>
+
+  <h2 id="third-party" data-toc="Third-party software">Software QuantumBilling uses</h2>
+  <p>
+    QuantumBilling is built on other open-source projects, such as Elixir, Phoenix and PostgreSQL. Each keeps its own licence, and the MIT License above
+    doesn't change it. When you pass on a build that includes them, keep their notices too. The <A href={links.techStack}>tech stack</A> guide lists the
+    main dependencies.
+  </p>
+
+  <h2 id="this-website">This website</h2>
+  <p>
+    The code for this website is open source under the MIT License as well, in the <A href={links.siteRepo}>QB_site</A> repository. Improvements are welcome
+    there too.
+  </p>
+
+  <h2 id="help">Questions?</h2>
+  <p>Email <A href={contact.mailto}>{contact.email}</A>, or read more about the licence at the <A href={links.mitLicense}>Open Source Initiative</A>.</p>
+</DocPage>

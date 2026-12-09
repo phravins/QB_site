@@ -1,0 +1,61 @@
+---
+import { Icon } from "astro-icon/components";
+
+/**
+ * A block of commands or config with a label and a copy button. Pass the code
+ * as a string, so braces and dollar signs need no escaping in the page.
+ */
+interface Props {
+  code: string;
+  /** Shown above the code, and used in the copy button's name. */
+  label?: string;
+}
+
+const { code, label = "Terminal" } = Astro.props;
+---
+
+<div class="not-prose overflow-hidden rounded-3xl bg-panel shadow-card">
+  <div class="flex items-center justify-between gap-3 border-b border-line py-1.5 pr-1.5 pl-5">
+    <span class="font-mono text-[13px] text-subtle">{label}</span>
+    <button
+      type="button"
+      class="copy-code inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-3 text-sm font-medium text-muted transition-colors hover:bg-raised hover:text-strong"
+      data-code={code}
+      aria-label={`Copy: ${label}`}
+    >
+      <Icon name="heroicons:clipboard-document" class="copy-idle size-4" aria-hidden="true" />
+      <Icon name="heroicons:check" class="copy-done hidden size-4 text-tone-green" aria-hidden="true" />
+      <span class="copy-word" aria-hidden="true">Copy</span>
+    </button>
+  </div>
+  <pre class="overflow-x-auto px-5 py-4 font-mono text-[14px] leading-6 text-ink max-md:text-[13px]" tabindex="0"><code>{code}</code></pre>
+</div>
+
+<script>
+  // One live region for every code block on the page.
+  const status = document.createElement("p");
+  status.className = "sr-only";
+  status.setAttribute("aria-live", "polite");
+  document.body.append(status);
+
+  document.querySelectorAll<HTMLButtonElement>(".copy-code").forEach((button) =>
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.code ?? "");
+      } catch {
+        return;
+      }
+      status.textContent = "Copied to the clipboard";
+      const word = button.querySelector(".copy-word");
+      button.querySelector(".copy-idle")?.classList.add("hidden");
+      button.querySelector(".copy-done")?.classList.remove("hidden");
+      if (word) word.textContent = "Copied";
+      window.setTimeout(() => {
+        button.querySelector(".copy-idle")?.classList.remove("hidden");
+        button.querySelector(".copy-done")?.classList.add("hidden");
+        if (word) word.textContent = "Copy";
+        status.textContent = "";
+      }, 1600);
+    }),
+  );
+</script>

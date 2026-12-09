@@ -1,0 +1,166 @@
+---
+import { Icon } from "astro-icon/components";
+import Base from "./Base.astro";
+import Nav from "../components/Nav.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import LinkCard from "../components/LinkCard.astro";
+import Footer from "../components/sections/Footer.astro";
+import { contact, pages, sitePages, type PageKey } from "../data/site";
+
+/**
+ * The layout every long-form page shares: a header like the home page hero,
+ * an "On this page" list built from the article's h2 headings, the article,
+ * then cards for the other pages.
+ */
+interface Props {
+  page: PageKey;
+  eyebrow: string;
+  title: string;
+  lead: string;
+  /** For search results and link previews. */
+  description: string;
+}
+
+const { page, eyebrow, title, lead, description } = Astro.props;
+
+// Render the article first, so the contents list can be read from its headings.
+const article = await Astro.slots.render("default");
+const strip = (html: string) => html.replace(/<[^>]+>/g, "").trim();
+const toc = [...article.matchAll(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g)].flatMap(([, attrs, inner]) => {
+  const id = attrs.match(/\bid="([^"]+)"/)?.[1];
+  const short = attrs.match(/\bdata-toc="([^"]+)"/)?.[1];
+  return id ? [{ id, label: short ?? strip(inner) }] : [];
+});
+
+const others = sitePages.filter((p) => p.key !== page);
+---
+
+<Base title={`${title} · QuantumBilling`} description={description}>
+  <Nav />
+  <main id="main">
+    <header class="relative isolate pt-8 pb-[100px] max-md:pb-[50px]">
+      <div class="tex-hero-grid pointer-events-none absolute inset-x-0 -top-[110px] -z-10 h-[620px]" aria-hidden="true"></div>
+      <div class="wrap flex flex-col items-center">
+        <div class="flex max-w-[800px] flex-col items-center gap-5 text-center">
+          <Eyebrow class="hero-in">{eyebrow}</Eyebrow>
+          <h1 class="t-h1 hero-in text-balance" style="--d: 100ms">{title}</h1>
+          <p class="t-lead hero-in max-w-[56ch] text-pretty" style="--d: 200ms">{lead}</p>
+        </div>
+        {
+          Astro.slots.has("actions") && (
+            <div class="hero-in mt-8 flex flex-wrap items-center justify-center gap-6 max-md:gap-3" style="--d: 300ms">
+              <slot name="actions" />
+            </div>
+          )
+        }
+      </div>
+    </header>
+
+    <div class="wrap grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[220px_minmax(0,1fr)]">
+      {
+        toc.length > 1 && (
+          <aside class="lg:sticky lg:top-8 lg:self-start" aria-label="On this page">
+            <!-- Phones and tablets: a list that opens -->
+            <details class="group rounded-3xl bg-panel shadow-card lg:hidden">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-base font-medium text-strong [&::-webkit-details-marker]:hidden">
+                On this page
+                <Icon name="heroicons:chevron-down" class="size-5 text-muted transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+              </summary>
+              <ol class="flex flex-col px-3 pb-3">
+                {
+                  toc.map((item) => (
+                    <li>
+                      <a href={`#${item.id}`} class="block rounded-2xl px-3 py-2.5 text-base text-muted transition-colors hover:bg-raised hover:text-strong">
+                        {item.label}
+                      </a>
+                    </li>
+                  ))
+                }
+              </ol>
+            </details>
+
+            <!-- Desktop: a list that follows the reader -->
+            <div class="hidden lg:block">
+              <p class="mb-3 text-sm font-medium text-subtle">On this page</p>
+              <ol class="flex flex-col border-l-2 border-line">
+                {
+                  toc.map((item) => (
+                    <li>
+                      <a
+                        href={`#${item.id}`}
+                        data-toc-link={item.id}
+                        class="-ml-0.5 block border-l-2 border-transparent py-1.5 pl-4 text-[15px] leading-6 text-muted transition-colors hover:text-strong aria-[current=true]:border-ink aria-[current=true]:font-medium aria-[current=true]:text-strong"
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  ))
+                }
+              </ol>
+            </div>
+          </aside>
+        )
+      }
+
+      <article class:list={["prose-qb min-w-0 max-w-[760px]", toc.length <= 1 && "lg:col-start-2"]}>
+        <Fragment set:html={article} />
+      </article>
+    </div>
+
+    <section class="section-y" aria-labelledby="keep-reading-title">
+      <div class="wrap flex flex-col gap-16 max-md:gap-10">
+        <SectionHeading id="keep-reading-title" eyebrow="Keep reading" title="More about QuantumBilling." />
+        <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            others.map((p, n) => (
+              <li data-reveal style={`--reveal-delay: ${(n % 3) * 100}ms`}>
+                <LinkCard href={pages[p.key]} icon={p.icon} tone={p.tone} title={p.title} body={p.body} cta="Read more" />
+              </li>
+            ))
+          }
+          <li data-reveal style="--reveal-delay: 200ms">
+            <LinkCard
+              href={contact.mailto}
+              icon="heroicons:envelope"
+              tone="orange"
+              title="Write to us"
+              body="Questions, ideas, or a hand with setup. We read every message."
+              cta={contact.email}
+            />
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  // Mark the section being read in the desktop contents list.
+  const links = new Map<string, HTMLAnchorElement>();
+  document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]").forEach((a) => links.set(a.dataset.tocLink!, a));
+  const headings = [...links.keys()].map((id) => document.getElementById(id)).filter((h): h is HTMLElement => !!h);
+
+  if (headings.length) {
+    const mark = () => {
+      // The last heading above the top third of the window is the one being read.
+      const line = window.innerHeight / 3;
+      let current = headings[0];
+      for (const h of headings) if (h.getBoundingClientRect().top <= line) current = h;
+      links.forEach((a, id) => (id === current.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    };
+    let queued = false;
+    const onScroll = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        mark();
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    mark();
+  }
+</script>

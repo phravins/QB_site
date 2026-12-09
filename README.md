@@ -2,7 +2,18 @@
 
 The marketing site for [QuantumBilling](https://github.com/phravins/QuantumBilling), the free, open-source GST billing app for Indian businesses.
 
-It is a single static page plus a 404 page, built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com). It is dark by default, with a light theme the visitor can switch to. There is no backend, no analytics and no cookies.
+It is a static site built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com). It is dark by default, with a light theme the visitor can switch to. There is no backend, no analytics and no cookies.
+
+| Page | Path |
+|---|---|
+| Home | `/` |
+| Documentation | `/docs/` |
+| Contributing | `/contributing/` |
+| Code of Conduct | `/code-of-conduct/` |
+| License | `/license/` |
+| Accessibility | `/accessibility/` |
+| Security | `/security/` |
+| Not found | `404.html` |
 
 ## Requirements
 
@@ -25,10 +36,14 @@ npm run preview    # serve dist/ locally (runs in the background; stop it with: 
 
 ```
 src/
-├─ data/site.ts            every link and every list of copy: nav, features, FAQ, install options, contributors
-├─ pages/                  index.astro (the home page) and 404.astro
-├─ layouts/Base.astro      <head>, SEO and social meta tags, the theme script
+├─ data/site.ts            every link, the contact address and every list of copy: nav, features, FAQ, install options,
+│                          contributors, ways to contribute, the site's pages
+├─ pages/                  index.astro (the home page), one file per page above, and 404.astro
+├─ layouts/
+│  ├─ Base.astro           <head>, SEO and social meta tags, the theme script
+│  └─ DocPage.astro        the long-form pages: header, "On this page" list, article, "Keep reading" cards
 ├─ components/             shared pieces: Nav, Button, SectionHeading, RingIcon, ThemeToggle, DemoDialog, ...
+│  │                       and for the long-form pages: A, CodeBlock, TableCard, LinkCard, InfoCard
 │  └─ sections/            one file per section of the home page, in page order in index.astro
 ├─ scripts/                reveal on scroll, feature tabs
 ├─ styles/global.css       Tailwind, colour tokens for both themes, type scale, buttons, textures, animations
@@ -49,6 +64,15 @@ public/
 - **Colours** for both themes are the `--qb-*` variables at the top of [`src/styles/global.css`](src/styles/global.css). Components use the semantic names (`bg-page`, `text-muted`, `border-line`, ...), so a change there reaches every section.
 - **Type** uses a small set of classes in `global.css` (`t-h1`, `t-h2`, `t-h3`, `t-h4`, `t-lead`, `t-eyebrow`, `t-letter`, `t-card-title`, `t-tab-title`, ...). Each class carries its own sizes for every screen width, so sections only pick a class.
 
+### Long-form pages
+
+Documentation, Contributing, Code of Conduct, License, Accessibility and Security all use [`src/layouts/DocPage.astro`](src/layouts/DocPage.astro). Write the article as plain HTML inside it:
+
+- Each `<h2 id="...">` becomes an entry in the "On this page" list. Add `data-toc="Short label"` when the heading is too long for the list.
+- Use `<A href="...">` for links (external ones open in a new tab and say so to screen readers), `<CodeBlock code={...} />` for commands with a copy button, `<TableCard label="...">` around a table, `<ol class="steps">` for numbered steps, and `<div class="callout">` for a note.
+- Astro drops the space between a line of text and a component that starts the next line. End the text line with `{" "}` before a line that starts with `<A ...>`.
+- The contact address is `contact` in `site.ts`; use it rather than typing the address.
+
 ### Fonts
 
 - Body and headings use the font stack `"Aspekta", "Inter Variable", system-ui, sans-serif`. Inter is self-hosted through `@fontsource-variable/inter` and is what visitors see unless Aspekta is added.
@@ -67,17 +91,19 @@ Icons are [Heroicons](https://heroicons.com) and [Simple Icons](https://simpleic
 
 ## Deploying
 
-`npm run build` writes plain static files to `dist/`. Any static host can serve them.
+The site is published to GitHub Pages at [quantumbilling.online](https://quantumbilling.online) by the workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). Every push to `main` builds the site with `SITE_URL=https://quantumbilling.online` and deploys `dist/`. You can also run it by hand from the Actions tab. In the repository settings, **Pages → Source** must be set to **GitHub Actions**. [`public/CNAME`](public/CNAME) holds the custom domain.
+
+`npm run build` writes plain static files to `dist/`, so any other static host can serve them too.
 
 Two environment variables set the public address at build time. It is used for the canonical link and the social-sharing image:
 
 | Variable | Default | Example |
 |---|---|---|
-| `SITE_URL` | `https://phravins.github.io` | `https://quantumbilling.example.org` |
+| `SITE_URL` | `https://quantumbilling.online` | `https://phravins.github.io` |
 | `BASE_PATH` | `/` | `/QB_site/` |
 
 - **GitHub Pages, project site** (`https://phravins.github.io/QB_site/`):
-  `BASE_PATH=/QB_site/ npm run build`
+  `SITE_URL=https://phravins.github.io BASE_PATH=/QB_site/ npm run build`
 - **Custom domain** served from the root:
   `SITE_URL=https://your-domain npm run build`
 - **Netlify / Vercel / Cloudflare Pages:** build command `npm run build`, output folder `dist`, Node version 24.
@@ -86,7 +112,9 @@ Two environment variables set the public address at build time. It is used for t
 
 ## Contributing
 
-Issues and pull requests are welcome. For the app itself, see the main repository's [contributing guide](https://github.com/phravins/QuantumBilling/blob/main/CONTRIBUTING.md), and come and say hello on [Discord](https://discord.gg/MSTNyRSPYW).
+Issues and pull requests are welcome, for this site and for the app: stars, forks, feature ideas, bug and security reports, documentation and testing all help. The [Contributing page](https://quantumbilling.online/contributing/) lists every way to take part. Report security problems privately, as the [Security page](https://quantumbilling.online/security/) explains.
+
+Questions? Email [hello@quantumbilling.info](mailto:hello@quantumbilling.info).
 
 ## License
 

@@ -6,28 +6,76 @@
 const repo = "https://github.com/phravins/QuantumBilling";
 const blob = `${repo}/blob/main`;
 
+/** A path on this site, with the base path in front, so links also work under a sub-path. */
+export const page = (path = "") => `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${path}`;
+
+/** The site's own pages. */
+export const pages = {
+  home: page(),
+  docs: page("docs/"),
+  contributing: page("contributing/"),
+  codeOfConduct: page("code-of-conduct/"),
+  license: page("license/"),
+  accessibility: page("accessibility/"),
+  security: page("security/"),
+} as const;
+
+/** One address for questions, ideas, conduct reports and private security reports. */
+export const contact = {
+  email: "hello@quantumbilling.info",
+  mailto: "mailto:hello@quantumbilling.info",
+} as const;
+
+/** The product repository on GitHub. */
 export const links = {
   repo,
+  clone: `${repo}.git`,
   stars: `${repo}/stargazers`,
+  fork: `${repo}/fork`,
   issues: `${repo}/issues`,
+  pulls: `${repo}/pulls`,
+  newBug: `${repo}/issues/new?template=bug_report.md`,
+  newFeature: `${repo}/issues/new?template=feature_request.md`,
+  newAccessibilityIssue: `${repo}/issues/new?template=bug_report.md&title=%5BAccessibility%5D%3A+`,
+  reportVulnerability: `${repo}/security/advisories/new`,
   levelOneIssues: `${repo}/issues?q=is%3Aissue+is%3Aopen+label%3A%22level+1%22`,
-  docs: `${blob}/docs/README.md`,
+  docsFolder: `${repo}/tree/main/docs`,
   gettingStarted: `${blob}/docs/getting-started.md`,
   businessGuide: `${blob}/docs/Business.md`,
   limits: `${blob}/docs/Business.md#18-current-implementation-limits`,
+  configuration: `${blob}/docs/configuration.md`,
+  database: `${blob}/docs/database.md`,
+  architecture: `${blob}/docs/technical-architecture.md`,
+  techStack: `${blob}/docs/tech-stack.md`,
+  development: `${blob}/docs/development.md`,
+  testing: `${blob}/docs/development.md#tests-and-verification`,
   deployment: `${blob}/docs/deployment.md`,
-  otpRelease: `${blob}/docs/deployment.md#otp-release`,
   dockerCompose: `${blob}/docs/deployment.md#docker-compose`,
   runAsService: `${blob}/docs/deployment.md#run-as-a-service`,
+  hardening: `${blob}/docs/deployment.md#security-hardening`,
+  backups: `${blob}/docs/deployment.md#backups-and-recovery`,
+  coolify: `${blob}/docs/deployment-coolify.md`,
   api: `${blob}/docs/api.md`,
-  contributing: `${blob}/CONTRIBUTING.md`,
-  winterOfCode: `${blob}/CONTRIBUTING.md#winter-of-code-social-2026`,
-  codeOfConduct: `${blob}/CODE_OF_CONDUCT.md`,
-  accessibility: `${blob}/ACCESSIBILITY.md`,
-  security: `${blob}/CONTRIBUTING.md#reporting-a-vulnerability`,
-  license: `${blob}/LICENSE`,
-  discord: "https://discord.gg/MSTNyRSPYW",
+  webhooks: `${blob}/docs/webhooks.md`,
+  agents: `${blob}/AGENTS.md`,
+  contributingFile: `${blob}/CONTRIBUTING.md`,
+  licenseFile: `${blob}/LICENSE`,
+  codeOfConductFile: `${blob}/CODE_OF_CONDUCT.md`,
+  accessibilityFile: `${blob}/ACCESSIBILITY.md`,
+  siteRepo: "https://github.com/phravins/QB_site",
+  wocs: "https://woc.codesocial.tech",
   osworks: "https://osworks.in",
+  // Code of Conduct sources
+  covenant: "https://www.contributor-covenant.org/version/2/1/code_of_conduct.html",
+  covenantHome: "https://www.contributor-covenant.org",
+  covenantFaq: "https://www.contributor-covenant.org/faq",
+  covenantTranslations: "https://www.contributor-covenant.org/translations",
+  mozillaLadder: "https://github.com/mozilla/diversity",
+  ccBy: "https://creativecommons.org/licenses/by/4.0/",
+  // Licence and accessibility references
+  mitLicense: "https://opensource.org/license/mit",
+  wcag: "https://www.w3.org/TR/WCAG22/",
+  axe: "https://www.deque.com/axe/devtools/",
 } as const;
 
 export const site = {
@@ -42,7 +90,7 @@ export const nav = [
   { label: "Features", href: "#features" },
   { label: "Self-host", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
-  { label: "Docs", href: links.docs, external: true },
+  { label: "Docs", href: pages.docs },
 ] as const;
 
 /* ---- Hero ---------------------------------------------------------------- */
@@ -178,7 +226,7 @@ export const installOptions = [
   {
     name: "Run it locally",
     tagline: "Try it on your own machine",
-    href: links.gettingStarted,
+    href: `${pages.docs}#run-locally`,
     cta: "Read the setup guide",
     recommended: false,
     points: [
@@ -192,7 +240,7 @@ export const installOptions = [
   {
     name: "Docker Compose",
     tagline: "One host, one command",
-    href: links.dockerCompose,
+    href: `${pages.docs}#docker-compose`,
     cta: "Deploy with Docker",
     recommended: true,
     points: [
@@ -206,7 +254,7 @@ export const installOptions = [
   {
     name: "OTP release",
     tagline: "Full control on your server",
-    href: links.runAsService,
+    href: `${pages.docs}#otp-release`,
     cta: "Run it as a service",
     recommended: false,
     points: [
@@ -264,13 +312,99 @@ export const contributors = [
   { login: "agenticsymphony-tech", avatar: avatar(326739730) },
 ] as const;
 
-export const footerLinks = [
-  { label: "Documentation", href: links.docs },
-  { label: "Contributing", href: links.contributing },
-  { label: "Code of Conduct", href: links.codeOfConduct },
-  { label: "Accessibility", href: links.accessibility },
-  { label: "Security", href: links.security },
-] as const;
+/* ---- Contributing -------------------------------------------------------- */
+
+/* Every way to help, each with somewhere to start. Shown on the Contributing page. */
+export const contributionWays = [
+  {
+    id: "star",
+    icon: "heroicons:star",
+    tone: "orange",
+    title: "Star the repository",
+    body: "One click on GitHub helps other businesses and developers find QuantumBilling.",
+    href: links.repo,
+    cta: "Star on GitHub",
+  },
+  {
+    id: "fork",
+    icon: "git-fork",
+    tone: "violet",
+    title: "Fork it",
+    body: "Make your own copy to experiment, adapt it to your business, or prepare a pull request.",
+    href: links.fork,
+    cta: "Fork on GitHub",
+  },
+  {
+    id: "feature",
+    icon: "heroicons:light-bulb",
+    tone: "orange",
+    title: "Request a feature",
+    body: "Tell us what your business needs and who else it would help. Small ideas count too.",
+    href: links.newFeature,
+    cta: "Suggest a feature",
+  },
+  {
+    id: "bug",
+    icon: "heroicons:bug-ant",
+    tone: "red",
+    title: "Report a bug",
+    body: "A wrong total, a broken page, a confusing step? Tell us what you did and what you expected.",
+    href: links.newBug,
+    cta: "Report a bug",
+  },
+  {
+    id: "security",
+    icon: "heroicons:shield-check",
+    tone: "green",
+    title: "Report a security issue",
+    body: "Found a vulnerability? Thank you. Report it privately, never in a public issue.",
+    href: pages.security,
+    cta: "How to report it",
+  },
+  {
+    id: "docs",
+    icon: "heroicons:book-open",
+    tone: "blue",
+    title: "Improve the docs",
+    body: "Fix a step that didn't work for you, explain something better, or write a missing guide.",
+    href: links.docsFolder,
+    cta: "Open the docs folder",
+  },
+  {
+    id: "testing",
+    icon: "heroicons:beaker",
+    tone: "violet",
+    title: "Test it",
+    body: "Install it, run your real workflows and tell us what broke. Or add the tests we're missing.",
+    href: `${pages.docs}#run-locally`,
+    cta: "Set it up locally",
+  },
+  {
+    id: "code",
+    icon: "heroicons:code-bracket",
+    tone: "blue",
+    title: "Write code",
+    body: "Pick an open issue, ask for it, and send a pull request. Level 1 issues are made for a first one.",
+    href: links.levelOneIssues,
+    cta: "Find a level 1 issue",
+  },
+] as const satisfies ReadonlyArray<{ tone: LineTone } & Record<string, string>>;
+
+/* ---- Site pages ---------------------------------------------------------- */
+
+export type PageKey = "docs" | "contributing" | "codeOfConduct" | "license" | "accessibility" | "security";
+
+/* The pages behind the footer links, also shown as "keep reading" cards at the foot of each one. */
+export const sitePages: ReadonlyArray<{ key: PageKey; title: string; body: string; icon: string; tone: LineTone }> = [
+  { key: "docs", title: "Documentation", body: "Install, configure and run QuantumBilling.", icon: "heroicons:book-open", tone: "blue" },
+  { key: "contributing", title: "Contributing", body: "Every way to help, from a star to a pull request.", icon: "heroicons:heart", tone: "red" },
+  { key: "codeOfConduct", title: "Code of Conduct", body: "How we treat each other, and how to report a problem.", icon: "heroicons:hand-raised", tone: "orange" },
+  { key: "license", title: "License", body: "MIT: use it, change it and share it, free of charge.", icon: "heroicons:scale", tone: "violet" },
+  { key: "accessibility", title: "Accessibility", body: "What works today, what doesn't yet, and how to tell us.", icon: "heroicons:eye", tone: "blue" },
+  { key: "security", title: "Security", body: "How to report a vulnerability, and how the app protects data.", icon: "heroicons:shield-check", tone: "green" },
+];
+
+export const footerLinks = sitePages.map((p) => ({ label: p.title, href: pages[p.key] }));
 
 /* Solid circles with a white icon (the "Why" cards). */
 export const tones = {

@@ -1,0 +1,236 @@
+---
+import DocPage from "../layouts/DocPage.astro";
+import Button from "../components/Button.astro";
+import A from "../components/A.astro";
+import CodeBlock from "../components/CodeBlock.astro";
+import TableCard from "../components/TableCard.astro";
+import LinkCard from "../components/LinkCard.astro";
+import { contact, contributionWays, links, pages } from "../data/site";
+
+const fork = `# After forking on GitHub, with your own username in place of you
+git clone https://github.com/you/QuantumBilling.git
+cd QuantumBilling
+git checkout -b fix-invoice-total`;
+
+const commits = `Fix: Clients Export downloading a tax summary
+Add: client import from CSV/Excel
+Clean: remove unused functions and dead tests`;
+
+const sobelow = `mix archive.install hex sobelow   # once
+mix sobelow --config              # reads .sobelow-conf`;
+---
+
+<DocPage
+  page="contributing"
+  eyebrow="Join in!"
+  title="Contributing"
+  lead="Every contribution is welcome. Star it, fork it, request a feature, report a bug or a security issue, improve the docs, help us test, or write code. Here is how to start."
+  description="Every way to contribute to QuantumBilling: stars, forks, feature requests, bug and security reports, documentation, testing and code. Plus Winter of Code Social 2026."
+>
+  <Fragment slot="actions">
+    <Button href={links.levelOneIssues} icon="simple-icons:github">Find a first issue</Button>
+    <Button href={contact.mailto} variant="outline" icon="heroicons:envelope">Ask us anything</Button>
+  </Fragment>
+
+  <h2 id="ways">Every way to help</h2>
+  <p>
+    You don't need to write code to make QuantumBilling better. Businesses that try it, testers who break it, and writers who explain it help as much as the
+    people who build it. Pick whatever suits you:
+  </p>
+  <ul class="not-prose grid grid-cols-1 gap-4 sm:grid-cols-2">
+    {
+      contributionWays.map((way) => (
+        <li>
+          <LinkCard href={way.href} icon={way.icon} tone={way.tone} title={way.title} body={way.body} cta={way.cta} />
+        </li>
+      ))
+    }
+  </ul>
+  <p>
+    By contributing, you agree that your contribution is licensed under the project's <A href={pages.license}>MIT License</A>. Everyone taking part follows
+    the <A href={pages.codeOfConduct}>Code of Conduct</A>.
+  </p>
+
+  <h2 id="good-reports" data-toc="Bugs and ideas">Reporting bugs and requesting features</h2>
+  <p>Good reports get fixed first. The issue templates ask for what we need; this is what helps most.</p>
+  <h3>A bug report</h3>
+  <ul>
+    <li>What you did, step by step, and what you expected to happen.</li>
+    <li>What happened instead: the message, a screenshot, or the line from the log.</li>
+    <li>The version or commit, how you run it (locally, Docker or a release), and your browser.</li>
+    <li>No real customer data, passwords or keys. Replace them with made-up values.</li>
+  </ul>
+  <h3>A feature request</h3>
+  <ul>
+    <li>The problem first: what you are trying to do, and why it is hard today.</li>
+    <li>Who else it would help, for example every business that files GSTR-1 quarterly.</li>
+    <li>Your idea for a solution, if you have one. Rough is fine.</li>
+  </ul>
+  <p>
+    <A href={links.newBug}>Report a bug</A> or <A href={links.newFeature}>suggest a feature</A> on GitHub. A security problem never goes in a public issue: see
+    the <A href={pages.security}>security page</A>.
+  </p>
+
+  <h2 id="testing">Testing</h2>
+  <p>Testing is one of the most useful things you can do, and you can start today:</p>
+  <ul>
+    <li>
+      <strong>Use it like a business would.</strong> <A href={`${pages.docs}#run-locally`}>Set it up</A>, create clients and invoices, raise an e-way bill, set
+      up a recurring invoice, export GSTR-1. Report anything that is wrong, slow or confusing.
+    </li>
+    <li><strong>Check the numbers.</strong> Compare tax totals with your own working. A paisa out is a bug worth reporting.</li>
+    <li><strong>Try other setups:</strong> VAT businesses, other currencies, phones and tablets, light and dark themes, a keyboard or a screen reader.</li>
+    <li>
+      <strong>Write tests.</strong> Every behaviour change needs one, and gaps are welcome contributions on their own. See{" "}
+      <A href={links.testing}>Tests and verification</A>.
+    </li>
+  </ul>
+
+  <h2 id="first-pull-request">Your first pull request</h2>
+  <ol class="steps">
+    <li>
+      <strong>Talk first for anything beyond a small fix.</strong> Open an issue describing the problem and the change you have in mind. New features, schema
+      changes, new dependencies and anything touching money, tax or permissions are much easier to agree on before they are written.
+    </li>
+    <li>
+      <strong>Fork, clone and branch</strong> from an up-to-date <code>main</code>, one branch per change.
+      <CodeBlock code={fork} />
+    </li>
+    <li>
+      <strong>Set it up</strong> by following <A href={`${pages.docs}#run-locally`}>Run it locally</A>. Read the guides for the area you are changing, and{" "}
+      <A href={links.agents}>AGENTS.md</A> for the code conventions.
+    </li>
+    <li>
+      <strong>Keep the change focused.</strong> A fix and an unrelated refactor are two pull requests. Don't reformat or rename code you aren't otherwise
+      changing.
+    </li>
+    <li><strong>Add a test</strong> for the behaviour you changed, and <strong>update the docs</strong> it affects.</li>
+    <li>
+      <strong>Run the checks</strong> and fix everything they report:
+      <CodeBlock code="mix precommit" />
+    </li>
+    <li>
+      <strong>Open the pull request</strong> against <code>main</code>. Link the issue with <code>Closes #123</code>, using your issue's number. Push any
+      follow-up commits to the same branch.
+    </li>
+  </ol>
+
+  <h3>Commit messages</h3>
+  <p>Start the subject with the kind of change, then say what it does. Use the body for the why.</p>
+  <CodeBlock code={commits} label="Examples" />
+
+  <h2 id="winter-of-code">Winter of Code Social 2026</h2>
+  <p>
+    QuantumBilling is a project in <A href={links.wocs}>Winter of Code Social</A> 2026. If you are contributing through the programme, these steps apply on
+    top of the rest of this page.
+  </p>
+  <ol class="steps">
+    <li>
+      <strong>Register</strong> at <A href={links.wocs}>woc.codesocial.tech</A> before your first pull request. Merged pull requests from contributors who
+      haven't registered don't earn points.
+    </li>
+    <li>
+      <strong>Claim an issue.</strong> Find one labelled <code>level 1</code>, <code>level 2</code> or <code>level 3</code>; start with a{" "}
+      <A href={links.levelOneIssues}>level 1 issue</A>. Comment to ask for it with a line on how you plan to solve it, and wait until a maintainer or mentor
+      assigns it to you.
+    </li>
+    <li>
+      <strong>Keep it moving.</strong> If there's no update from you for about a week, the issue may be given to someone else.
+    </li>
+    <li>
+      <strong>Open your pull request</strong> as described above, and run <code>mix precommit</code> first.
+    </li>
+  </ol>
+  <p>Maintainers and mentors add the labels. Each merged pull request gets the <code>wocs</code> label and one level:</p>
+  <TableCard label="Winter of Code Social points">
+    <thead>
+      <tr><th scope="col">Label</th><th scope="col">Points</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>level 1</code></td><td>2</td></tr>
+      <tr><td><code>level 2</code></td><td>5</td></tr>
+      <tr><td><code>level 3</code></td><td>11</td></tr>
+    </tbody>
+  </TableCard>
+  <p>The maintainer or mentors decide the level, and it is final once the pull request is merged.</p>
+
+  <h2 id="ai-policy">AI policy</h2>
+  <p>AI tools are allowed, with these limits:</p>
+  <ul>
+    <li><strong>Understand every line you submit.</strong> Be ready to explain any part of your change in review. If you can't, it won't be merged.</li>
+    <li><strong>Say how you used AI</strong> in the pull request, for example "used an assistant to draft the tests". "None" is fine too.</li>
+    <li><strong>You are responsible for correctness.</strong> Test it yourself, run <code>mix precommit</code>, and follow the rules on this page.</li>
+    <li><strong>No bulk generated changes:</strong> large rewrites, mass reformatting, or pull requests that don't solve a real issue.</li>
+  </ul>
+  <p>Pull requests that break this policy are closed, and repeated cases may be reported to the Winter of Code Social team.</p>
+
+  <h2 id="checks">Checks before review</h2>
+  <p>
+    There is no CI yet, so reviewers rely on you having run the checks. <code>mix precommit</code> compiles with warnings as errors, removes unused
+    dependencies, formats the code and runs every test. It must finish clean, and it can change files, so review and commit what it changes.
+  </p>
+  <p>
+    For changes to request handling, sign-in, uploads, redirects or raw SQL, also run Sobelow, the Phoenix security scanner. A new finding is fixed, not
+    skipped.
+  </p>
+  <CodeBlock code={sobelow} />
+  <p>
+    Some tests guard the whole project, such as <code>TenantIsolationTest</code>, <code>ScopesTest</code> and <code>DependencyFloorTest</code>. When one
+    fails, fix the cause rather than the test.
+  </p>
+
+  <h2 id="data-rules">Rules that protect the data</h2>
+  <p>
+    QuantumBilling keeps businesses' invoices, tax records and customer data, so a change has to be correct as well as working. These rules aren't style
+    preferences: breaking one leaks data, corrupts records or lets someone do what their role doesn't allow. A pull request that breaks one won't be merged.
+  </p>
+  <ul>
+    <li><strong>Each business stays in its own schema.</strong> Never read a business table without a business chosen; background jobs carry their business with them.</li>
+    <li><strong>Check roles on the server, everywhere.</strong> Any client can send any event to a LiveView, so owner-only actions check the role themselves.</li>
+    <li><strong>Never take server-decided fields from input.</strong> A crafted form must not be able to mark an invoice paid or change its number.</li>
+    <li><strong>Money is integer minor units</strong> (paise, fils, pence) through the <code>Money</code> APIs. No floats, ever.</li>
+    <li><strong>The API sends explicit fields only</strong> and refuses unknown input. A new route needs its own scope and an OpenAPI entry.</li>
+    <li><strong>Outbound requests to addresses users type</strong> go through <code>UrlGuard</code>, with redirects off.</li>
+    <li><strong>No secrets or customer data</strong> in code, fixtures, logs, docs or commits.</li>
+    <li><strong>Add a dependency only when you must,</strong> say why, and commit <code>mix.lock</code> with it.</li>
+  </ul>
+  <p>The full rules, with the reasons behind each one, are in <A href={links.contributingFile}>CONTRIBUTING.md</A>.</p>
+
+  <h2 id="documentation">Documentation</h2>
+  <p>Docs are part of the change. Fixing a step that didn't work for you is a great first contribution. When you change the code, update:</p>
+  <TableCard label="Which guide to update">
+    <thead>
+      <tr><th scope="col">If you changed…</th><th scope="col">Update</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>A workflow, setting or business rule</td><td><A href={links.businessGuide}>Business guide</A></td></tr>
+      <tr><td>A table, column, index or migration</td><td><A href={links.database}>Database</A></td></tr>
+      <tr><td>Processes, jobs or security controls</td><td><A href={links.architecture}>Technical architecture</A></td></tr>
+      <tr><td>An environment variable</td><td><A href={links.configuration}>Configuration</A> and <code>.env.example</code></td></tr>
+      <tr><td>The API</td><td><A href={links.api}>API</A> and <code>openapi.json</code></td></tr>
+      <tr><td>Webhook events or delivery</td><td><A href={links.webhooks}>Webhooks</A></td></tr>
+      <tr><td>Release or deploy steps</td><td><A href={links.deployment}>Deployment</A></td></tr>
+      <tr><td>Screens</td><td>The screenshots in <code>docs/assets/screenshots</code></td></tr>
+    </tbody>
+  </TableCard>
+
+  <h2 id="pull-requests" data-toc="Pull request checklist">What to put in your pull request</h2>
+  <ul>
+    <li><strong>What and why:</strong> the problem, how the change solves it, and the linked issue.</li>
+    <li><strong>How you tested it:</strong> the tests you added, and that <code>mix precommit</code> (and Sobelow, if relevant) ran clean.</li>
+    <li>
+      <strong>Screenshots</strong> for visible changes, checked against the{" "}
+      <A href={`${pages.accessibility}#checklist`}>accessibility checklist</A>.
+    </li>
+    <li><strong>Migrations:</strong> public or per business, whether they change existing data, and how to roll back.</li>
+    <li><strong>Configuration:</strong> any new or changed environment variables.</li>
+    <li><strong>Security and data impact:</strong> who can now see or do something they couldn't before. "None" is a fine answer when it's true.</li>
+    <li><strong>AI use:</strong> how you used it, or "None".</li>
+  </ul>
+
+  <h2 id="help">Questions?</h2>
+  <p>
+    Ask on the issue itself, so others can learn from the answer. For anything else, email <A href={contact.mailto}>{contact.email}</A>. We're glad you're
+    here.
+  </p>
+</DocPage>

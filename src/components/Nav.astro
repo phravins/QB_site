@@ -9,6 +9,9 @@ const home = import.meta.env.BASE_URL;
 // In-page anchors are written against the home page, so they also work from the 404 page.
 const to = (href: string) => (href.startsWith("#") ? `${home}${href}` : href);
 const isExternal = (item: (typeof nav)[number]) => "external" in item && item.external;
+// The page we are on, so its nav link can say so.
+const slash = (path: string) => path.replace(/\/?$/, "/");
+const isCurrent = (href: string) => !href.startsWith("#") && slash(href) === slash(Astro.url.pathname);
 ---
 
 <header class="site-nav relative z-50 px-[15px] py-8 md:px-6 lg:px-12">
@@ -18,7 +21,12 @@ const isExternal = (item: (typeof nav)[number]) => "external" in item && item.ex
       {
         nav.map((item) => (
           <li>
-            <a href={to(item.href)} class="btn btn-outline" {...(isExternal(item) ? { target: "_blank", rel: "noopener" } : {})}>
+            <a
+              href={to(item.href)}
+              class="btn btn-outline aria-[current=page]:bg-raised aria-[current=page]:text-strong"
+              aria-current={isCurrent(item.href) ? "page" : undefined}
+              {...(isExternal(item) ? { target: "_blank", rel: "noopener" } : {})}
+            >
               {item.label}
               {isExternal(item) && <span class="sr-only">(opens in a new tab)</span>}
             </a>
@@ -69,7 +77,8 @@ const isExternal = (item: (typeof nav)[number]) => "external" in item && item.ex
           <li>
             <a
               href={to(item.href)}
-              class="block rounded-2xl px-4 py-3.5 text-lg font-medium text-strong transition-colors hover:bg-raised"
+              class="block rounded-2xl px-4 py-3.5 text-lg font-medium text-strong transition-colors hover:bg-raised aria-[current=page]:bg-raised"
+              aria-current={isCurrent(item.href) ? "page" : undefined}
               {...(isExternal(item) ? { target: "_blank", rel: "noopener" } : {})}
             >
               {item.label}

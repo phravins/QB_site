@@ -1,0 +1,26 @@
+---
+import RingIcon from "./RingIcon.astro";
+import type { LineTone } from "../data/site";
+
+/**
+ * The same card as LinkCard, without the link: an icon, a title and a few
+ * lines. Used for summaries on the policy pages.
+ */
+interface Props {
+  icon: string;
+  tone: LineTone;
+  title: string;
+  /** Heading level for the title, so it fits the page outline. */
+  as?: "h3" | "h4" | "p";
+}
+
+const { icon, tone, title, as: Title = "h3" } = Astro.props;
+---
+
+<div class="flex h-full flex-col gap-6 rounded-[32px] bg-panel p-8 shadow-card max-md:gap-5 max-md:p-6">
+  <RingIcon icon={icon} tone={tone} size="56px" iconSize="28px" />
+  <div class="flex flex-1 flex-col gap-2">
+    <Title class="t-tab-title">{title}</Title>
+    <div class="text-base text-muted"><slot /></div>
+  </div>
+</div>

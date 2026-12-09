@@ -1,0 +1,48 @@
+---
+import { Icon } from "astro-icon/components";
+import RingIcon from "./RingIcon.astro";
+import type { LineTone } from "../data/site";
+
+/**
+ * A whole card that is one link: icon, title, a line of text and a call to
+ * action. Used for the guides, the ways to contribute and "keep reading".
+ */
+interface Props {
+  href: string;
+  icon: string;
+  tone: LineTone;
+  title: string;
+  body: string;
+  cta?: string;
+  /** Heading level for the title, so it fits the page outline. */
+  as?: "h2" | "h3" | "p";
+}
+
+const { href, icon, tone, title, body, cta, as: Title = "h3" } = Astro.props;
+const external = /^https?:\/\//.test(href);
+---
+
+<a
+  href={href}
+  class="group flex h-full flex-col gap-6 rounded-[32px] bg-panel p-8 shadow-card transition-transform duration-200 hover:-translate-y-1 max-md:gap-5 max-md:p-6"
+  {...external ? { target: "_blank", rel: "noopener" } : {}}
+>
+  <RingIcon icon={icon} tone={tone} size="56px" iconSize="28px" />
+  <span class="flex flex-1 flex-col gap-2">
+    <Title class="t-tab-title">{title}</Title>
+    <span class="text-base text-muted">{body}</span>
+  </span>
+  {
+    cta && (
+      <span class="inline-flex items-center gap-1.5 text-base font-medium text-ink transition-colors group-hover:text-strong">
+        {cta}
+        <Icon
+          name={external ? "heroicons:arrow-up-right" : "heroicons:arrow-right"}
+          class="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+          aria-hidden="true"
+        />
+      </span>
+    )
+  }
+  {external && <span class="sr-only">(opens in a new tab)</span>}
+</a>

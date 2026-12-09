@@ -421,6 +421,236 @@
   :root[data-theme="light"] .tex-dashed {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M89.5 0V90M0 89.5H90' fill='none' stroke='%23D1D5DB' stroke-dasharray='4 4'/%3E%3C/svg%3E");
   }
+
+  /* ---- Long-form pages (docs, contributing, policies) --------------------- */
+
+  /*
+   * Body copy in the card-text size; headings from the section scale. Every
+   * rule skips anything inside .not-prose, so cards and buttons placed in the
+   * article keep their own styles.
+   */
+  .prose-qb {
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--qb-muted);
+  }
+
+  .prose-qb > :where(* + *) {
+    margin-top: 1.15em;
+  }
+
+  .prose-qb :where(h2):not(:where(.not-prose, .not-prose *)) {
+    margin-top: 2.6em;
+    font-size: 32px;
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.64px;
+    color: var(--qb-strong);
+    text-wrap: balance;
+  }
+
+  .prose-qb :where(h3):not(:where(.not-prose, .not-prose *)) {
+    margin-top: 1.9em;
+    font-size: 22px;
+    line-height: 1.35;
+    font-weight: 500;
+    letter-spacing: -0.22px;
+    color: var(--qb-strong);
+  }
+
+  .prose-qb > :where(h2:first-child, h3:first-child) {
+    margin-top: 0;
+  }
+
+  .prose-qb > :where(h2 + *, h3 + *) {
+    margin-top: 0.6em;
+  }
+
+  .prose-qb :where(h2, h3) {
+    scroll-margin-top: 24px;
+  }
+
+  .prose-qb :where(p, li) {
+    text-wrap: pretty;
+  }
+
+  .prose-qb :where(strong):not(:where(.not-prose *)) {
+    font-weight: 600;
+    color: var(--qb-ink);
+  }
+
+  .prose-qb :where(a):not(:where(.not-prose, .not-prose *)) {
+    color: var(--qb-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--qb-line-strong);
+    text-underline-offset: 4px;
+    transition:
+      color 0.2s,
+      text-decoration-color 0.2s;
+  }
+
+  .prose-qb :where(a):not(:where(.not-prose, .not-prose *)):hover {
+    color: var(--qb-strong);
+    text-decoration-color: currentColor;
+  }
+
+  .prose-qb :where(ul, ol):not(:where(.not-prose, .not-prose *)) {
+    padding-left: 1.4em;
+  }
+
+  .prose-qb :where(ul):not(:where(.not-prose, .not-prose *)) {
+    list-style: disc;
+  }
+
+  .prose-qb :where(ol):not(:where(.not-prose, .not-prose *)) {
+    list-style: decimal;
+  }
+
+  .prose-qb :where(li + li):not(:where(.not-prose *)) {
+    margin-top: 0.5em;
+  }
+
+  .prose-qb :where(li > ul, li > ol):not(:where(.not-prose *)) {
+    margin-top: 0.5em;
+  }
+
+  .prose-qb :where(li):not(:where(.not-prose *))::marker {
+    color: var(--qb-faint);
+  }
+
+  .prose-qb :where(code, kbd) {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  .prose-qb :where(code):not(:where(pre code, .not-prose *)) {
+    padding: 0.12em 0.4em;
+    border-radius: 6px;
+    background-color: var(--qb-raised);
+    font-size: 0.85em;
+    color: var(--qb-ink);
+    overflow-wrap: anywhere;
+  }
+
+  .prose-qb :where(kbd) {
+    padding: 0.1em 0.45em;
+    border-radius: 6px;
+    box-shadow: inset 0 -1px 0 var(--qb-line-strong), 0 0 0 1px var(--qb-line);
+    font-size: 0.8em;
+    color: var(--qb-ink);
+  }
+
+  .prose-qb :where(hr) {
+    margin-block: 2.5em;
+    border-color: var(--qb-line);
+  }
+
+  /* Tables sit in a scrolling card, so wide ones never widen the page. */
+  .prose-qb :where(.table-card) {
+    overflow-x: auto;
+    border-radius: 24px;
+    background-color: var(--qb-panel);
+    box-shadow: var(--qb-shadow-card);
+  }
+
+  .prose-qb :where(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .prose-qb :where(th, td) {
+    padding: 14px 20px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .prose-qb :where(th) {
+    font-weight: 500;
+    color: var(--qb-strong);
+    border-bottom: 1px solid var(--qb-line);
+  }
+
+  .prose-qb :where(tr + tr) :where(td) {
+    border-top: 1px solid var(--qb-line);
+  }
+
+  .prose-qb :where(td:first-child) {
+    color: var(--qb-ink);
+  }
+
+  /* Blocks inside a list item (a command under a step) get the same rhythm. */
+  .prose-qb :where(li > * + *):not(:where(.not-prose *)) {
+    margin-top: 0.75em;
+  }
+
+  /* Numbered steps: the number sits in a ringed circle, like the icon bubbles. */
+  .prose-qb :where(ol.steps) {
+    list-style: none;
+    padding-left: 0;
+    counter-reset: step;
+  }
+
+  .prose-qb :where(ol.steps > li) {
+    position: relative;
+    padding-left: 52px;
+    counter-increment: step;
+  }
+
+  .prose-qb :where(ol.steps > li + li) {
+    margin-top: 1.6em;
+  }
+
+  .prose-qb :where(ol.steps > li)::before {
+    content: counter(step);
+    position: absolute;
+    top: -3px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9999px;
+    background-color: var(--qb-panel);
+    box-shadow: var(--qb-shadow-ring);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--qb-strong);
+  }
+
+  /* A quiet panel for an aside: a note, a warning, a contact. */
+  .prose-qb :where(.callout) {
+    padding: 20px 24px;
+    border-radius: 24px;
+    background-color: var(--qb-raised);
+    color: var(--qb-ink);
+  }
+
+  .prose-qb :where(.callout) > :where(* + *) {
+    margin-top: 0.6em;
+  }
+
+  @media (max-width: 767px) {
+    .prose-qb {
+      font-size: 16px;
+      letter-spacing: -0.16px;
+    }
+
+    .prose-qb :where(h2):not(:where(.not-prose, .not-prose *)) {
+      font-size: 26px;
+      letter-spacing: -0.52px;
+    }
+
+    .prose-qb :where(h3):not(:where(.not-prose, .not-prose *)) {
+      font-size: 20px;
+    }
+
+    .prose-qb :where(th, td) {
+      padding: 12px 16px;
+      font-size: 15px;
+    }
+  }
 }
 
 /* ---- Layout and surfaces ------------------------------------------------- */

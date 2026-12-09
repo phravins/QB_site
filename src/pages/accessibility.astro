@@ -1,0 +1,137 @@
+---
+import DocPage from "../layouts/DocPage.astro";
+import Button from "../components/Button.astro";
+import A from "../components/A.astro";
+import { contact, links, pages } from "../data/site";
+---
+
+<DocPage
+  page="accessibility"
+  eyebrow="For everyone!"
+  title="Accessibility"
+  lead="Business owners, accountants and their customers all use QuantumBilling. Some use a keyboard instead of a mouse, a screen reader, zoom or high-contrast settings. Here is what we aim for, what works today, what doesn't yet, and how to tell us."
+  description="QuantumBilling's accessibility statement: our WCAG 2.2 AA target, what works today, known gaps, how to report a problem, and the contributor checklist."
+>
+  <Fragment slot="actions">
+    <Button href={links.newAccessibilityIssue} icon="simple-icons:github">Report a problem</Button>
+    <Button href={contact.mailto} variant="outline" icon="heroicons:envelope">Email us</Button>
+  </Fragment>
+
+  <h2 id="target">Our target</h2>
+  <p>
+    We aim to meet <A href={links.wcag}>WCAG 2.2</A> Level AA across the app, including the public invoice and payment pages that your customers open.
+  </p>
+  <p>
+    In India this is also the bar that the Rights of Persons with Disabilities Act, 2016, the Guidelines for Indian Government Websites (GIGW 3.0) and IS
+    17802 point to. It matters if you run QuantumBilling for a public-sector body.
+  </p>
+  <div class="callout">
+    <p>
+      <strong>We have not had a formal audit.</strong> This is a target, not a claim that the app conforms.
+    </p>
+  </div>
+
+  <h2 id="what-works">What works today</h2>
+  <ul>
+    <li><strong>Language and structure.</strong> Pages declare their language, and every layout has a main landmark.</li>
+    <li>
+      <strong>Skip link.</strong> The first <kbd>Tab</kbd> on any page shows <strong>Skip to content</strong>, which moves focus past the navigation to the main
+      content.
+    </li>
+    <li><strong>Labelled forms.</strong> Each field is tied to its label, and errors are shown next to the field.</li>
+    <li><strong>Icon buttons.</strong> Buttons that show only an icon have an accessible name.</li>
+    <li>
+      <strong>Visible focus.</strong> Buttons and links show a focus outline. Text fields darken their border on focus, with at least 3:1 contrast in both
+      themes.
+    </li>
+    <li><strong>Messages.</strong> Flash messages are announced by screen readers.</li>
+    <li><strong>Dialogs.</strong> Confirmations use the native dialog element, which keeps focus inside and closes with <kbd>Esc</kbd>.</li>
+    <li><strong>Motion.</strong> Animations and transitions turn off when your system asks for reduced motion.</li>
+    <li><strong>Themes.</strong> Light and dark themes follow your system setting, and you can switch them yourself.</li>
+  </ul>
+
+  <h2 id="known-gaps">Known gaps</h2>
+  <ul>
+    <li>
+      <strong>PDF invoices are not tagged PDFs.</strong> A screen reader may read them out of order. The HTML version of each invoice is the accessible
+      alternative.
+    </li>
+    <li>
+      <strong>Dashboard charts</strong> have no text or table alternative yet. The numbers behind them are on the Invoices and Clients pages.
+    </li>
+    <li>
+      <strong>No full screen-reader pass yet.</strong> Pages have been checked with a keyboard, but not end to end with NVDA, JAWS or VoiceOver.
+    </li>
+    <li>
+      <strong>Colour in the invoice designer.</strong> You can choose invoice colours that don't contrast enough, and the designer doesn't warn you yet.
+    </li>
+  </ul>
+  <p>
+    Can you help close one of these? Accessibility fixes and testing with assistive technology are especially welcome. See{" "}
+    <A href={pages.contributing}>Contributing</A>.
+  </p>
+
+  <h2 id="report" data-toc="Reporting a problem">Reporting a problem</h2>
+  <p>
+    <A href={links.newAccessibilityIssue}>Open a GitHub issue</A> with the word <strong>Accessibility</strong> in the title, or email{" "}
+    <A href={contact.mailto}>{contact.email}</A> if you'd rather not post publicly. It helps to include:
+  </p>
+  <ul>
+    <li>the page or link, for example the invoice list or a public payment link;</li>
+    <li>what you tried to do, and what happened;</li>
+    <li>your browser, and any assistive technology such as a screen reader, zoom or voice control, with versions if you know them.</li>
+  </ul>
+  <p>
+    We treat an accessibility bug that stops someone from finishing a task, such as signing in, creating an invoice or paying one, as seriously as any other
+    bug that blocks that task.
+  </p>
+
+  <h2 id="checklist">Contributor checklist</h2>
+  <p>Check these before you open a pull request that changes the user interface:</p>
+  <ul>
+    <li>
+      <strong>Labels.</strong> Every field uses <code>&lt;.input&gt;</code> with a <code>label</code>, or has a <code>&lt;label&gt;</code> tied to it. A
+      placeholder is not a label.
+    </li>
+    <li>
+      <strong>Names for icons and images.</strong> Icon-only buttons and links have an <code>aria-label</code>. Images have <code>alt</code> text, or
+      <code>alt=""</code> if they are only decoration.
+    </li>
+    <li>
+      <strong>Keyboard.</strong> You can reach and use everything with <kbd>Tab</kbd>, <kbd>Shift</kbd>+<kbd>Tab</kbd>, <kbd>Enter</kbd>, <kbd>Space</kbd>
+      and <kbd>Esc</kbd>, in a sensible order, and you can always see where focus is. Use a <code>&lt;button&gt;</code> for actions and a link for navigation,
+      not a clickable <code>&lt;div&gt;</code>.
+    </li>
+    <li>
+      <strong>Contrast.</strong> Text has at least 4.5:1 contrast (3:1 for large text). Borders, icons and focus indicators have at least 3:1. Check both light
+      and dark themes.
+    </li>
+    <li><strong>Not colour alone.</strong> Status, errors and required fields also use text or an icon, not only colour.</li>
+    <li>
+      <strong>Changes are announced.</strong> New errors, flashes and loading states can be heard by a screen reader, for example with
+      <code>role="alert"</code>, <code>role="status"</code> or <code>aria-live</code>.
+    </li>
+    <li>
+      <strong>Landmarks.</strong> New layouts include the <code>skip_link</code> component and a <code>&lt;main id="main-content" tabindex="-1"&gt;</code>.
+    </li>
+    <li><strong>Motion.</strong> New animations respect <code>prefers-reduced-motion</code>.</li>
+    <li>
+      <strong>Tested.</strong> You checked the change with a keyboard only, and with an automated checker such as <A href={links.axe}>axe DevTools</A> or
+      Lighthouse. If you can, try a screen reader too: NVDA on Windows, or VoiceOver on macOS and iOS.
+    </li>
+  </ul>
+
+  <h2 id="this-website">This website</h2>
+  <p>This site aims for the same WCAG 2.2 AA target as the app. It is built to work with a keyboard and a screen reader:</p>
+  <ul>
+    <li>A skip link, a main landmark, and one heading outline per page.</li>
+    <li>The feature tabs follow the standard tabs pattern: arrow keys, <kbd>Home</kbd> and <kbd>End</kbd> move between them.</li>
+    <li>The theme switch says whether it is on, and remembers your choice.</li>
+    <li>Links that open in a new tab say so to screen readers.</li>
+    <li>The demo video plays in a dialog that closes with <kbd>Esc</kbd> and returns focus to the button that opened it.</li>
+    <li>Animations stop when your system asks for reduced motion.</li>
+  </ul>
+  <p>
+    Found a problem on this site? Email <A href={contact.mailto}>{contact.email}</A>, or open an issue in the <A href={links.siteRepo}>QB_site</A> repository.
+  </p>
+</DocPage>

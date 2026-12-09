@@ -1,0 +1,17 @@
+---
+/**
+ * A table in a rounded card that scrolls sideways on narrow screens instead of
+ * widening the page. The label names the scrolling region for screen readers.
+ */
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div class="table-card" role="region" aria-label={label} tabindex="0">
+  <table>
+    <slot />
+  </table>
+</div>

@@ -1,0 +1,330 @@
+---
+import DocPage from "../layouts/DocPage.astro";
+import Button from "../components/Button.astro";
+import A from "../components/A.astro";
+import CodeBlock from "../components/CodeBlock.astro";
+import TableCard from "../components/TableCard.astro";
+import LinkCard from "../components/LinkCard.astro";
+import { contact, links, pages, site } from "../data/site";
+
+const clone = `git clone ${links.clone}
+cd QuantumBilling`;
+
+const envKeys = `cp .env.example .env
+
+# Run this three times, once for each key, and paste each result into .env:
+# SECRET_KEY_BASE, TOTP_ENCRYPTION_KEY and SECRETS_ENCRYPTION_KEY
+openssl rand -base64 48`;
+
+const deps = `mix local.hex --force
+mix local.rebar --force
+mix deps.get`;
+
+const database = `mix ecto.create
+mix ecto.migrate`;
+
+const assets = `mix assets.setup
+mix assets.build`;
+
+const seedEnv = `SEED_ADMIN_EMAIL=you@example.com
+SEED_ADMIN_USERNAME=you
+SEED_ADMIN_PASSWORD=`;
+
+const composeEnv = `# .env, next to docker-compose.yml
+DATABASE_USER=quantum_billing
+DATABASE_PASSWORD=
+SECRET_KEY_BASE=
+TOTP_ENCRYPTION_KEY=
+SECRETS_ENCRYPTION_KEY=
+PHX_HOST=localhost`;
+
+const composeKeys = `openssl rand -hex 24        # DATABASE_PASSWORD (URL-safe)
+openssl rand -base64 48     # each of the three keys, separately`;
+
+const composeUp = `docker compose up -d --build
+docker compose ps`;
+
+const composeOps = `# Optional first account, from SEED_ADMIN_* set before the containers were created
+docker compose exec app bin/quantum_billing eval 'Application.ensure_all_started(:quantum_billing); QuantumBilling.Release.seed()'
+
+# Logs
+docker compose logs --tail=100 app migrate
+
+# Upgrade: back up first, then rebuild. Migrations run before the new app starts.
+git pull && docker compose up -d --build`;
+
+const composeBackup = `docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" -Fc "$POSTGRES_DB"' > quantum_billing.dump
+docker compose cp app:/app/uploads ./uploads-backup`;
+
+const release = `mix deps.get --only prod
+MIX_ENV=prod mix assets.deploy
+MIX_ENV=prod mix release`;
+
+const releaseRun = `_build/prod/rel/quantum_billing/bin/migrate
+_build/prod/rel/quantum_billing/bin/server`;
+
+const health = `curl --fail http://localhost:4000/health
+# {"status":"ok","database":"ok"}`;
+
+const backup = `pg_dump --dbname="$DATABASE_URL" -Fc > quantum_billing.dump
+cp -a /var/lib/quantum_billing/uploads ./uploads-backup`;
+
+const guides = [
+  { href: links.gettingStarted, icon: "heroicons:rocket-launch", tone: "blue", title: "Getting started", body: "Local setup, the seed account and signing in." },
+  { href: links.businessGuide, icon: "heroicons:briefcase", tone: "orange", title: "Business guide", body: "GST and VAT, currencies and every billing workflow." },
+  { href: links.configuration, icon: "heroicons:adjustments-horizontal", tone: "violet", title: "Configuration", body: "Every environment variable, SMTP, payments and portals." },
+  { href: links.deployment, icon: "heroicons:server-stack", tone: "green", title: "Deployment", body: "Releases, Docker, systemd, nginx, upgrades and backups." },
+  { href: links.coolify, icon: "heroicons:cloud", tone: "blue", title: "Coolify", body: "Deploy on Coolify, or another platform that runs Compose." },
+  { href: links.database, icon: "heroicons:circle-stack", tone: "orange", title: "Database", body: "Schemas, tables, relationships and migrations." },
+  { href: links.architecture, icon: "heroicons:cpu-chip", tone: "violet", title: "Architecture", body: "Requests, jobs, documents, business access and security." },
+  { href: links.techStack, icon: "heroicons:square-3-stack-3d", tone: "red", title: "Tech stack", body: "Each technology, its version and why it is there." },
+  { href: links.development, icon: "heroicons:wrench-screwdriver", tone: "green", title: "Development", body: "Repository map, Mix commands and tests." },
+  { href: links.api, icon: "heroicons:code-bracket", tone: "blue", title: "REST API", body: "API keys, scopes, endpoints, errors and idempotency." },
+  { href: links.webhooks, icon: "heroicons:bolt", tone: "orange", title: "Webhooks", body: "Signed events, verification, retries and secret rotation." },
+  { href: links.docsFolder, icon: "heroicons:folder-open", tone: "violet", title: "All the docs", body: "Every guide in the repository, in reading order." },
+] as const;
+---
+
+<DocPage
+  page="docs"
+  eyebrow="Read me!"
+  title="Documentation"
+  lead="Everything you need to install QuantumBilling, configure it and keep it running: on your laptop, with Docker, or on your own server."
+  description="Install QuantumBilling locally, with Docker Compose or as an OTP release. Requirements, configuration, backups, upgrades and every guide."
+>
+  <Fragment slot="actions">
+    <Button href="#run-locally" icon="heroicons:rocket-launch">Run it locally</Button>
+    <Button href={links.docsFolder} variant="outline" icon="simple-icons:github">Docs on GitHub</Button>
+  </Fragment>
+
+  <h2 id="overview">Overview</h2>
+  <p>
+    QuantumBilling is a free, open-source GST billing app for Indian businesses, built with Elixir, Phoenix LiveView and PostgreSQL. This page covers release
+    <strong>{site.version}</strong>. You run it yourself, so your invoices and customer data stay in a database you control.
+  </p>
+  <p>There are three ways to run it. Pick the one that fits what you want to do:</p>
+  <ul class="not-prose grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <li><LinkCard href="#run-locally" icon="heroicons:computer-desktop" tone="blue" title="Run it locally" body="Try it, or work on the code." cta="Set it up" /></li>
+    <li><LinkCard href="#docker-compose" icon="heroicons:cube" tone="green" title="Docker Compose" body="One host, one command. Recommended." cta="Deploy it" /></li>
+    <li><LinkCard href="#otp-release" icon="heroicons:server" tone="violet" title="OTP release" body="Full control with systemd and nginx." cta="Build it" /></li>
+  </ul>
+
+  <h2 id="requirements" data-toc="Requirements">What you need</h2>
+  <p>To run it from source, on your machine or a server:</p>
+  <TableCard label="Requirements">
+    <thead>
+      <tr><th scope="col">Tool</th><th scope="col">Version</th><th scope="col">Used for</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Elixir and Erlang/OTP</td><td>Elixir 1.18.3, OTP 27</td><td>Running the app. <code>.tool-versions</code> pins both for asdf or mise.</td></tr>
+      <tr><td>PostgreSQL</td><td>16</td><td>All data. The <code>pg_trgm</code> extension must be available.</td></tr>
+      <tr><td>Chromium or Chrome</td><td>Any recent</td><td>PDF invoices. Set <code>PDF_CHROME_PATH</code> if it isn't on your <code>PATH</code>.</td></tr>
+      <tr><td>OpenSSL</td><td>Any</td><td>Generating secret keys.</td></tr>
+      <tr><td>Git</td><td>Any</td><td>Getting and updating the source.</td></tr>
+    </tbody>
+  </TableCard>
+  <p>
+    Node.js is not needed: Mix downloads its own Tailwind and esbuild. With Docker Compose, the only thing you need on the host is Docker with the Compose
+    plugin.
+  </p>
+
+  <h2 id="run-locally">Run it locally</h2>
+  <p>The quickest way to try QuantumBilling, and the way to work on it. Run every command from the repository root.</p>
+  <ol class="steps">
+    <li>
+      <strong>Get the code.</strong>
+      <CodeBlock code={clone} />
+    </li>
+    <li>
+      <strong>Create your settings file.</strong> Copy the template, then fill in <code>DB_USERNAME</code> and <code>DB_PASSWORD</code> with your PostgreSQL
+      login, and generate the three keys.
+      <CodeBlock code={envKeys} />
+    </li>
+    <li>
+      <strong>Install the dependencies.</strong>
+      <CodeBlock code={deps} />
+    </li>
+    <li>
+      <strong>Create and migrate the database.</strong>
+      <CodeBlock code={database} />
+    </li>
+    <li>
+      <strong>Build the assets.</strong>
+      <CodeBlock code={assets} />
+    </li>
+    <li>
+      <strong>Start the server</strong>, then open <A href="http://localhost:4000">http://localhost:4000</A>.
+      <CodeBlock code="mix phx.server" />
+    </li>
+  </ol>
+
+  <div class="callout">
+    <p>
+      <strong>Keep your keys safe.</strong> The encryption keys protect stored secrets such as SMTP passwords and two-factor codes. If you replace them later,
+      that data can no longer be read. Never commit <code>.env</code>; it is already in <code>.gitignore</code>.
+    </p>
+  </div>
+
+  <h3>Your first account</h3>
+  <p>
+    <strong>Register in the browser.</strong> While there are no users yet, the first person to register at <code>/users/register</code> becomes the owner. Without
+    an SMTP server, the confirmation email appears at <A href="http://localhost:4000/dev/mailbox">/dev/mailbox</A>. Everyone after that joins by invitation.
+  </p>
+  <p>
+    <strong>Or seed an account.</strong> Add these to <code>.env</code> with a password of your own (8 to 72 characters), run
+    <code>mix run priv/repo/seeds.exs</code>, then sign in at <code>/users/log-in</code>.
+  </p>
+  <CodeBlock code={seedEnv} label=".env" />
+  <p>The seed creates only your account and placeholder company details. Replace those under Settings before you send a real invoice.</p>
+
+  <h2 id="docker-compose">Docker Compose</h2>
+  <p>
+    The recommended way to run QuantumBilling on one server. It starts PostgreSQL 16, runs the migrations in a one-shot container, then starts the app. The
+    image includes Chromium and fonts for PDFs.
+  </p>
+  <ol class="steps">
+    <li>
+      <strong>Get the code</strong> on the server, as in step 1 above.
+    </li>
+    <li>
+      <strong>Create <code>.env</code> next to <code>docker-compose.yml</code>.</strong> Compose refuses to start until each of these has a value.
+      <code>PHX_HOST</code> is the host name people will use, or <code>localhost</code> for a trial.
+      <CodeBlock code={composeEnv} label=".env" />
+    </li>
+    <li>
+      <strong>Generate the password and keys</strong> and paste them in.
+      <CodeBlock code={composeKeys} />
+    </li>
+    <li>
+      <strong>Start it.</strong> The app is up when <code>docker compose ps</code> shows it as healthy.
+      <CodeBlock code={composeUp} />
+    </li>
+  </ol>
+  <TableCard label="Docker Compose settings">
+    <thead>
+      <tr><th scope="col">Setting</th><th scope="col">Default</th><th scope="col">Meaning</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>APP_BIND</code></td><td><code>127.0.0.1</code></td><td>The host address the app is published on. Keep it on loopback and put an HTTPS reverse proxy in front.</td></tr>
+      <tr><td><code>APP_PORT</code></td><td><code>4000</code></td><td>The host port.</td></tr>
+      <tr><td><code>DATABASE_NAME</code></td><td><code>quantum_billing_prod</code></td><td>The database name.</td></tr>
+      <tr><td><code>TRUSTED_PROXIES</code></td><td>Empty</td><td>Your proxy's address, so rate limits and the audit log see real client addresses.</td></tr>
+    </tbody>
+  </TableCard>
+
+  <h3>Accounts, logs and upgrades</h3>
+  <CodeBlock code={composeOps} />
+  <p>Back up the database and uploaded logos from the running stack:</p>
+  <CodeBlock code={composeBackup} />
+  <div class="callout">
+    <p>
+      <strong><code>docker compose down -v</code> deletes your database and uploads.</strong> It is a local reset, never an upgrade step. Plain
+      <code>docker compose down</code> keeps them.
+    </p>
+  </div>
+  <p>
+    On Coolify, use <code>docker-compose.coolify.yml</code> instead: Coolify generates the secrets and the app runs its own migrations.{" "}
+    <A href={links.coolify}>Deploying on Coolify</A> explains the setup.
+  </p>
+
+  <h2 id="otp-release">OTP release on your own server</h2>
+  <p>
+    For full control: build a release, run it as a systemd service, and put nginx or another HTTPS proxy in front. No Redis, object store or separate worker
+    is needed; background jobs run inside the app.
+  </p>
+  <ol class="steps">
+    <li>
+      <strong>Build it</strong> from a clean checkout, with Elixir 1.18.3 and OTP 27, on the same OS family as your server.
+      <CodeBlock code={release} />
+    </li>
+    <li>
+      <strong>Give it its settings</strong> through the service environment: <code>DATABASE_URL</code>, <code>PHX_HOST</code>, the three keys,
+      <code>UPLOADS_DIR</code>, <code>SMTP_HOST</code> and any providers you use. Keep them in a root-owned file or your secret manager, never inside the
+      release.
+    </li>
+    <li>
+      <strong>Migrate, then start.</strong>
+      <CodeBlock code={releaseRun} />
+    </li>
+  </ol>
+  <div class="callout">
+    <p>
+      <strong>Always run it behind an HTTPS proxy, and never expose its port directly.</strong> The app trusts the <code>X-Forwarded-Proto</code> header, so
+      the proxy must set it on every request. The proxy also needs to replace <code>X-Forwarded-For</code> and pass the websocket upgrade.
+    </p>
+  </div>
+  <p>
+    The deployment guide has a ready systemd unit, an nginx config, and the hardening checklist for your database, host and secrets:{" "}
+    <A href={links.runAsService}>Run as a service</A> and <A href={links.hardening}>Security hardening</A>.
+  </p>
+
+  <h2 id="configuration">Configuration</h2>
+  <p>
+    Settings come from environment variables: <code>.env</code> on your machine, or the service environment on a server. These are the ones most installations
+    need. The <A href={links.configuration}>configuration guide</A> lists every variable.
+  </p>
+  <TableCard label="Main environment variables">
+    <thead>
+      <tr><th scope="col">Variable</th><th scope="col">What it does</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>DATABASE_URL</code></td><td>The PostgreSQL connection in production. Locally, <code>DB_USERNAME</code>, <code>DB_PASSWORD</code> and friends are used instead.</td></tr>
+      <tr><td><code>PHX_HOST</code></td><td>The public host name, such as <code>billing.example.com</code>. Required in production.</td></tr>
+      <tr><td><code>SECRET_KEY_BASE</code></td><td>Signs sessions and cookies. Required everywhere.</td></tr>
+      <tr><td><code>TOTP_ENCRYPTION_KEY</code></td><td>Encrypts two-factor secrets. Required everywhere; keep it across upgrades.</td></tr>
+      <tr><td><code>SECRETS_ENCRYPTION_KEY</code></td><td>Encrypts stored SMTP and provider secrets. Required everywhere; keep it across upgrades.</td></tr>
+      <tr><td><code>SMTP_HOST</code></td><td>The mail relay for sign-up, password reset and invoice emails, with <code>SMTP_PORT</code>, <code>SMTP_USERNAME</code> and <code>SMTP_PASSWORD</code>.</td></tr>
+      <tr><td><code>UPLOADS_DIR</code></td><td>Where uploaded logos are kept. Set it in production so they survive upgrades.</td></tr>
+      <tr><td><code>DATABASE_SSL</code></td><td>Set to <code>true</code> whenever the database is on another host.</td></tr>
+      <tr><td><code>TRUSTED_PROXIES</code></td><td>Your reverse proxy's address or range.</td></tr>
+      <tr><td><code>IRP_*</code>, <code>NIC_EWB_*</code></td><td>Government portal credentials. Until they are set, e-invoices and e-way bills run in a clearly labelled demo mode.</td></tr>
+      <tr><td><code>RAZORPAY_*</code></td><td>Fallback payment-link keys. Each business can also set its own under Settings.</td></tr>
+    </tbody>
+  </TableCard>
+
+  <h2 id="operations" data-toc="Health and backups">Health, backups and upgrades</h2>
+  <p><code>/health</code> checks that the app can reach its database:</p>
+  <CodeBlock code={health} />
+  <p>
+    A full backup is the whole database plus the uploads folder. Keep backups encrypted, and store them apart from your keys, which you also need to restore.
+  </p>
+  <CodeBlock code={backup} />
+  <p>To upgrade:</p>
+  <ol>
+    <li>Back up the database, the uploads and your environment settings.</li>
+    <li>Build or pull the new version and read its migrations.</li>
+    <li>Run the migrations once, then start the new version.</li>
+    <li>Check <code>/health</code>, the logs and a few everyday tasks.</li>
+  </ol>
+  <p>
+    Never use <code>mix ecto.reset</code> or drop the database as part of an upgrade; both delete your data. While the version starts with 0, going back means
+    restoring your backup. See <A href={links.backups}>Backups and recovery</A>.
+  </p>
+
+  <h2 id="guides">All the guides</h2>
+  <p>The full documentation lives with the code on GitHub, so it always matches the release you run.</p>
+  <ul class="not-prose grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    {guides.map((guide) => <li><LinkCard {...guide} /></li>)}
+  </ul>
+
+  <h2 id="limits">What it doesn't do yet</h2>
+  <p>QuantumBilling is young. Before you rely on it, know where it stops today:</p>
+  <ul>
+    <li>Demo IRNs and e-way bills are generated locally and not filed. They are labelled as demo until you add portal credentials.</li>
+    <li>It prepares returns, such as the GSTR-1 export, but does not file them. Returns are marked as filed by hand.</li>
+    <li>There is no general ledger, purchase ITC, inventory or bank reconciliation yet.</li>
+    <li>Invoices are paid or unpaid as a whole: no partial payments, refunds or overpayment allocation yet.</li>
+    <li>VAT covers invoicing, rates, credit notes and reports, but not VAT return filing or currency conversion.</li>
+  </ul>
+  <p>
+    The <A href={links.limits}>business guide</A> lists every current limit. If one of them matters to you,{" "}
+    <A href={links.newFeature}>tell us</A>, or <A href={pages.contributing}>help us close it</A>.
+  </p>
+
+  <h2 id="help">Getting help</h2>
+  <ul>
+    <li><strong>Something not working?</strong> <A href={links.newBug}>Open a bug report</A> with what you did, what you expected and what happened.</li>
+    <li><strong>A question or an idea?</strong> Email <A href={contact.mailto}>{contact.email}</A>, or <A href={links.newFeature}>suggest a feature</A>.</li>
+    <li><strong>A security problem?</strong> Don't post it publicly. Follow the steps on the <A href={pages.security}>security page</A>.</li>
+  </ul>
+</DocPage>

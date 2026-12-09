@@ -1,0 +1,153 @@
+---
+import DocPage from "../layouts/DocPage.astro";
+import Button from "../components/Button.astro";
+import A from "../components/A.astro";
+import InfoCard from "../components/InfoCard.astro";
+import TableCard from "../components/TableCard.astro";
+import { contact, links, pages, type LineTone } from "../data/site";
+
+/* What the app does on its own. Each line is backed by the technical architecture and deployment guides. */
+const protections: ReadonlyArray<{ icon: string; tone: LineTone; title: string; body: string }> = [
+  {
+    icon: "heroicons:server-stack",
+    tone: "blue",
+    title: "Each business kept apart",
+    body: "Every business has its own PostgreSQL schema, and membership is checked on every request. Owner-only actions are checked on the server.",
+  },
+  {
+    icon: "heroicons:lock-closed",
+    tone: "violet",
+    title: "Strong sign-in",
+    body: "Hashed passwords, TOTP two-factor with recovery codes, and owners can make 2FA mandatory. Plus IP allowlists, idle timeouts and one device at a time.",
+  },
+  {
+    icon: "heroicons:key",
+    tone: "green",
+    title: "Secrets encrypted",
+    body: "Two-factor secrets and integration credentials are stored with AES-256-GCM, using keys from your server's configuration rather than the database.",
+  },
+  {
+    icon: "heroicons:shield-check",
+    tone: "orange",
+    title: "Browser protections",
+    body: "HTTPS with HSTS and Secure cookies, CSRF protection, a nonce-based Content Security Policy, and upload type and size checks.",
+  },
+  {
+    icon: "heroicons:bell-alert",
+    tone: "red",
+    title: "Audit trail and alerts",
+    body: "Security and business actions go to an audit log. Turning off 2FA sends a security alert email, and payee changes notify the owners.",
+  },
+  {
+    icon: "heroicons:signal",
+    tone: "blue",
+    title: "Rate limits and signed webhooks",
+    body: "Rate limits shared across servers, signature checks on incoming payment webhooks, and signed outgoing webhooks.",
+  },
+];
+---
+
+<DocPage
+  page="security"
+  eyebrow="Stay safe!"
+  title="Security"
+  lead="QuantumBilling keeps invoices, tax records and customer details, so we take security seriously. If you find a vulnerability, thank you. Please tell us privately so we can fix it before anyone else finds it."
+  description="How to report a security vulnerability in QuantumBilling privately, what to include, good-faith testing rules, and how the app protects your data."
+>
+  <Fragment slot="actions">
+    <Button href={links.reportVulnerability} icon="simple-icons:github">Report a vulnerability</Button>
+    <Button href={contact.mailto} variant="outline" icon="heroicons:envelope">Email us</Button>
+  </Fragment>
+
+  <div class="callout">
+    <p>
+      <strong>Please don't report a security problem in public.</strong> No public issues, discussions or pull requests: they show the problem to everyone
+      before a fix exists.
+    </p>
+  </div>
+
+  <h2 id="report" data-toc="Reporting a vulnerability">How to report a vulnerability</h2>
+  <ol class="steps">
+    <li>
+      <strong>Report it privately on GitHub.</strong> On the repository's <strong>Security</strong> tab, choose <strong>Report a vulnerability</strong>, or go
+      straight to the <A href={links.reportVulnerability}>private report form</A>. Only you and the maintainers can see it.
+    </li>
+    <li>
+      <strong>Or email us</strong> at <A href={contact.mailto}>{contact.email}</A> if you can't use GitHub. Put "Security" in the subject.
+    </li>
+  </ol>
+
+  <h2 id="what-to-include">What to include</h2>
+  <ul>
+    <li><strong>What's affected:</strong> the version or commit, and the page, API endpoint or setting involved.</li>
+    <li><strong>How to reproduce it,</strong> step by step, with a proof of concept if you have one.</li>
+    <li><strong>The impact you expect:</strong> what an attacker could see, change or do.</li>
+    <li><strong>How you run it,</strong> if it matters: locally, with Docker Compose, or as a release behind a proxy.</li>
+  </ul>
+  <p>Leave out real customer data, passwords and keys. Use made-up values instead.</p>
+
+  <h2 id="what-happens-next">What happens next</h2>
+  <p>
+    We'll reply in the private report or by email, and may ask questions while we confirm the problem and work on a fix. Please give us a reasonable time to fix
+    it before you disclose it publicly. A fix ships in a new release, so people running QuantumBilling can upgrade.
+  </p>
+
+  <h2 id="good-faith" data-toc="Testing in good faith">Testing in good faith</h2>
+  <ul>
+    <li><strong>Test only against your own installation,</strong> never against someone else's server or data.</li>
+    <li><strong>Don't access, change or delete data</strong> that isn't yours, and stop as soon as you have shown the problem.</li>
+    <li><strong>Don't disrupt a service</strong> others rely on, and don't use phishing or other social engineering.</li>
+  </ul>
+  <p>
+    A local installation is the easiest place to test. <A href={`${pages.docs}#run-locally`}>Run it locally</A> takes a few commands.
+  </p>
+
+  <h2 id="supported-versions">Supported versions</h2>
+  <p>QuantumBilling is young and moves fast, so security fixes go into the latest code. Please check that a problem still happens there before reporting it.</p>
+  <TableCard label="Supported versions">
+    <thead>
+      <tr><th scope="col">Version</th><th scope="col">Security fixes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>main</code> and the latest release</td><td>Yes</td></tr>
+      <tr><td>Older releases</td><td>No, please upgrade</td></tr>
+    </tbody>
+  </TableCard>
+
+  <h2 id="protections" data-toc="How your data is protected">How QuantumBilling protects your data</h2>
+  <p>The app enforces these on its own, on every installation:</p>
+  <ul class="not-prose grid grid-cols-1 gap-4 sm:grid-cols-2">
+    {
+      protections.map((item) => (
+        <li>
+          <InfoCard icon={item.icon} tone={item.tone} title={item.title}>
+            {item.body}
+          </InfoCard>
+        </li>
+      ))
+    }
+  </ul>
+  <p>
+    Development has checks too: contributors run the Sobelow security scanner on sensitive changes, and the test suite fails if a member can reach another
+    business's data, or if a dependency falls below its last known-vulnerable version. The <A href={links.architecture}>technical architecture</A> guide
+    has the details.
+  </p>
+
+  <h2 id="hardening" data-toc="Hardening your server">Hardening your installation</h2>
+  <p>Some protections belong to your server and network, and the app can't do them for you. Before you run it for real:</p>
+  <ul>
+    <li><strong>Keep the database off the internet.</strong> Listen on a private network only, and turn on TLS when it runs on another host.</li>
+    <li><strong>Give the app's database role only what it needs,</strong> not superuser, and use a separate role for backups.</li>
+    <li><strong>Encrypt your backups,</strong> and keep them apart from the encryption keys.</li>
+    <li><strong>Firewall everything but HTTPS</strong> to the reverse proxy, and allow SSH with keys only.</li>
+    <li><strong>Keep secrets in your secret manager</strong> or service environment, never in a file in the release or the repository. Use new keys for each installation.</li>
+    <li><strong>Keep the OS, Erlang/OTP and the proxy patched,</strong> and upgrade QuantumBilling when a release comes out.</li>
+  </ul>
+  <p>The full checklist is in the deployment guide: <A href={links.hardening}>Security hardening</A>.</p>
+
+  <h2 id="help">Questions?</h2>
+  <p>
+    For a general security question that doesn't reveal a vulnerability, open an <A href={links.issues}>issue</A> or email{" "}
+    <A href={contact.mailto}>{contact.email}</A>. Everything else on how to help is on the <A href={pages.contributing}>Contributing</A> page.
+  </p>
+</DocPage>

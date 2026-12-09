@@ -11,19 +11,25 @@ import designer from "../../assets/screenshots/designer.png";
 import recurring from "../../assets/screenshots/recurring.png";
 
 /*
- * Each pane shows a close crop of its screenshot (1440 x 900), skipping the
- * sidebar: x and y are where the crop starts, w is how wide it is, all in
- * screenshot pixels. The crop keeps the pane's 545:420 shape.
+ * Each pane shows a close crop of its screenshot (1440 x 900): x and y are
+ * where the crop starts, w is how wide it is, all in screenshot pixels. The
+ * crop keeps the pane's 545:420 shape, so its height is w / 1.3. The table
+ * pages have only a few rows, so their crops are narrower (zoomed in) to keep
+ * the pane full instead of showing the empty half of the page.
  */
 const shots: Record<ScreenshotKey, { src: ImageMetadata; x: number; y: number; w: number }> = {
   invoice: { src: invoice, x: 230, y: 40, w: 1000 },
-  "e-way-bills": { src: ewayBills, x: 224, y: 50, w: 960 },
+  "e-way-bills": { src: ewayBills, x: 0, y: 0, w: 560 },
   designer: { src: designer, x: 224, y: 40, w: 1000 },
-  recurring: { src: recurring, x: 224, y: 50, w: 980 },
+  recurring: { src: recurring, x: 228, y: 50, w: 524 },
 };
 
 const crop = ({ x, y, w }: { x: number; y: number; w: number }) =>
   `width: ${((1440 / w) * 100).toFixed(2)}%; transform: translate(-${((x / 1440) * 100).toFixed(2)}%, -${((y / 900) * 100).toFixed(2)}%)`;
+
+// The whole screenshot is drawn 1440 / w times wider than the 545px pane, so
+// a zoomed crop asks for a bigger file.
+const sizes = ({ w }: { w: number }) => `(min-width: 992px) ${Math.round((1440 / w) * 545)}px, ${Math.round((1440 / w) * 100)}vw`;
 ---
 
 <section id="features" class="section-y" aria-labelledby="features-title">
@@ -73,7 +79,7 @@ const crop = ({ x, y, w }: { x: number; y: number; w: number }) =>
                   src={shots[tab.shot].src}
                   alt={tab.alt}
                   widths={[800, 1100, 1440]}
-                  sizes="(min-width: 992px) 800px, 150vw"
+                  sizes={sizes(shots[tab.shot])}
                   loading="lazy"
                   class="absolute top-0 left-0 h-auto max-w-none"
                   style={crop(shots[tab.shot])}

@@ -68,7 +68,6 @@ export const links = {
   codeOfConductFile: `${blob}/CODE_OF_CONDUCT.md`,
   accessibilityFile: `${blob}/ACCESSIBILITY.md`,
   siteRepo: "https://github.com/phravins/QB_site",
-  osworks: "https://osworks.in",
   // Code of Conduct sources
   covenant: "https://www.contributor-covenant.org/version/2/1/code_of_conduct.html",
   covenantHome: "https://www.contributor-covenant.org",
@@ -229,7 +228,7 @@ export const reasons = [
   {
     icon: "heroicons:user-group",
     title: "Built by a community",
-    body: "A community project under OSWORKS. Your ideas and bug reports shape what comes next.",
+    body: "An open community project. Your ideas and bug reports shape what comes next.",
   },
   {
     icon: "heroicons:calendar-days",

@@ -125,4 +125,4 @@ Questions? Email [hello@quantumbilling.info](mailto:hello@quantumbilling.info).
 
 ## License
 
-[MIT](LICENSE). QuantumBilling is a community project by [OSWORKS](https://osworks.in).
+[MIT](LICENSE). QuantumBilling is a community project.

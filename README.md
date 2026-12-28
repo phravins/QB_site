@@ -38,7 +38,7 @@ npm run preview    # serve dist/ locally (runs in the background; stop it with: 
 src/
 ├─ data/
 │  ├─ site.ts              every link, the contact address and every list of copy: nav, features, steps, FAQ,
-│  │                       install options, footer, the site's pages
+│  │                       footer, the site's pages
 │  ├─ contributors.ts      fetches the contributors at build time, with a saved list if GitHub can't be reached
 │  ├─ contributor-rules.ts who counts as a contributor, shared by the build and the browser
 │  └─ stars.ts, github.ts  star and fork counts, and the GitHub request itself
@@ -63,7 +63,7 @@ public/
 ### Changing content
 
 - **Text, links and lists** are almost all in [`src/data/site.ts`](src/data/site.ts). A link changed there changes everywhere it is used.
-- **Top contributors** need no editing. The build fetches them from the GitHub API ([`src/data/contributors.ts`](src/data/contributors.ts)), and the browser refreshes them when the page opens or a visitor comes back to the tab, at most once every 10 minutes ([`src/scripts/contributors.ts`](src/scripts/contributors.ts)). They are shown as bars that climb from left to right, with the most commits on the right. A bar's height follows the place in the ranking, and the number of commits is written on it. GitHub can take a few hours to count new commits.
+- **Top contributors** need no editing. The build fetches them from the GitHub API ([`src/data/contributors.ts`](src/data/contributors.ts)), and the browser refreshes them when the page opens or a visitor comes back to the tab, at most once every 10 minutes ([`src/scripts/contributors.ts`](src/scripts/contributors.ts)). They are shown as bars that step down from left to right, with the most commits on the left. A bar's height follows the place in the ranking, and the number of commits is written on it. GitHub can take a few hours to count new commits.
 - **Leaving an account out:** the rules are in [`src/data/contributor-rules.ts`](src/data/contributor-rules.ts). The maintainer, every account GitHub marks as a bot, and names ending in "bot" or "agent" are left out already. An automated account registered as a normal user has to be added by hand: find its ID with `gh api users/<login> --jq .id` and add it to `AUTOMATED_IDS`.
 - **Star and fork counts** need no editing either ([`src/data/stars.ts`](src/data/stars.ts), [`src/scripts/stars.ts`](src/scripts/stars.ts)). If GitHub can't be reached during a build, the build still succeeds and the counts show once the page loads them. Clicking Star opens the repository on GitHub; the site never stars anything itself.
 - **Screenshots** come from the main repository's `docs/assets/screenshots/`. Replace a PNG in `src/assets/screenshots/` with the same name and rebuild.

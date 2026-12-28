@@ -248,53 +248,6 @@ export const reasons = [
   },
 ] as const;
 
-/* ---- Self-host ("pricing") ----------------------------------------------- */
-
-export const installOptions = [
-  {
-    name: "Run it locally",
-    tagline: "Try it on your own machine",
-    href: `${pages.docs}#run-locally`,
-    cta: "Read the setup guide",
-    recommended: false,
-    points: [
-      "Elixir 1.18, PostgreSQL 16 and Chromium",
-      "A handful of commands from clone to running app",
-      "Seed an account with your own password",
-      "The best way to explore or contribute",
-    ],
-    command: "mix phx.server",
-  },
-  {
-    name: "Docker Compose",
-    tagline: "One host, one command",
-    href: `${pages.docs}#docker-compose`,
-    cta: "Deploy with Docker",
-    recommended: true,
-    points: [
-      "PostgreSQL, migrations and the app, wired up",
-      "Chromium and fonts for PDFs included",
-      "Read-only containers, health checks, rotated logs",
-      "Ready-made file for Coolify, too",
-    ],
-    command: "docker compose up -d --build",
-  },
-  {
-    name: "OTP release",
-    tagline: "Full control on your server",
-    href: `${pages.docs}#otp-release`,
-    cta: "Run it as a service",
-    recommended: false,
-    points: [
-      "A single release, no Redis or worker service",
-      "systemd unit and nginx config in the guide",
-      "Security hardening and backup checklists",
-      "Health check at /health",
-    ],
-    command: "bin/server",
-  },
-] as const;
-
 /* ---- FAQ ----------------------------------------------------------------- */
 
 export const faqs = [
@@ -424,7 +377,6 @@ export const footerColumns: ReadonlyArray<{ title: string; items: ReadonlyArray<
     items: [
       { label: "Features", href: `${pages.home}#features` },
       { label: "How it works", href: `${pages.home}#how-it-works` },
-      { label: "Install options", href: `${pages.home}#pricing` },
       { label: "FAQ", href: `${pages.home}#faq` },
       sitePage("docs"),
     ],

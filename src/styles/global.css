@@ -779,17 +779,15 @@ html.js .hero-in {
 /* ---- Contributor bars ---------------------------------------------------- */
 
 /*
- * Bars that climb from left to right, one list item each. The list starts with 1st
- * place and is laid out from the right, so the tallest bar stands at the right end
- * and a list too wide for the screen opens there. --i is a bar's place counted from
- * 0, --last the place of the final one. Height follows the place, not the count, so
- * one very busy contributor doesn't flatten everyone else.
+ * Bars that step down from left to right, one list item each, with 1st place and the
+ * tallest bar at the left end. --i is a bar's place counted from 0, --last the place
+ * of the final one. Height follows the place, not the count, so one very busy
+ * contributor doesn't flatten everyone else.
  */
 .bars {
   --low: 72px;
   --high: 230px;
   display: flex;
-  flex-direction: row-reverse;
   align-items: flex-end;
   gap: 3px;
   overflow-x: auto;
@@ -805,11 +803,11 @@ html.js .hero-in {
 
 /* Centres a short list. Unlike justify-content, this leaves a long one fully scrollable. */
 .bar:first-child {
-  margin-right: auto;
+  margin-left: auto;
 }
 
 .bar:last-child {
-  margin-left: auto;
+  margin-right: auto;
 }
 
 .bar-link {

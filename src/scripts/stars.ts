@@ -1,58 +1,53 @@
 /*
- * Keeps every star count on the page ([data-stars], from StarCount.astro) current.
+ * Keeps every star count ([data-stars]) and fork count ([data-forks]) on the page current.
  *
- * The build bakes a count into the page. This asks GitHub for a fresh one, reusing a count
- * from the last ten minutes so moving between pages doesn't spend the visitor's API limit
- * (60 requests an hour). After a visitor opens GitHub from a star link ([data-star-link]),
- * it checks again when they come back, since they may just have starred the repository.
- * If GitHub can't be reached, the count from the build stays.
+ * The build bakes the counts into the page. This asks GitHub for fresh ones, reusing an
+ * answer from the last ten minutes so moving between pages doesn't spend the visitor's API
+ * limit (60 requests an hour). After a visitor opens GitHub from a star link
+ * ([data-star-link]), it checks again when they come back, since they may just have starred
+ * the repository. If GitHub can't be reached, the counts from the build stay.
  */
 import { formatStars } from "./stars-format";
+import { recall, remember } from "./recent";
 
-const KEY = "qb-stars";
-const MAX_AGE = 10 * 60 * 1000;
-
-const counts = document.querySelectorAll<HTMLElement>("[data-stars]");
-const api = counts[0]?.dataset.api;
-
-function show(count: number) {
-  for (const el of counts) {
-    const value = el.querySelector("[data-stars-value]");
-    if (value) value.textContent = formatStars(count);
-    el.hidden = false;
-  }
+interface Counts {
+  stars: number;
+  forks: number;
 }
 
-function saved(): number | null {
-  try {
-    const entry = JSON.parse(sessionStorage.getItem(KEY) ?? "null") as { count: number; at: number } | null;
-    return entry && Date.now() - entry.at < MAX_AGE ? entry.count : null;
-  } catch {
-    return null; // Storage blocked or unreadable: ask GitHub instead.
-  }
+const KEY = "qb-repo";
+const api = document.querySelector<HTMLElement>("[data-stars][data-api]")?.dataset.api;
+
+function fill(name: keyof Counts, count: number) {
+  document.querySelectorAll<HTMLElement>(`[data-${name}]`).forEach((el) => {
+    const value = el.querySelector("[data-count-value]");
+    if (value) value.textContent = formatStars(count);
+    el.hidden = false;
+  });
+}
+
+function show(counts: Counts) {
+  fill("stars", counts.stars);
+  fill("forks", counts.forks);
 }
 
 async function refresh(fresh = false) {
   if (!api) return;
-  const recent = fresh ? null : saved();
-  if (recent !== null) return show(recent);
+  const recent = fresh ? null : recall<Counts>(KEY);
+  if (recent) return show(recent);
   try {
     const response = await fetch(api, { cache: fresh ? "no-store" : "default" });
     if (!response.ok) return;
-    const { stargazers_count: count } = (await response.json()) as { stargazers_count?: unknown };
-    if (typeof count !== "number") return;
-    show(count);
-    try {
-      sessionStorage.setItem(KEY, JSON.stringify({ count, at: Date.now() }));
-    } catch {
-      // Storage blocked: the count still shows, it just isn't reused.
-    }
+    const { stargazers_count: stars, forks_count: forks } = (await response.json()) as Record<string, unknown>;
+    if (typeof stars !== "number" || typeof forks !== "number") return;
+    show({ stars, forks });
+    remember(KEY, { stars, forks });
   } catch {
     // Offline or rate-limited: keep what is on the page.
   }
 }
 
-if (counts.length) {
+if (api) {
   refresh();
 
   let visitedGitHub = false;

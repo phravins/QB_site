@@ -1,0 +1,35 @@
+---
+import { buildContributors } from "../../data/contributors";
+import { buildForks, buildStars } from "../../data/stars";
+import { formatStars } from "../../scripts/stars-format";
+
+const count = (n: number | null) => (n === null ? "" : formatStars(n));
+const card = "flex flex-col items-center gap-2 px-4 text-center [&[hidden]]:hidden";
+const label = "order-first font-display text-[13px] font-medium tracking-[0.08em] text-muted uppercase";
+const value = "font-display text-[44px] leading-none font-bold tracking-[-0.03em] text-accent tabular-nums";
+---
+
+<!-- Stars, forks and contributors are refreshed in the browser: scripts/stars.ts and scripts/contributors.ts. -->
+<section class="section-y" aria-labelledby="stats-title">
+  <div class="wrap">
+    <h2 id="stats-title" class="sr-only">QuantumBilling in numbers</h2>
+    <ul class="grid grid-cols-2 gap-y-12 lg:grid-cols-4" data-reveal>
+      <li class={card} data-stars hidden={buildStars === null}>
+        <span class={value} data-count-value>{count(buildStars)}</span>
+        <span class={label}>GitHub stars</span>
+      </li>
+      <li class={card} data-forks hidden={buildForks === null}>
+        <span class={value} data-count-value>{count(buildForks)}</span>
+        <span class={label}>Forks</span>
+      </li>
+      <li class={card}>
+        <span class={value} data-contributor-count>{buildContributors.length}</span>
+        <span class={label}>Contributors</span>
+      </li>
+      <li class={card}>
+        <span class={value}>₹0</span>
+        <span class={label}>Per invoice</span>
+      </li>
+    </ul>
+  </div>
+</section>

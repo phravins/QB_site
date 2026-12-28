@@ -1,0 +1,23 @@
+---
+/**
+ * A list that slides sideways without end. Pass <li> items. The second copy, which closes
+ * the loop, is hidden from screen readers and the keyboard. Hovering, or focusing the row,
+ * pauses it; with reduced motion there is one copy that scrolls by hand.
+ */
+interface Props {
+  /** Names the row for screen readers. */
+  label: string;
+  /** Seconds for one full pass. */
+  seconds?: number;
+  class?: string;
+  /** Classes for each copy of the list: the gap goes on the items, as padding or margin. */
+  listClass?: string;
+}
+
+const { label, seconds = 40, class: className = "", listClass = "" } = Astro.props;
+---
+
+<div class:list={["marquee", className]} style={`--marquee-time: ${seconds}s`} role="region" aria-label={label} tabindex="0">
+  <ul class:list={["marquee-list", listClass]}><slot /></ul>
+  <ul class:list={["marquee-list", listClass]} aria-hidden="true" inert><slot /></ul>
+</div>

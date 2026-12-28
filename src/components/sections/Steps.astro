@@ -1,0 +1,30 @@
+---
+import SectionHeading from "../SectionHeading.astro";
+import { steps } from "../../data/site";
+---
+
+<section id="how-it-works" class="section-y" aria-labelledby="steps-title">
+  <div class="wrap flex flex-col gap-14 md:gap-20">
+    <SectionHeading id="steps-title" eyebrow="How it works" icon="heroicons:bolt" title="From install to paid," accent="in four steps." />
+
+    <ol class="grid grid-cols-1 gap-10 lg:grid-cols-4 lg:gap-8">
+      {
+        steps.map((step, n) => (
+          <li class="relative flex gap-5 lg:flex-col lg:items-center lg:gap-6 lg:text-center" data-reveal style={`--reveal-delay: ${n * 120}ms`}>
+            {/* A line to the next number: down the side on phones, across on wide screens. */}
+            {n < steps.length - 1 && (
+              <span class="absolute top-14 -bottom-8 left-6 w-px bg-line-strong lg:top-7 lg:-right-[calc(50%-4px)] lg:bottom-auto lg:left-[calc(50%+36px)] lg:h-px lg:w-auto" aria-hidden="true" />
+            )}
+            <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent-fill font-display text-xl font-bold text-on-accent lg:size-14" aria-hidden="true">
+              {n + 1}
+            </span>
+            <div class="flex flex-col gap-2">
+              <h3 class="t-tab-title">{step.title}</h3>
+              <p class="max-w-[32ch] text-base text-pretty text-muted">{step.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

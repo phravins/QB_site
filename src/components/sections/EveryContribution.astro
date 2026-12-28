@@ -1,0 +1,70 @@
+---
+import { Icon } from "astro-icon/components";
+import Logo from "../Logo.astro";
+import { contributionWays, lineTones, pages } from "../../data/site";
+
+const chips = [
+  { id: "star", label: "Star", tilt: "-rotate-3" },
+  { id: "fork", label: "Fork", tilt: "rotate-2 md:translate-y-4" },
+  { id: "code", label: "Code", tilt: "-rotate-2" },
+  { id: "docs", label: "Docs", tilt: "rotate-3" },
+  { id: "testing", label: "Testing", tilt: "-rotate-2 md:translate-y-4" },
+  { id: "security", label: "Security", tilt: "rotate-2" },
+].map((chip) => ({ ...chip, way: contributionWays.find((way) => way.id === chip.id)! }));
+const rows = [chips.slice(0, 3), chips.slice(3)];
+---
+
+<section class="relative isolate overflow-hidden section-y" aria-labelledby="every-title">
+  <div class="tex-hero-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <div class="wrap relative flex flex-col items-center gap-10 md:gap-14">
+    <h2 id="every-title" class="t-shout order-2 text-center" data-reveal>
+      <span class="block text-[var(--qb-accent-dim)]">Every</span>{" "}
+      <span class="block text-accent">contribution</span>{" "}
+      <span class="block text-[var(--qb-accent-dim)]">counts</span>
+    </h2>
+
+    {
+      rows.map((row, r) => (
+        <ul class:list={["flex flex-wrap justify-center gap-3 md:gap-10", r === 0 ? "order-1" : "order-3"]} data-reveal>
+          {row.map(({ label, tilt, way }) => {
+            const external = /^https?:\/\//.test(way.href);
+            return (
+              <li class={tilt}>
+                <a
+                  href={way.href}
+                  class="inline-flex items-center gap-2.5 rounded-full bg-panel py-2.5 pr-5 pl-4 font-display text-[15px] font-semibold text-strong shadow-ring transition-transform duration-200 hover:-translate-y-1 md:text-lg"
+                  {...(external ? { target: "_blank", rel: "noopener" } : {})}
+                  data-star-link={way.id === "star" ? "" : undefined}
+                >
+                  <Icon name={way.icon} class:list={["size-5", lineTones[way.tone]]} aria-hidden="true" />
+                  {label}
+                  {external && <span class="sr-only">(opens in a new tab)</span>}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      ))
+    }
+
+    <a
+      href={pages.contributing}
+      class="glow order-4 inline-flex items-center gap-2 rounded-full bg-panel px-6 py-3 text-center font-display text-[15px] font-medium text-strong transition-transform duration-200 hover:-translate-y-0.5"
+    >
+      <Icon name="heroicons:heart" class="size-5 shrink-0 text-tone-red" aria-hidden="true" />
+      See every way to help
+    </a>
+
+    <!-- The badge that turns -->
+    <div class="absolute top-[52%] right-2 hidden size-[136px] items-center justify-center rounded-full bg-accent-fill text-on-accent xl:flex" aria-hidden="true">
+      <svg viewBox="0 0 136 136" class="spin-slow absolute inset-0 size-full">
+        <defs><path id="badge-ring" d="M68 68 m-51 0 a51 51 0 1 1 102 0 a51 51 0 1 1 -102 0"></path></defs>
+        <text class="font-display" fill="currentColor" font-size="13.5" font-weight="600">
+          <textPath href="#badge-ring" textLength="316">BUILT IN THE OPEN • BUILT IN THE OPEN •</textPath>
+        </text>
+      </svg>
+      <Logo markOnly markClass="size-12" />
+    </div>
+  </div>
+</section>

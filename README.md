@@ -36,17 +36,21 @@ npm run preview    # serve dist/ locally (runs in the background; stop it with: 
 
 ```
 src/
-├─ data/site.ts            every link, the contact address and every list of copy: nav, features, FAQ, install options,
-│                          contributors, ways to contribute, the site's pages
+├─ data/
+│  ├─ site.ts              every link, the contact address and every list of copy: nav, features, steps, FAQ,
+│  │                       install options, footer, the site's pages
+│  ├─ contributors.ts      fetches the contributors at build time, with a saved list if GitHub can't be reached
+│  ├─ contributor-rules.ts who counts as a contributor, shared by the build and the browser
+│  └─ stars.ts, github.ts  star and fork counts, and the GitHub request itself
 ├─ pages/                  index.astro (the home page), one file per page above, and 404.astro
 ├─ layouts/
 │  ├─ Base.astro           <head>, SEO and social meta tags, the theme script
 │  └─ DocPage.astro        the long-form pages: header, "On this page" list, article, "Keep reading" cards
-├─ components/             shared pieces: Nav, Button, SectionHeading, RingIcon, ThemeToggle, DemoDialog, ...
+├─ components/             shared pieces: Nav, Button, SectionHeading, SplitText, Silk, Marquee, DemoDialog, ...
 │  │                       and for the long-form pages: A, CodeBlock, TableCard, LinkCard, InfoCard
 │  └─ sections/            one file per section of the home page, in page order in index.astro
-├─ scripts/                reveal on scroll, feature tabs
-├─ styles/global.css       Tailwind, colour tokens for both themes, type scale, buttons, textures, animations
+├─ scripts/                reveal on scroll, the silk background, the scroll effects, live GitHub numbers and contributors
+├─ styles/global.css       Tailwind, colour tokens for both themes, type scale, buttons, animations
 ├─ icons/                  local SVG icons (the QuantumBilling mark)
 └─ assets/screenshots/     app screenshots, resized and converted to WebP at build time
 public/
@@ -59,11 +63,12 @@ public/
 ### Changing content
 
 - **Text, links and lists** are almost all in [`src/data/site.ts`](src/data/site.ts). A link changed there changes everywhere it is used.
-- **Top contributors** in the "Join us" section come from a static list in `site.ts`: GitHub login, avatar URL and commit count. The section ranks them by commits, largest photo first. To refresh the counts, run `gh api repos/phravins/QuantumBilling/contributors --jq '.[] | "\(.login) \(.contributions)"'` and update the list, leaving out the maintainer and automated or AI accounts.
-- **Star counts** (the GitHub link in the top bar and the "Star on GitHub" button) need no editing. The build fetches the count from the GitHub API ([`src/data/stars.ts`](src/data/stars.ts)), and the browser refreshes it ([`src/scripts/stars.ts`](src/scripts/stars.ts)). If GitHub can't be reached during a build, the build still succeeds and the count shows once the page loads it. Clicking Star opens the repository on GitHub; the site never stars anything itself.
+- **Top contributors** need no editing. The build fetches them from the GitHub API ([`src/data/contributors.ts`](src/data/contributors.ts)), and the browser refreshes them when the page opens or a visitor comes back to the tab, at most once every 10 minutes ([`src/scripts/contributors.ts`](src/scripts/contributors.ts)). They are ranked by commits, largest photo first. GitHub can take a few hours to count new commits.
+- **Leaving an account out:** the rules are in [`src/data/contributor-rules.ts`](src/data/contributor-rules.ts). The maintainer, every account GitHub marks as a bot, and names ending in "bot" or "agent" are left out already. An automated account registered as a normal user has to be added by hand: find its ID with `gh api users/<login> --jq .id` and add it to `AUTOMATED_IDS`.
+- **Star and fork counts** need no editing either ([`src/data/stars.ts`](src/data/stars.ts), [`src/scripts/stars.ts`](src/scripts/stars.ts)). If GitHub can't be reached during a build, the build still succeeds and the counts show once the page loads them. Clicking Star opens the repository on GitHub; the site never stars anything itself.
 - **Screenshots** come from the main repository's `docs/assets/screenshots/`. Replace a PNG in `src/assets/screenshots/` with the same name and rebuild.
 - **Colours** for both themes are the `--qb-*` variables at the top of [`src/styles/global.css`](src/styles/global.css). Components use the semantic names (`bg-page`, `text-muted`, `border-line`, ...), so a change there reaches every section.
-- **Type** uses a small set of classes in `global.css` (`t-h1`, `t-h2`, `t-h3`, `t-h4`, `t-lead`, `t-eyebrow`, `t-letter`, `t-card-title`, `t-tab-title`, ...). Each class carries its own sizes for every screen width, so sections only pick a class.
+- **Type** uses a small set of classes in `global.css` (`t-hero`, `t-h1`, `t-h3`, `t-panel`, `t-statement`, `t-lead`, `t-eyebrow`, `t-card-title`, ...). Each class carries its own sizes for every screen width, so sections only pick a class.
 
 ### Long-form pages
 
@@ -76,9 +81,9 @@ Documentation, Contributing, Code of Conduct, License, Accessibility and Securit
 
 ### Fonts
 
-- Body and headings use the font stack `"Aspekta", "Inter Variable", system-ui, sans-serif`. Inter is self-hosted through `@fontsource-variable/inter` and is what visitors see unless Aspekta is added.
+- Body text uses the font stack `"Aspekta", "Inter Variable", system-ui, sans-serif`. Inter is self-hosted through `@fontsource-variable/inter` and is what visitors see unless Aspekta is added.
 - To use [Aspekta](https://github.com/ivodolenc/aspekta) (SIL Open Font License), put its WOFF2 files in `public/fonts/` and add an `@font-face` rule for each weight at the top of `global.css`. Nothing else needs to change.
-- The handwritten labels above each heading use Fasthand, self-hosted through `@fontsource/fasthand`.
+- Headings, buttons and labels use [Poppins](https://fonts.google.com/specimen/Poppins), self-hosted through `@fontsource/poppins`.
 
 ### Icons
 
@@ -86,9 +91,10 @@ Icons are [Heroicons](https://heroicons.com) and [Simple Icons](https://simpleic
 
 ### Accessibility and motion
 
-- The feature tabs follow the WAI-ARIA tabs pattern: arrow keys, Home and End move between them.
+- Sliding rows pause on hover and on keyboard focus. Their repeated copies are hidden from screen readers and the keyboard.
+- Headings that animate letter by letter carry the whole text once for screen readers.
 - The demo opens in a native `<dialog>`. Esc closes it, and focus goes back to the button that opened it.
-- With *reduce motion* turned on in the operating system, nothing animates. Sections appear at once, the hero cards do not tip, and the video does not autoplay.
+- With *reduce motion* turned on in the operating system, nothing animates. Sections appear at once, the silk stands still, the rows stop sliding, the tablet stays upright, and the video does not autoplay.
 
 ## Deploying
 

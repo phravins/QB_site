@@ -33,6 +33,9 @@ export const links = {
   stars: `${repo}/stargazers`,
   /** GitHub's API for the repository; the star count comes from here. */
   repoApi: repo.replace("https://github.com/", "https://api.github.com/repos/"),
+  /** The people who commit to it, for the live "Top contributors" ranking. */
+  contributorsApi: `${repo.replace("https://github.com/", "https://api.github.com/repos/")}/contributors?per_page=100`,
+  contributorsGraph: `${repo}/graphs/contributors`,
   fork: `${repo}/fork`,
   issues: `${repo}/issues`,
   pulls: `${repo}/pulls`,
@@ -89,136 +92,160 @@ export const site = {
 
 export const nav = [
   { label: "Features", href: "#features" },
-  { label: "Self-host", href: "#pricing" },
+  { label: "How it works", href: "#how-it-works" },
+  { label: "Contributors", href: "#contributors" },
   { label: "FAQ", href: "#faq" },
   { label: "Docs", href: pages.docs },
 ] as const;
 
 /* ---- Hero ---------------------------------------------------------------- */
 
-export const quickActions = [
-  { icon: "heroicons:document-plus", title: "New invoice", hint: "CGST, SGST or IGST, worked out for you" },
-  { icon: "heroicons:truck", title: "Generate e-way bill", hint: "Straight from the invoice" },
-  { icon: "heroicons:magnifying-glass", title: "Find an HSN code", hint: "Search goods and services" },
-  { icon: "heroicons:calendar-days", title: "Check due dates", hint: "GSTR-1, GSTR-3B and more" },
+/* The sliding row at the foot of the hero: what the app is built on and connects to. */
+export const worksWith = [
+  { icon: "simple-icons:elixir", label: "Elixir" },
+  { icon: "simple-icons:phoenixframework", label: "Phoenix" },
+  { icon: "simple-icons:postgresql", label: "PostgreSQL" },
+  { icon: "simple-icons:docker", label: "Docker" },
+  { icon: "simple-icons:nginx", label: "nginx" },
+  { icon: "simple-icons:razorpay", label: "Razorpay" },
+  { icon: "simple-icons:googlecalendar", label: "Google Calendar" },
+  { icon: "simple-icons:coolify", label: "Coolify" },
 ] as const;
 
-/* ---- Open letter --------------------------------------------------------- */
+/* The sentence that colours in, letter by letter, as the visitor scrolls. */
+export const statement =
+  "Stop wrestling spreadsheets and per-invoice fees. Send GST-correct invoices, raise e-way bills and get paid, on your own server.";
 
-export const letter = {
-  greeting: "Hey Business Owner!",
-  headline: "Your billing should work as hard as you do.",
-  paragraphs: [
-    "You started your business to build something of your own, not to wrestle spreadsheets at midnight or chase payments over the phone.",
-    "Yet every month brings another return, another due date, another e-way bill, and tools that charge per invoice while keeping your records on their servers.",
-    "Billing should be simple. Your data should be yours.",
-  ],
-  closing: "That's why we built QuantumBilling, and made it free for everyone.",
-} as const;
-
-/* Bubbles along the dashed wave under the letter: white circles, coloured icons. */
-export const letterIcons = [
-  { icon: "heroicons:receipt-percent", tone: "violet" },
-  { icon: "heroicons:truck", tone: "orange" },
-  { icon: "heroicons:calendar-days", tone: "red" },
-  { icon: "heroicons:currency-rupee", tone: "green" },
-  { icon: "heroicons:shield-check", tone: "blue" },
-  { icon: "heroicons:qr-code", tone: "violet" },
-  { icon: "heroicons:document-check", tone: "orange" },
-] as const;
-
-/* ---- Why ----------------------------------------------------------------- */
-
-export const reasons = [
-  {
-    icon: "heroicons:heart",
-    tone: "red",
-    title: "Free, and open to everyone",
-    body: "MIT licensed. No plans, no seats, no per-invoice fees. Read every line of code that touches your money.",
-  },
-  {
-    icon: "heroicons:server-stack",
-    tone: "blue",
-    title: "Your server, your data",
-    body: "Run it on your own machine or server. Each business keeps its books in its own PostgreSQL schema, and nothing leaves without you.",
-  },
-  {
-    icon: "heroicons:receipt-percent",
-    tone: "white",
-    title: "Made for Indian GST",
-    body: "CGST, SGST and IGST from the place of supply, IRP e-invoices, e-way bills and GSTR-1 export. VAT for the UAE, the Gulf, the UK and the EU as well.",
-  },
-  {
-    icon: "heroicons:user-group",
-    tone: "orange",
-    title: "Built by a community",
-    body: "A community project under OSWORKS, built in the open. Your ideas and bug reports shape what comes next.",
-  },
-] as const;
-
-/* ---- Feature tabs -------------------------------------------------------- */
+/* ---- Feature panels ------------------------------------------------------ */
 
 export type ScreenshotKey = "invoice" | "e-way-bills" | "designer" | "recurring";
 
-export const featureTabs: ReadonlyArray<{
-  id: string;
-  icon: string;
-  tone: LineTone;
+export const featurePanels: ReadonlyArray<{
   title: string;
-  summary: string;
+  body: string;
+  link: { label: string; href: string };
   shot: ScreenshotKey;
   alt: string;
 }> = [
   {
-    id: "invoicing",
-    icon: "heroicons:document-text",
-    tone: "blue",
     title: "GST invoicing",
-    summary: "CGST, SGST or IGST worked out from the place of supply, in numbered series you control.",
+    body: "CGST, SGST or IGST, worked out from the place of supply, in numbered series you control. Send a PDF or a public link.",
+    link: { label: "Read the business guide", href: links.businessGuide },
     shot: "invoice",
     alt: "A paid GST tax invoice in QuantumBilling, with its tax breakdown and a demo IRN banner",
   },
   {
-    id: "eway",
-    icon: "heroicons:truck",
-    tone: "orange",
     title: "E-way bills",
-    summary: "Raise them straight from an invoice and track every consignment until it arrives.",
+    body: "Raise them straight from an invoice and track every consignment until it arrives. Try it in demo mode, then add your portal credentials.",
+    link: { label: "See what's supported", href: links.limits },
     shot: "e-way-bills",
     alt: "The e-way bills list, showing route, value and status for each bill",
   },
   {
-    id: "designer",
-    icon: "heroicons:paint-brush",
-    tone: "violet",
     title: "Invoice designer",
-    summary: "Letterheads, watermarks and layout blocks, with a live preview as you go.",
+    body: "Letterheads, watermarks and layout blocks, with a live preview as you go. Start from a ready-made design or a blank page.",
+    link: { label: "Get started on GitHub", href: links.repo },
     shot: "designer",
     alt: "The invoice designer with type, spacing, layout blocks and a live preview",
   },
   {
-    id: "recurring",
-    icon: "heroicons:arrow-path",
-    tone: "green",
     title: "Recurring billing",
-    summary: "Monthly, quarterly or yearly invoices that create and send themselves.",
+    body: "Monthly, quarterly or yearly profiles draft each invoice on its due date and can email it for you. Line items can't be added in the profile form yet.",
+    link: { label: "See current limits", href: `${pages.docs}#limits` },
     shot: "recurring",
     alt: "Recurring billing profiles with frequency, next run date and status",
   },
 ];
 
-/* ---- More features ------------------------------------------------------- */
+/* ---- Advantages ---------------------------------------------------------- */
 
-export const moreFeatures = [
-  { tone: "green", icon: "heroicons:check-badge", title: "IRP e-invoices", body: "Register invoices and get the IRN and signed QR." },
-  { tone: "blue", icon: "heroicons:arrow-down-tray", title: "GSTR-1 export", body: "Export your outward supplies, ready to file." },
-  { tone: "violet", icon: "heroicons:magnifying-glass", title: "HSN/SAC finder", body: "Find the right code for any product or service." },
-  { tone: "red", icon: "heroicons:calendar-days", title: "Filing calendar", body: "Due dates and your own reminders, synced to Google Calendar." },
-  { tone: "orange", icon: "heroicons:qr-code", title: "Get paid faster", body: "Razorpay payment links or a direct UPI QR on every invoice." },
-  { tone: "blue", icon: "heroicons:globe-alt", title: "Seven currencies", body: "Bill in INR, AED, SAR, QAR, GBP, EUR or USD." },
-  { tone: "violet", icon: "heroicons:lock-closed", title: "Teams and 2FA", body: "Owner and Staff roles, invitations, TOTP and an audit trail." },
-  { tone: "green", icon: "heroicons:code-bracket", title: "REST API and webhooks", body: "Scoped API keys, idempotent writes and signed webhooks." },
-  { tone: "orange", icon: "heroicons:cloud-arrow-up", title: "Backup and restore", body: "Export a whole business to JSON and bring it back any time." },
+/* Six cards. The title breaks over two lines; the badge and tag sit at the foot. */
+export const advantages = [
+  {
+    title: ["IRP", "e-invoices"],
+    body: "Register invoices with the portal and get the IRN and signed QR code back on the document.",
+    badge: { icon: "heroicons:qr-code", word: "IRN + QR", label: "On the invoice" },
+    tag: "Demo mode included",
+  },
+  {
+    title: ["GSTR-1", "export"],
+    body: "Export your outward supplies for the month, table by table, ready for you to file.",
+    badge: { icon: "heroicons:arrow-down-tray", word: "GSTR-1", label: "Outward supplies" },
+    tag: "Month by month",
+  },
+  {
+    title: ["HSN/SAC", "finder"],
+    body: "Type what you sell and pick the code. Codes you have used before come up first.",
+    badge: { icon: "heroicons:magnifying-glass", word: "HSN + SAC", label: "One search" },
+    tag: "Goods and services",
+  },
+  {
+    title: ["Online", "payments"],
+    body: "Put a Razorpay payment link or a direct UPI QR code on your rupee invoices.",
+    badge: { icon: "heroicons:currency-rupee", word: "UPI QR", label: "Scan to pay" },
+    tag: "Razorpay links",
+  },
+  {
+    title: ["Ten", "currencies"],
+    body: "Bill in rupees, dollars, euros, pounds, dirhams, riyals or dinars, under GST or VAT.",
+    badge: { icon: "heroicons:globe-alt", word: "₹ $ € £", label: "Ten to choose from" },
+    tag: "GST or VAT",
+  },
+  {
+    title: ["Teams", "and 2FA"],
+    body: "Owner and Staff roles, email invitations, two-factor sign-in and an audit trail.",
+    badge: { icon: "heroicons:lock-closed", word: "TOTP", label: "Two-factor sign-in" },
+    tag: "Audit trail",
+  },
+] as const;
+
+/* ---- How it works -------------------------------------------------------- */
+
+export const steps = [
+  { title: "Install it", body: "Clone the repository and start it with Docker Compose, or run it on your own machine." },
+  { title: "Add your business", body: "Enter your GSTIN, address and bank details, then add your logo and invoice numbering." },
+  { title: "Send your first invoice", body: "Pick a client, add the items and check the tax. Email the PDF or share a link." },
+  { title: "Get paid", body: "Your client pays by Razorpay or UPI, and the dashboard shows what is still due." },
+] as const;
+
+/* ---- Why (the sliding cards) --------------------------------------------- */
+
+export const reasons = [
+  {
+    icon: "heroicons:heart",
+    title: "Free, and open to everyone",
+    body: "MIT licensed. No plans, no seats, no per-invoice fees. Read every line of code that touches your money.",
+  },
+  {
+    icon: "heroicons:server-stack",
+    title: "Your server, your data",
+    body: "Each business keeps its books in its own PostgreSQL schema, on a machine you control.",
+  },
+  {
+    icon: "heroicons:receipt-percent",
+    title: "Made for Indian GST",
+    body: "Place of supply, e-invoices, e-way bills and GSTR-1 export. VAT for the UAE, the Gulf, the UK and the EU as well.",
+  },
+  {
+    icon: "heroicons:user-group",
+    title: "Built by a community",
+    body: "A community project under OSWORKS. Your ideas and bug reports shape what comes next.",
+  },
+  {
+    icon: "heroicons:calendar-days",
+    title: "Filing calendar",
+    body: "GST due dates and your own reminders in one place, synced to Google Calendar if you like.",
+  },
+  {
+    icon: "heroicons:code-bracket",
+    title: "REST API and webhooks",
+    body: "Scoped API keys, idempotent writes and signed webhooks, for connecting your other tools.",
+  },
+  {
+    icon: "heroicons:cloud-arrow-up",
+    title: "Backup and restore",
+    body: "Export a whole business to JSON and bring it back any time.",
+  },
 ] as const;
 
 /* ---- Self-host ("pricing") ----------------------------------------------- */
@@ -289,31 +316,12 @@ export const faqs = [
   },
   {
     q: "Can I use it outside India?",
-    a: "Yes. Each business charges either India GST or VAT (UAE, Gulf states, UK and EU) and can bill in seven currencies. VAT covers invoicing, rates, credit notes and reports, but not VAT return filing.",
+    a: "Yes. Each business charges either India GST or VAT (UAE, Gulf states, UK and EU) and can bill in ten currencies. VAT covers invoicing, rates, credit notes and reports, but not VAT return filing.",
   },
   {
     q: "What doesn't it do yet?",
     a: "There is no general ledger, purchase ITC, inventory or bank reconciliation yet. The business guide lists every current limit, and contributions are welcome.",
   },
-] as const;
-
-/* ---- Community ----------------------------------------------------------- */
-
-const avatar = (id: number) => `https://avatars.githubusercontent.com/u/${id}?s=240&v=4`;
-
-/*
- * Top contributors to the app, with their commit counts on GitHub as of 9 December 2026.
- * The maintainer and automated or AI accounts are left out. The Community section ranks
- * them by commits; people with the same count keep the order they have here.
- */
-export const contributors = [
-  { login: "WiseShrestha", avatar: avatar(84148379), commits: 22 },
-  { login: "priyanshiy1312-ui", avatar: avatar(285353667), commits: 5 },
-  { login: "Trunal2005", avatar: avatar(183263614), commits: 3 },
-  { login: "Nandaninaulaa", avatar: avatar(159722679), commits: 2 },
-  { login: "bhav-17", avatar: avatar(81704124), commits: 1 },
-  { login: "jerittajancy08-eng", avatar: avatar(228553216), commits: 1 },
-  { login: "CoderSoham345", avatar: avatar(184341131), commits: 1 },
 ] as const;
 
 /* ---- Contributing -------------------------------------------------------- */
@@ -408,21 +416,36 @@ export const sitePages: ReadonlyArray<{ key: PageKey; title: string; body: strin
   { key: "security", title: "Security", body: "How to report a vulnerability, and how the app protects data.", icon: "heroicons:shield-check", tone: "green" },
 ];
 
-export const footerLinks = sitePages.map((p) => ({ label: p.title, href: pages[p.key] }));
+const sitePage = (key: PageKey) => ({ label: sitePages.find((p) => p.key === key)!.title, href: pages[key] });
 
-/* Solid circles with a white icon (the "Why" cards). */
-export const tones = {
-  blue: "bg-tone-blue text-white",
-  red: "bg-tone-red text-white",
-  orange: "bg-tone-orange text-white",
-  green: "bg-tone-green text-white",
-  violet: "bg-tone-violet text-white",
-  white: "bg-white text-[#080808]",
-} as const;
+export const footerColumns: ReadonlyArray<{ title: string; items: ReadonlyArray<{ label: string; href: string }> }> = [
+  {
+    title: "Product",
+    items: [
+      { label: "Features", href: `${pages.home}#features` },
+      { label: "How it works", href: `${pages.home}#how-it-works` },
+      { label: "Install options", href: `${pages.home}#pricing` },
+      { label: "FAQ", href: `${pages.home}#faq` },
+      sitePage("docs"),
+    ],
+  },
+  {
+    title: "Community",
+    items: [
+      { label: "GitHub", href: links.repo },
+      { label: "Contributors", href: `${pages.home}#contributors` },
+      sitePage("contributing"),
+      { label: "Report a bug", href: links.newBug },
+      { label: "Request a feature", href: links.newFeature },
+    ],
+  },
+  {
+    title: "Legal",
+    items: [sitePage("license"), sitePage("codeOfConduct"), sitePage("accessibility"), sitePage("security")],
+  },
+];
 
-export type Tone = keyof typeof tones;
-
-/* Coloured icons on a plain circle (the wave, tabs and feature cards). */
+/* Coloured icons on a plain circle (the cards on the long-form pages). */
 export const lineTones = {
   blue: "text-tone-blue",
   red: "text-tone-red",

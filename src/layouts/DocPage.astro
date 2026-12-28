@@ -39,8 +39,8 @@ const others = sitePages.filter((p) => p.key !== page);
 <Base title={`${title} · QuantumBilling`} description={description}>
   <Nav />
   <main id="main">
-    <header class="relative isolate pt-8 pb-[100px] max-md:pb-[50px]">
-      <div class="tex-hero-grid pointer-events-none absolute inset-x-0 -top-[110px] -z-10 h-[620px]" aria-hidden="true"></div>
+    <header class="relative isolate pt-[150px] pb-[100px] max-md:pt-[120px] max-md:pb-[50px]">
+      <div class="tex-hero-grid pointer-events-none absolute inset-x-0 top-0 -z-10 h-[620px]" aria-hidden="true"></div>
       <div class="wrap flex flex-col items-center">
         <div class="flex max-w-[800px] flex-col items-center gap-5 text-center">
           <Eyebrow class="hero-in">{eyebrow}</Eyebrow>
@@ -49,7 +49,7 @@ const others = sitePages.filter((p) => p.key !== page);
         </div>
         {
           Astro.slots.has("actions") && (
-            <div class="hero-in mt-8 flex flex-wrap items-center justify-center gap-6 max-md:gap-3" style="--d: 300ms">
+            <div class="hero-in mt-8 flex flex-wrap items-center justify-center gap-3" style="--d: 300ms">
               <slot name="actions" />
             </div>
           )
@@ -60,7 +60,7 @@ const others = sitePages.filter((p) => p.key !== page);
     <div class="wrap grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[220px_minmax(0,1fr)]">
       {
         toc.length > 1 && (
-          <aside class="lg:sticky lg:top-8 lg:self-start" aria-label="On this page">
+          <aside class="lg:sticky lg:top-28 lg:self-start" aria-label="On this page">
             <!-- Phones and tablets: a list that opens -->
             <details class="group rounded-3xl bg-panel shadow-card lg:hidden">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-base font-medium text-strong [&::-webkit-details-marker]:hidden">

@@ -1,0 +1,38 @@
+---
+/**
+ * Text set letter by letter, for effects that colour or move each one. Screen readers get
+ * the whole text once and skip the letters. Words never break in the middle.
+ */
+interface Props {
+  text: string;
+  /** Colour the letters from the accent blue to violet. */
+  gradient?: boolean;
+  /** Mask each word, so letters can rise into view (inside data-reveal="roll"). */
+  roll?: boolean;
+}
+
+const { text, gradient = false, roll = false } = Astro.props;
+const total = text.replaceAll(" ", "").length;
+let index = 0;
+const words = text.split(" ").map((word) =>
+  [...word].map((letter) => {
+    const i = index++;
+    return { letter, i, p: Math.round((i / Math.max(1, total - 1)) * 100) };
+  }),
+);
+---
+
+<span class="sr-only">{text}</span>
+<span aria-hidden="true" class:list={[gradient && "split-gradient", roll && "split-roll"]}>
+  {
+    words.map((word) => (
+      <>
+        <span class="split-word">
+          {word.map(({ letter, i, p }) => (
+            <span class="split-letter" style={gradient || roll ? `--i:${i};--p:${p}%` : undefined}>{letter}</span>
+          ))}
+        </span>{" "}
+      </>
+    ))
+  }
+</span>

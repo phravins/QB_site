@@ -1,0 +1,71 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import Silk from "../Silk.astro";
+import SplitText from "../SplitText.astro";
+import Zoomable from "../Zoomable.astro";
+import invoice from "../../assets/screenshots/invoice.png";
+import ewayBills from "../../assets/screenshots/e-way-bills.png";
+import designer from "../../assets/screenshots/designer.png";
+import recurring from "../../assets/screenshots/recurring.png";
+import { featurePanels, type ScreenshotKey } from "../../data/site";
+
+// The part of each 1440 × 900 screenshot worth seeing at this size: its corner and width in px.
+const shots: Record<ScreenshotKey, { image: ImageMetadata; x: number; y: number; w: number }> = {
+  invoice: { image: invoice, x: 230, y: 40, w: 1000 },
+  "e-way-bills": { image: ewayBills, x: 0, y: 0, w: 560 },
+  designer: { image: designer, x: 224, y: 40, w: 1000 },
+  recurring: { image: recurring, x: 228, y: 50, w: 524 },
+};
+
+const crop = ({ x, y, w }: { x: number; y: number; w: number }) =>
+  `width: ${(1440 / w) * 100}%; transform: translate(${(-x / 1440) * 100}%, ${(-y / 900) * 100}%)`;
+---
+
+<section id="features" aria-label="Features">
+  <div class="mx-auto flex max-w-[1400px] flex-col gap-24 px-[15px] md:gap-32">
+    {
+      featurePanels.map((panel, n) => {
+        const shot = shots[panel.shot];
+        const external = /^https?:\/\//.test(panel.link.href);
+        return (
+          <article class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div class:list={["flex flex-col items-start gap-6", n % 2 === 0 && "lg:order-2"]}>
+              <h2 class="t-panel" data-reveal="roll">
+                <SplitText text={panel.title} gradient roll />
+              </h2>
+              <p class="t-lead max-w-[46ch] text-pretty" data-reveal>{panel.body}</p>
+              <a
+                href={panel.link.href}
+                class="group inline-flex items-center gap-2 font-display text-base font-semibold text-accent underline-offset-4 hover:underline"
+                {...(external ? { target: "_blank", rel: "noopener" } : {})}
+              >
+                {panel.link.label}
+                <Icon name="heroicons:arrow-right" class="size-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+                {external && <span class="sr-only">(opens in a new tab)</span>}
+              </a>
+            </div>
+
+            <div
+              class="relative isolate flex items-center justify-center overflow-hidden rounded-[28px] px-[5%] py-10 md:rounded-[40px] md:py-14"
+              data-reveal={n % 2 === 0 ? "left" : "right"}
+            >
+              <Silk tone="vivid" />
+              <Zoomable src={shot.image} caption={panel.alt} group="features" class="aspect-[545/400] w-full overflow-hidden rounded-xl bg-white shadow-shot md:rounded-2xl">
+                <Image
+                  src={shot.image}
+                  alt={panel.alt}
+                  widths={[800, 1100, 1440]}
+                  sizes={`(min-width: 992px) ${Math.round((600 * 1440) / shot.w)}px, ${Math.round((90 * 1440) / shot.w)}vw`}
+                  quality={85}
+                  class="absolute top-0 left-0 h-auto max-w-none"
+                  style={crop(shot)}
+                />
+              </Zoomable>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+</section>

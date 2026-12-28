@@ -1,0 +1,48 @@
+---
+import ContributorItem from "../ContributorItem.astro";
+import SectionHeading from "../SectionHeading.astro";
+import { MAX_SHOWN } from "../../data/contributor-rules";
+import { buildContributors } from "../../data/contributors";
+import { links } from "../../data/site";
+
+// Lets the browser tell whether GitHub's current list differs from this one.
+const signature = buildContributors.map((p) => `${p.id}:${p.login}:${p.commits}`).join();
+---
+
+<section id="contributors" class="section-y" aria-labelledby="contributors-title">
+  <div class="wrap flex flex-col items-center gap-12 md:gap-16">
+    <SectionHeading id="contributors-title" eyebrow="Top contributors" icon="heroicons:trophy" title="The people" accent="building QuantumBilling.">
+      Ranked by commits on GitHub. Send a pull request, and your name joins them.
+    </SectionHeading>
+
+    <div class="flex w-full max-w-[760px] flex-col items-center gap-12" data-reveal>
+      <p class="inline-flex items-center gap-2.5 text-sm font-medium text-ink">
+        <span class="live-dot" aria-hidden="true"></span>
+        Live from GitHub
+      </p>
+      <ol class="flex w-full flex-wrap justify-center gap-y-10" aria-labelledby="contributors-title" data-contributors={links.contributorsApi} data-signature={signature}>
+        {buildContributors.slice(0, MAX_SHOWN).map((person, index) => <ContributorItem person={person} index={index} />)}
+        <li class="flex basis-1/3 justify-center px-1 md:basis-1/4">
+          <a href={links.levelOneIssues} target="_blank" rel="noopener" class="group flex flex-col items-center text-center">
+            <span
+              class="flex size-14 items-center justify-center rounded-full border-2 border-dashed border-line-strong text-sm font-medium text-muted transition-colors group-hover:border-accent group-hover:text-accent md:size-16"
+            >
+              You?
+            </span>
+            <span class="mt-5 font-display text-[13px] leading-tight font-semibold text-strong">Your name here</span>
+            <span class="mt-1 text-[13px] text-muted">Pick a first issue</span>
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+        </li>
+      </ol>
+      <a href={links.contributorsGraph} target="_blank" rel="noopener" class="text-[15px] font-medium text-accent underline-offset-4 hover:underline">
+        See all activity on GitHub<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </div>
+  </div>
+  <template data-contributor-template><ContributorItem /></template>
+</section>
+
+<script>
+  import "../../scripts/contributors";
+</script>

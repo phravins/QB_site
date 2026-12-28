@@ -1,0 +1,14 @@
+---
+import SplitText from "../SplitText.astro";
+import { statement } from "../../data/site";
+---
+
+<section class="section-y">
+  <div class="mx-auto max-w-[1060px] px-[15px]">
+    <p class="t-statement text-center" data-light-up><SplitText text={statement} /></p>
+  </div>
+</section>
+
+<script>
+  import "../../scripts/scroll-effects";
+</script>

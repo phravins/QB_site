@@ -1,12 +1,16 @@
 ---
-/** The handwritten label that opens every section. */
+import { Icon } from "astro-icon/components";
+
+/** The small pill that opens every section. */
 interface Props {
+  icon?: string;
   class?: string;
   style?: string;
 }
-const { class: className = "", style } = Astro.props;
+const { icon, class: className = "", style } = Astro.props;
 ---
 
 <p class:list={["t-eyebrow", className]} style={style}>
+  {icon && <Icon name={icon} class="size-4 shrink-0 text-accent" aria-hidden="true" />}
   <slot />
 </p>

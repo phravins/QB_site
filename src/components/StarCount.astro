@@ -24,7 +24,7 @@ const { class: className = "" } = Astro.props;
   hidden={buildStars === null}
 >
   <Icon name="heroicons:star-20-solid" class="size-[0.95em] shrink-0" aria-hidden="true" />
-  <span data-stars-value>{buildStars === null ? "" : formatStars(buildStars)}</span><span class="sr-only">&nbsp;stars</span>
+  <span data-count-value>{buildStars === null ? "" : formatStars(buildStars)}</span><span class="sr-only">&nbsp;stars</span>
 </span>
 
 <script>

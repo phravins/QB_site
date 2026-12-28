@@ -2,15 +2,15 @@
 import { Icon } from "astro-icon/components";
 
 /**
- * Pill-shaped link button. "primary" is the solid pill (charcoal in light mode,
- * white on dark surfaces); "outline" is text only until hovered.
+ * A link that looks like a button. "primary" is solid blue, "outline" has a thin border and
+ * "light" is white, for the closing band. `chevron` adds an arrow in a small square.
  */
 interface Props {
   href: string;
-  variant?: "primary" | "outline";
+  variant?: "primary" | "outline" | "light";
   size?: "md" | "big";
   icon?: string;
-  trailingIcon?: string;
+  chevron?: boolean;
   external?: boolean;
   class?: string;
   [key: string]: unknown;
@@ -21,7 +21,7 @@ const {
   variant = "primary",
   size = "md",
   icon,
-  trailingIcon,
+  chevron = false,
   external = /^https?:\/\//.test(href),
   class: className = "",
   ...rest
@@ -30,19 +30,17 @@ const {
 
 <a
   href={href}
-  class:list={["btn group", variant === "primary" ? "btn-dark" : "btn-outline", size === "big" && "btn-big", className]}
+  class:list={["btn group", `btn-${variant}`, size === "big" && "btn-big", className]}
   {...external ? { target: "_blank", rel: "noopener" } : {}}
   {...rest}
 >
   {icon && <Icon name={icon} class="size-[1.1em] shrink-0" aria-hidden="true" />}
   <slot />
   {
-    trailingIcon && (
-      <Icon
-        name={trailingIcon}
-        class="size-[1.05em] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
-        aria-hidden="true"
-      />
+    chevron && (
+      <span class="-mr-1.5 ml-1 inline-flex size-7 items-center justify-center rounded-lg bg-current/15">
+        <Icon name="heroicons:chevron-right" class="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+      </span>
     )
   }
   {external && <span class="sr-only">(opens in a new tab)</span>}

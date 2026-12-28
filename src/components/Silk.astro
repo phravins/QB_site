@@ -1,0 +1,20 @@
+---
+/**
+ * Moving silk that fills its parent (which needs `relative isolate`, and `overflow-hidden`
+ * to clip it to rounded corners). Purely decorative. "hero" is deep in the dark theme and
+ * pale in the light one; "vivid" and "deep" look the same in both.
+ */
+interface Props {
+  tone?: "hero" | "vivid" | "deep";
+}
+
+const { tone = "deep" } = Astro.props;
+---
+
+<div class:list={["silk pointer-events-none absolute inset-0 -z-10", `silk-${tone}`]} aria-hidden="true">
+  <canvas class="block size-full" data-silk></canvas>
+</div>
+
+<script>
+  import "../scripts/silk";
+</script>

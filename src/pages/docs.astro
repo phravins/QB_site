@@ -99,7 +99,7 @@ const guides = [
 
   <h2 id="overview">Overview</h2>
   <p>
-    QuantumBilling is a free, open-source GST billing app for Indian businesses, built with Elixir, Phoenix LiveView and PostgreSQL. This page covers release
+    QuantumBilling is a free, open-source GST billing app for Indian businesses, built with Elixir, Phoenix LiveView and PostgreSQL. This page covers release{" "}
     <strong>{site.version}</strong>. You run it yourself, so your invoices and customer data stay in a database you control.
   </p>
   <p>There are three ways to run it. Pick the one that fits what you want to do:</p>
@@ -171,7 +171,7 @@ const guides = [
     an SMTP server, the confirmation email appears at <A href="http://localhost:4000/dev/mailbox">/dev/mailbox</A>. Everyone after that joins by invitation.
   </p>
   <p>
-    <strong>Or seed an account.</strong> Add these to <code>.env</code> with a password of your own (8 to 72 characters), run
+    <strong>Or seed an account.</strong> Add these to <code>.env</code> with a password of your own (8 to 72 characters), run{" "}
     <code>mix run priv/repo/seeds.exs</code>, then sign in at <code>/users/log-in</code>.
   </p>
   <CodeBlock code={seedEnv} label=".env" />
@@ -187,7 +187,7 @@ const guides = [
       <strong>Get the code</strong> on the server, as in step 1 above.
     </li>
     <li>
-      <strong>Create <code>.env</code> next to <code>docker-compose.yml</code>.</strong> Compose refuses to start until each of these has a value.
+      <strong>Create <code>.env</code> next to <code>docker-compose.yml</code>.</strong> Compose refuses to start until each of these has a value.{" "}
       <code>PHX_HOST</code> is the host name people will use, or <code>localhost</code> for a trial.
       <CodeBlock code={composeEnv} label=".env" />
     </li>
@@ -218,7 +218,7 @@ const guides = [
   <CodeBlock code={composeBackup} />
   <div class="callout">
     <p>
-      <strong><code>docker compose down -v</code> deletes your database and uploads.</strong> It is a local reset, never an upgrade step. Plain
+      <strong><code>docker compose down -v</code> deletes your database and uploads.</strong> It is a local reset, never an upgrade step. Plain{" "}
       <code>docker compose down</code> keeps them.
     </p>
   </div>
@@ -238,7 +238,7 @@ const guides = [
       <CodeBlock code={release} />
     </li>
     <li>
-      <strong>Give it its settings</strong> through the service environment: <code>DATABASE_URL</code>, <code>PHX_HOST</code>, the three keys,
+      <strong>Give it its settings</strong> through the service environment: <code>DATABASE_URL</code>, <code>PHX_HOST</code>, the three keys,{" "}
       <code>UPLOADS_DIR</code>, <code>SMTP_HOST</code> and any providers you use. Keep them in a root-owned file or your secret manager, never inside the
       release.
     </li>
@@ -313,6 +313,7 @@ const guides = [
     <li>Demo IRNs and e-way bills are generated locally and not filed. They are labelled as demo until you add portal credentials.</li>
     <li>It prepares returns, such as the GSTR-1 export, but does not file them. Returns are marked as filed by hand.</li>
     <li>There is no general ledger, purchase ITC, inventory or bank reconciliation yet.</li>
+    <li>The recurring billing form can't take line items yet, so a new profile needs its items added another way before it can bill.</li>
     <li>Invoices are paid or unpaid as a whole: no partial payments, refunds or overpayment allocation yet.</li>
     <li>VAT covers invoicing, rates, credit notes and reports, but not VAT return filing or currency conversion.</li>
   </ul>

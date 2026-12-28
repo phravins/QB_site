@@ -5,18 +5,17 @@ import Eyebrow from "../components/Eyebrow.astro";
 import Button from "../components/Button.astro";
 import Footer from "../components/sections/Footer.astro";
 import { pages } from "../data/site";
-
 ---
 
 <Base noindex title="Page not found · QuantumBilling" description="This page doesn't exist. Head back to the QuantumBilling home page.">
   <Nav />
-  <main id="main" class="relative isolate flex min-h-[70dvh] items-center justify-center pt-8 pb-[124px] max-md:pb-[50px]">
-    <div class="tex-hero-grid pointer-events-none absolute inset-x-0 -top-[110px] -z-10 h-[820px]" aria-hidden="true"></div>
+  <main id="main" class="relative isolate flex min-h-[70dvh] items-center justify-center pt-[150px] pb-[124px] max-md:pb-[50px]">
+    <div class="tex-hero-grid pointer-events-none absolute inset-x-0 top-0 -z-10 h-[820px]" aria-hidden="true"></div>
     <div class="wrap flex flex-col items-center gap-5 text-center">
       <Eyebrow>Oops!</Eyebrow>
       <h1 class="t-h1">404</h1>
       <p class="t-lead max-w-[40ch] text-pretty">This page isn't on the invoice. It may have moved, or the link may be mistyped.</p>
-      <div class="mt-3 flex flex-wrap items-center justify-center gap-6 max-md:gap-3">
+      <div class="mt-3 flex flex-wrap items-center justify-center gap-3">
         <Button href={pages.home} icon="heroicons:arrow-left">Back to home</Button>
         <Button href={pages.docs} variant="outline">Read the docs</Button>
       </div>

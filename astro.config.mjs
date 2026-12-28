@@ -16,7 +16,7 @@ export default defineConfig({
     icon({
       include: {
         heroicons: ["*"],
-        "simple-icons": ["github", "elixir", "phoenixframework", "postgresql"],
+        "simple-icons": ["github", "elixir", "phoenixframework", "postgresql", "docker", "nginx", "razorpay", "googlecalendar", "coolify"],
       },
     }),
   ],

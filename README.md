@@ -46,10 +46,10 @@ src/
 ├─ layouts/
 │  ├─ Base.astro           <head>, SEO and social meta tags, the theme script
 │  └─ DocPage.astro        the long-form pages: header, "On this page" list, article, "Keep reading" cards
-├─ components/             shared pieces: Nav, Button, SectionHeading, SplitText, Silk, Marquee, DemoDialog, ...
+├─ components/             shared pieces: Nav, Button, SectionHeading, Silk, Marquee, DemoDialog, ...
 │  │                       and for the long-form pages: A, CodeBlock, TableCard, LinkCard, InfoCard
 │  └─ sections/            one file per section of the home page, in page order in index.astro
-├─ scripts/                reveal on scroll, the silk background, the scroll effects, live GitHub numbers and contributors
+├─ scripts/                the silk background, live GitHub numbers and contributors
 ├─ styles/global.css       Tailwind, colour tokens for both themes, type scale, buttons, animations
 ├─ icons/                  local SVG icons (the QuantumBilling mark)
 └─ assets/screenshots/     app screenshots, resized and converted to WebP at build time
@@ -63,7 +63,7 @@ public/
 ### Changing content
 
 - **Text, links and lists** are almost all in [`src/data/site.ts`](src/data/site.ts). A link changed there changes everywhere it is used.
-- **Top contributors** need no editing. The build fetches them from the GitHub API ([`src/data/contributors.ts`](src/data/contributors.ts)), and the browser refreshes them when the page opens or a visitor comes back to the tab, at most once every 10 minutes ([`src/scripts/contributors.ts`](src/scripts/contributors.ts)). They stand on a staircase, most commits on the top step. GitHub can take a few hours to count new commits.
+- **Top contributors** need no editing. The build fetches them from the GitHub API ([`src/data/contributors.ts`](src/data/contributors.ts)), and the browser refreshes them when the page opens or a visitor comes back to the tab, at most once every 10 minutes ([`src/scripts/contributors.ts`](src/scripts/contributors.ts)). They are shown as bars that climb from left to right, with the most commits on the right. A bar's height follows the place in the ranking, and the number of commits is written on it. GitHub can take a few hours to count new commits.
 - **Leaving an account out:** the rules are in [`src/data/contributor-rules.ts`](src/data/contributor-rules.ts). The maintainer, every account GitHub marks as a bot, and names ending in "bot" or "agent" are left out already. An automated account registered as a normal user has to be added by hand: find its ID with `gh api users/<login> --jq .id` and add it to `AUTOMATED_IDS`.
 - **Star and fork counts** need no editing either ([`src/data/stars.ts`](src/data/stars.ts), [`src/scripts/stars.ts`](src/scripts/stars.ts)). If GitHub can't be reached during a build, the build still succeeds and the counts show once the page loads them. Clicking Star opens the repository on GitHub; the site never stars anything itself.
 - **Screenshots** come from the main repository's `docs/assets/screenshots/`. Replace a PNG in `src/assets/screenshots/` with the same name and rebuild.
@@ -92,9 +92,9 @@ Icons are [Heroicons](https://heroicons.com) and [Simple Icons](https://simpleic
 ### Accessibility and motion
 
 - Sliding rows pause on hover and on keyboard focus. Their repeated copies are hidden from screen readers and the keyboard.
-- Headings that animate letter by letter carry the whole text once for screen readers.
+- Nothing moves in or changes because of scrolling.
 - The demo opens in a native `<dialog>`. Esc closes it, and focus goes back to the button that opened it.
-- With *reduce motion* turned on in the operating system, nothing animates. Sections appear at once, the silk stands still, the rows stop sliding, the tablet stays upright, and the video does not autoplay.
+- With *reduce motion* turned on in the operating system, nothing animates. The silk stands still, the rows stop sliding, and the video does not autoplay.
 
 ## Deploying
 

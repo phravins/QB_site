@@ -77,7 +77,6 @@
   --qb-accent-fill: #0ba5ec;
   --qb-accent-hover: #36bff6;
   --qb-on-accent: #03131d;
-  --qb-unlit: #3f3f3f;
 
   --qb-shadow-card: 0 0 0 1px rgb(255 255 255 / 0.07), 0 2px 4px rgb(0 0 0 / 0.5);
   --qb-shadow-ring: 0 0 0 1px rgb(255 255 255 / 0.08), 0 2px 3px rgb(0 0 0 / 0.4), 0 24px 68px rgb(0 0 0 / 0.35);
@@ -110,7 +109,6 @@
   --qb-accent-fill: #026aa2;
   --qb-accent-hover: #065986;
   --qb-on-accent: #ffffff;
-  --qb-unlit: #cfd3da;
 
   --qb-shadow-card: 0 0 0.5px 0.5px rgb(0 0 0 / 0.2), 0 1px 1px -0.5px rgb(0 0 0 / 0.08), 0 2px 4px rgb(0 0 0 / 0.1);
   --qb-shadow-ring:
@@ -177,7 +175,6 @@
     font-size: 16px;
     line-height: 1.5;
     text-rendering: optimizeLegibility;
-    /* Sections slide in sideways; that must never cause a sideways scrollbar. */
     overflow-x: clip;
   }
 
@@ -220,20 +217,19 @@
 
   /* The home page headline. */
   .t-hero {
-    /* On phones, as large as the longer line can be. */
-    font-size: clamp(24px, 7.8vw, 40px);
+    font-size: clamp(24px, 7.2vw, 34px);
     line-height: 1.1;
     font-weight: 700;
     letter-spacing: -0.03em;
 
     @media (min-width: 768px) {
-      font-size: clamp(44px, 5.4vw, 72px);
+      font-size: clamp(38px, 4vw, 50px);
     }
   }
 
   /* The headline of every other page. */
   .t-h1 {
-    font-size: clamp(34px, 4.6vw, 56px);
+    font-size: clamp(28px, 3.4vw, 40px);
     line-height: 1.14;
     font-weight: 700;
     letter-spacing: -0.03em;
@@ -241,7 +237,7 @@
 
   /* Section headlines. */
   .t-h3 {
-    font-size: clamp(30px, 3.6vw, 45px);
+    font-size: clamp(24px, 2.7vw, 32px);
     line-height: 1.18;
     font-weight: 700;
     letter-spacing: -0.025em;
@@ -249,32 +245,36 @@
 
   /* The gradient titles beside the feature panels. */
   .t-panel {
-    font-size: clamp(44px, 6.1vw, 88px);
-    line-height: 1.02;
+    width: fit-content;
+    font-size: clamp(26px, 2.9vw, 34px);
+    line-height: 1.25;
     font-weight: 700;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.03em;
+    background: linear-gradient(90deg, var(--qb-accent), var(--qb-accent-2));
+    background-clip: text;
+    color: transparent;
   }
 
-  /* The sentence that colours in as the page scrolls. */
+  /* The one-sentence pitch under the hero. */
   .t-statement {
-    font-size: clamp(34px, 5.6vw, 84px);
-    line-height: 1.12;
+    font-size: clamp(20px, 2.5vw, 30px);
+    line-height: 1.35;
     font-weight: 700;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.02em;
   }
 
   /* EVERY CONTRIBUTION COUNTS. */
   .t-shout {
-    font-size: clamp(30px, 9.6vw, 128px);
-    line-height: 1.02;
+    font-size: clamp(28px, 4.4vw, 52px);
+    line-height: 1.08;
     font-weight: 700;
     letter-spacing: -0.045em;
     text-transform: uppercase;
   }
 
   .t-lead {
-    font-size: 19px;
-    line-height: 1.55;
+    font-size: 17px;
+    line-height: 1.6;
     color: var(--qb-muted);
   }
 
@@ -295,23 +295,23 @@
   }
 
   .t-card-title {
-    font-size: 26px;
-    line-height: 1.2;
+    font-size: 19px;
+    line-height: 1.3;
     font-weight: 700;
     letter-spacing: -0.02em;
     text-transform: uppercase;
   }
 
   .t-tab-title {
-    font-size: 19px;
-    line-height: 1.35;
+    font-size: 17px;
+    line-height: 1.4;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
 
   .t-tab-text {
-    font-size: 18px;
-    line-height: 1.55556;
+    font-size: 16px;
+    line-height: 1.6;
     color: var(--qb-muted);
   }
 
@@ -320,17 +320,6 @@
       font-size: 16px;
     }
 
-    .t-tab-text {
-      font-size: 16px;
-    }
-
-    .t-card-title {
-      font-size: 22px;
-    }
-
-    .t-tab-title {
-      font-size: 18px;
-    }
   }
 
   /* ---- Buttons ----------------------------------------------------------- */
@@ -401,29 +390,6 @@
     background-size: 100px 100px;
     background-position: calc(50% + 50px) -1px;
     mask-image: radial-gradient(ellipse 50% 60% at 50% 40%, #000 15%, transparent 100%);
-  }
-
-  /* ---- Letters ----------------------------------------------------------- */
-
-  /* Text set letter by letter (SplitText.astro). --p is how far along the text a letter is. */
-  .split-word {
-    display: inline-block;
-    white-space: nowrap;
-  }
-
-  .split-letter {
-    display: inline-block;
-  }
-
-  .split-gradient .split-letter {
-    color: color-mix(in oklab, var(--qb-accent-2) var(--p, 0%), var(--qb-accent));
-  }
-
-  /* Letters rise out of a mask, one after another. The padding leaves room for tails (g, y). */
-  .split-roll .split-word {
-    padding: 0.06em 0.05em 0.2em;
-    margin: -0.06em -0.05em -0.2em;
-    overflow: hidden;
   }
 
   /* ---- Silk -------------------------------------------------------------- */
@@ -702,16 +668,16 @@
   padding-inline: 15px;
 }
 
-/* Section rhythm: 140px, then 100px on tablets and 64px on phones. */
+/* Section rhythm: 104px, then 84px on tablets and 60px on phones. */
 @utility section-y {
-  padding-block: 140px;
+  padding-block: 104px;
 
   @media (max-width: 991px) {
-    padding-block: 100px;
+    padding-block: 84px;
   }
 
   @media (max-width: 767px) {
-    padding-block: 64px;
+    padding-block: 60px;
   }
 }
 
@@ -750,15 +716,6 @@ html.js .hero-in {
 }
 
 /* ---- Motion ------------------------------------------------------------- */
-
-/* The tablet lies back at the top of the page and stands up as it scrolls (scroll-effects.ts). */
-.tablet {
-  transform-origin: 50% 100%;
-}
-
-html.js .tablet {
-  transform: perspective(1500px) rotateX(calc(var(--tilt, 1) * 24deg)) scale(calc(1 - var(--tilt, 1) * 0.05));
-}
 
 /* Rows that slide sideways: two copies of a list, each moving by its own width. */
 .marquee {
@@ -819,177 +776,130 @@ html.js .tablet {
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--qb-accent) 45%, transparent), 0 0 28px color-mix(in srgb, var(--qb-accent) 40%, transparent);
 }
 
-/* The statement waits for the scroll only when the script can light it. */
-@media (prefers-reduced-motion: no-preference) {
-  html.js [data-light-up] .split-letter {
-    color: var(--qb-unlit);
-    transition: color 0.25s;
-  }
-
-  html.js [data-light-up] .split-letter.is-lit {
-    color: var(--qb-strong);
-  }
-}
-
-/* ---- Scroll reveal (only when JavaScript is running) --------------------- */
+/* ---- Contributor bars ---------------------------------------------------- */
 
 /*
- * A staircase going down to the right, one list item per step. Each step has
- * its place in --i, and the list has the last step's place in --last.
+ * Bars that climb from left to right, one list item each. The list starts with 1st
+ * place and is laid out from the right, so the tallest bar stands at the right end
+ * and a list too wide for the screen opens there. --i is a bar's place counted from
+ * 0, --last the place of the final one. Height follows the place, not the count, so
+ * one very busy contributor doesn't flatten everyone else.
  */
-.steps {
-  --step-w: calc(100% - 60px);
+.bars {
+  --low: 72px;
+  --high: 230px;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  gap: 3px;
+  overflow-x: auto;
+  border-bottom: 2px solid var(--qb-line-strong);
+  padding: 6px 4px 0;
 }
 
-.step {
-  width: var(--step-w);
-  margin-left: calc((100% - var(--step-w)) * var(--i) / var(--last));
+.bar {
+  flex: 1 1 0;
+  min-width: 25px;
+  max-width: 72px;
 }
 
-.step-slab {
-  position: relative;
+/* Centres a short list. Unlike justify-content, this leaves a long one fully scrollable. */
+.bar:first-child {
+  margin-right: auto;
+}
+
+.bar:last-child {
+  margin-left: auto;
+}
+
+.bar-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Below 1100px a name is too wide for its bar, so it reads upwards like the commits do. */
+.bar-name {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font-family: var(--font-display);
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--qb-strong);
+}
+
+.bar-fill {
+  --rise: calc(1 - var(--i) / var(--last));
   display: flex;
   align-items: center;
-  gap: 12px;
-  border-top: 3px solid var(--medal, var(--qb-line-strong));
-  border-radius: 6px 14px;
-  background: linear-gradient(to bottom, var(--qb-raised), var(--qb-panel));
-  padding: 11px 14px 11px 10px;
-  box-shadow:
-    inset 0 0 0 1px var(--qb-line),
-    0 18px 30px -18px rgb(0 0 0 / 0.45);
-  transition:
-    border-color 0.2s ease,
-    translate 0.2s ease;
+  justify-content: center;
+  width: 100%;
+  height: calc(var(--low) + (var(--high) - var(--low)) * var(--rise) * (0.45 + 0.55 * var(--rise)));
+  border-radius: 6px 6px 0 0;
+  background-color: var(--medal, var(--qb-accent-fill));
+  color: var(--on-medal, var(--qb-on-accent));
+  transition: filter 0.2s ease;
 }
 
-.step-slab:hover {
-  translate: 6px 0;
-  border-top-color: var(--medal, var(--qb-accent));
+.bar-link:hover .bar-fill {
+  filter: brightness(1.12);
 }
 
-/* The free step, for whoever comes next. */
-.step-open {
+.bar-commits {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The free place, for whoever comes next. */
+.bar-open .bar-fill {
   border: 2px dashed var(--qb-line-strong);
+  border-bottom: 0;
   background: none;
-  box-shadow: none;
+  color: var(--qb-accent);
 }
 
-.step-text {
-  display: flex;
-  min-width: 0;
-  flex: 1;
-  flex-direction: column;
-  gap: 2px;
-}
-
-@media (max-width: 359px) {
-  .steps {
-    --step-w: calc(100% - 26px);
-  }
-
-  .step-slab {
+@media (min-width: 768px) {
+  .bars {
+    --high: 290px;
     gap: 8px;
   }
-}
 
-@media (min-width: 48rem) {
-  .steps {
-    --step-w: 500px;
-  }
-
-  .step-slab {
-    gap: 16px;
-    padding: 12px 22px 12px 16px;
-  }
-
-  .step-text {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+  .bar-commits {
+    font-size: 14px;
   }
 }
 
-/*
- * One second, easing out. data-reveal="up" (the default) rises 100px,
- * "left" and "right" slide in 100px from that side, "roll" raises the
- * letters of a SplitText title one after another, and "steps" sets down the
- * steps of the contributors staircase from the top.
- */
-html.js [data-reveal] {
-  opacity: 0;
-  transform: translate3d(0, 100px, 0);
-  transition:
-    opacity 1s var(--ease-out-quart),
-    transform 1s var(--ease-out-quart);
-  transition-delay: var(--reveal-delay, 0ms);
+@media (min-width: 1100px) {
+  .bars {
+    --high: 330px;
+  }
+
+  .bar {
+    min-width: 96px;
+    max-width: 100px;
+  }
+
+  .bar-name {
+    writing-mode: horizontal-tb;
+    rotate: none;
+    text-align: center;
+    white-space: normal;
+  }
 }
 
-html.js [data-reveal="left"] {
-  transform: translate3d(-100px, 0, 0);
-}
-
-html.js [data-reveal="right"] {
-  transform: translate3d(100px, 0, 0);
-}
-
-html.js [data-reveal="roll"] {
-  opacity: 1;
-  transform: none;
-}
-
-html.js [data-reveal="roll"] .split-letter {
-  transform: translateY(125%);
-  transition: transform 0.8s var(--ease-out-quart);
-  transition-delay: calc(var(--i) * 28ms);
-}
-
-html.js [data-reveal="roll"].is-visible .split-letter {
-  transform: none;
-}
-
-html.js [data-reveal="steps"] {
-  opacity: 1;
-  transform: none;
-}
-
-html.js [data-reveal="steps"] > .step {
-  opacity: 0;
-  transform: translate3d(-32px, -24px, 0);
-  transition:
-    opacity 0.6s var(--ease-out-quart),
-    transform 0.6s var(--ease-out-quart);
-  transition-delay: calc(var(--i) * 90ms);
-}
-
-html.js [data-reveal="steps"].is-visible > .step {
-  opacity: 1;
-  transform: none;
-}
-
-html.js [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
-}
+/* ---- Reduced motion ------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  html.js [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  html.js [data-reveal="roll"] .split-letter,
-  html.js [data-reveal="steps"] > .step,
-  html.js .tablet {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 
   html.js .hero-in,

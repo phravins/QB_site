@@ -18,7 +18,7 @@ const rows = [chips.slice(0, 3), chips.slice(3)];
   <div class="tex-hero-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
 
   <div class="wrap relative flex flex-col items-center gap-10 md:gap-14">
-    <h2 id="every-title" class="t-shout order-2 text-center" data-reveal>
+    <h2 id="every-title" class="t-shout order-2 text-center">
       <span class="block text-[var(--qb-accent-dim)]">Every</span>{" "}
       <span class="block text-accent">contribution</span>{" "}
       <span class="block text-[var(--qb-accent-dim)]">counts</span>
@@ -26,14 +26,14 @@ const rows = [chips.slice(0, 3), chips.slice(3)];
 
     {
       rows.map((row, r) => (
-        <ul class:list={["flex flex-wrap justify-center gap-3 md:gap-10", r === 0 ? "order-1" : "order-3"]} data-reveal>
+        <ul class:list={["flex flex-wrap justify-center gap-3 md:gap-10", r === 0 ? "order-1" : "order-3"]}>
           {row.map(({ label, tilt, way }) => {
             const external = /^https?:\/\//.test(way.href);
             return (
               <li class={tilt}>
                 <a
                   href={way.href}
-                  class="inline-flex items-center gap-2.5 rounded-full bg-panel py-2.5 pr-5 pl-4 font-display text-[15px] font-semibold text-strong shadow-ring transition-transform duration-200 hover:-translate-y-1 md:text-lg"
+                  class="inline-flex items-center gap-2.5 rounded-full bg-panel py-2.5 pr-5 pl-4 font-display text-[15px] font-semibold text-strong shadow-ring transition-transform duration-200 hover:-translate-y-1"
                   {...(external ? { target: "_blank", rel: "noopener" } : {})}
                   data-star-link={way.id === "star" ? "" : undefined}
                 >

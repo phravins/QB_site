@@ -2,7 +2,6 @@
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import Silk from "../Silk.astro";
-import SplitText from "../SplitText.astro";
 import Zoomable from "../Zoomable.astro";
 import invoice from "../../assets/screenshots/invoice.png";
 import ewayBills from "../../assets/screenshots/e-way-bills.png";
@@ -23,18 +22,18 @@ const crop = ({ x, y, w }: { x: number; y: number; w: number }) =>
 ---
 
 <section id="features" aria-label="Features">
-  <div class="mx-auto flex max-w-[1400px] flex-col gap-24 px-[15px] md:gap-32">
+  <div class="mx-auto flex max-w-[1400px] flex-col gap-20 px-[15px] md:gap-24">
     {
       featurePanels.map((panel, n) => {
         const shot = shots[panel.shot];
         const external = /^https?:\/\//.test(panel.link.href);
         return (
           <article class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <div class:list={["flex flex-col items-start gap-6", n % 2 === 0 && "lg:order-2"]}>
-              <h2 class="t-panel" data-reveal="roll">
-                <SplitText text={panel.title} gradient roll />
+            <div class:list={["flex flex-col items-start gap-4", n % 2 === 0 && "lg:order-2"]}>
+              <h2 class="t-panel">
+                {panel.title}
               </h2>
-              <p class="t-lead max-w-[46ch] text-pretty" data-reveal>{panel.body}</p>
+              <p class="t-lead max-w-[46ch] text-pretty">{panel.body}</p>
               <a
                 href={panel.link.href}
                 class="group inline-flex items-center gap-2 font-display text-base font-semibold text-accent underline-offset-4 hover:underline"
@@ -48,7 +47,6 @@ const crop = ({ x, y, w }: { x: number; y: number; w: number }) =>
 
             <div
               class="relative isolate flex items-center justify-center overflow-hidden rounded-[28px] px-[5%] py-10 md:rounded-[40px] md:py-14"
-              data-reveal={n % 2 === 0 ? "left" : "right"}
             >
               <Silk tone="vivid" />
               <Zoomable src={shot.image} caption={panel.alt} group="features" class="aspect-[545/400] w-full overflow-hidden rounded-xl bg-white shadow-shot md:rounded-2xl">

@@ -17,7 +17,7 @@ interface Props {
 const { eyebrow, icon, title, accent, id, class: className = "" } = Astro.props;
 ---
 
-<div class:list={["mx-auto flex max-w-[780px] flex-col items-center gap-5 text-center", className]} data-reveal>
+<div class:list={["mx-auto flex max-w-[780px] flex-col items-center gap-5 text-center", className]}>
   <Eyebrow icon={icon}>{eyebrow}</Eyebrow>
   <h2 id={id} class="t-h3 text-balance">
     {title}{accent && <>{" "}<span class="block text-accent">{accent}</span></>}

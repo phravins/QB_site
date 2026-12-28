@@ -17,14 +17,12 @@ import { installOptions, links } from "../../data/site";
     -->
     <ul class="mx-auto grid w-full max-w-[480px] grid-cols-1 gap-4 lg:max-w-none lg:grid-cols-3">
       {
-        installOptions.map((option, n) => (
+        installOptions.map((option) => (
           <li
             class:list={[
               "flex flex-col",
               option.recommended ? "glow rounded-[32px] bg-accent-fill p-1.5 pt-0" : "lg:mt-10 lg:mb-1.5",
             ]}
-            data-reveal
-            style={`--reveal-delay: ${n * 100}ms`}
           >
             {option.recommended && (
               <p class="flex h-10 items-center justify-center gap-1.5 font-display text-sm font-semibold text-on-accent">
@@ -36,7 +34,7 @@ import { installOptions, links } from "../../data/site";
               <p class="mb-6 text-base font-medium text-muted">{option.name}</p>
               <h3 class="t-tab-title">{option.tagline}</h3>
               <p class="mt-2 flex items-baseline gap-1.5">
-                <span class="font-display text-[44px] leading-[52px] font-bold text-accent">₹0</span>
+                <span class="font-display text-[34px] leading-[42px] font-bold text-accent">₹0</span>
                 <span class="text-base text-muted">/ forever</span>
               </p>
 
@@ -72,7 +70,7 @@ import { installOptions, links } from "../../data/site";
       }
     </ul>
 
-    <p class="mx-auto flex max-w-[744px] items-start gap-3 text-base text-pretty text-muted" data-reveal>
+    <p class="mx-auto flex max-w-[744px] items-start gap-3 text-base text-pretty text-muted">
       <Icon name="heroicons:information-circle" class="mt-0.5 size-5 shrink-0 text-tone-blue" aria-hidden="true" />
       <span>
         IRP e-invoice registration and e-way bills run in a clearly labelled demo mode until you add your own portal credentials.{" "}

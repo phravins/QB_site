@@ -20,7 +20,7 @@ const MAINTAINER = "phravins";
  */
 const AUTOMATED_IDS: ReadonlySet<number> = new Set([81847, 326739730]);
 
-/** The staircase stays readable up to this many people; the total below it counts everyone. */
+/** The bars stay readable up to this many people; the contributor count includes everyone. */
 export const MAX_SHOWN = 21;
 
 /** Turns GitHub's answer into a ranking, most commits first, without the accounts above. */
@@ -52,10 +52,11 @@ export function ordinal(n: number): string {
 }
 
 /**
- * The verified tick stays on the same line as the last part of a name, so a long
- * name breaks after its last hyphen rather than leaving the tick on its own.
+ * The verified tick stays on the same line as the last part of a name, so a long name
+ * breaks after its last hyphen, or else before its last capitalised word
+ * ("Vanshika" + "Chauhan4"), rather than leaving the tick on its own.
  */
 export function splitName(login: string): [string, string] {
-  const cut = login.lastIndexOf("-") + 1;
+  const cut = login.lastIndexOf("-") + 1 || login.search(/[a-z\d][A-Z][^A-Z]*$/) + 1;
   return [login.slice(0, cut), login.slice(cut)];
 }

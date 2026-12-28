@@ -113,13 +113,13 @@ const others = sitePages.filter((p) => p.key !== page);
         <SectionHeading id="keep-reading-title" eyebrow="Keep reading" title="More about QuantumBilling." />
         <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {
-            others.map((p, n) => (
-              <li data-reveal style={`--reveal-delay: ${(n % 3) * 100}ms`}>
+            others.map((p) => (
+              <li>
                 <LinkCard href={pages[p.key]} icon={p.icon} tone={p.tone} title={p.title} body={p.body} cta="Read more" />
               </li>
             ))
           }
-          <li data-reveal style="--reveal-delay: 200ms">
+          <li>
             <LinkCard
               href={contact.mailto}
               icon="heroicons:envelope"

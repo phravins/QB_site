@@ -10,12 +10,12 @@ import { steps } from "../../data/site";
     <ol class="grid grid-cols-1 gap-10 lg:grid-cols-4 lg:gap-8">
       {
         steps.map((step, n) => (
-          <li class="relative flex gap-5 lg:flex-col lg:items-center lg:gap-6 lg:text-center" data-reveal style={`--reveal-delay: ${n * 120}ms`}>
+          <li class="relative flex gap-5 lg:flex-col lg:items-center lg:gap-6 lg:text-center">
             {/* A line to the next number: down the side on phones, across on wide screens. */}
             {n < steps.length - 1 && (
-              <span class="absolute top-14 -bottom-8 left-6 w-px bg-line-strong lg:top-7 lg:-right-[calc(50%-4px)] lg:bottom-auto lg:left-[calc(50%+36px)] lg:h-px lg:w-auto" aria-hidden="true" />
+              <span class="absolute top-14 -bottom-8 left-6 w-px bg-line-strong lg:top-6 lg:-right-[calc(50%-4px)] lg:bottom-auto lg:left-[calc(50%+36px)] lg:h-px lg:w-auto" aria-hidden="true" />
             )}
-            <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent-fill font-display text-xl font-bold text-on-accent lg:size-14" aria-hidden="true">
+            <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent-fill font-display text-lg font-bold text-on-accent" aria-hidden="true">
               {n + 1}
             </span>
             <div class="flex flex-col gap-2">

@@ -17,7 +17,7 @@ import { contact, faqs, links } from "../../data/site";
     <div class="mx-auto flex w-full max-w-[800px] flex-col gap-2">
       {
         faqs.map((faq, n) => (
-          <details class="group rounded-3xl bg-panel shadow-card" open={n === 0} data-reveal style={`--reveal-delay: ${n * 60}ms`}>
+          <details class="group rounded-3xl bg-panel shadow-card" open={n === 0}>
             <summary class="flex cursor-pointer list-none items-center justify-between gap-6 p-6 text-left max-md:p-5 [&::-webkit-details-marker]:hidden">
               <span class="t-tab-title">{faq.q}</span>
               <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-accent/12 text-accent transition-transform duration-300 group-open:rotate-45">

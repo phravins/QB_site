@@ -3,10 +3,10 @@ import { Icon } from "astro-icon/components";
 import { avatarUrl, commitLabel, ordinal, profileUrl, splitName, type Contributor } from "../data/contributor-rules";
 
 /**
- * One step of the contributors staircase. Without a person it is the blank that
- * src/scripts/contributors.ts fills in the browser, through the data-part names.
- * --i, the step's place counted from 0, sets how far along the stairs it stands
- * (.step in global.css). Size and medal colour follow from the place too.
+ * One contributor's bar: name and photo on top, commits written up the bar. Without a
+ * person it is the blank that src/scripts/contributors.ts fills in the browser, through
+ * the data-part names. --i, the place counted from 0, sets the bar's height (.bar in
+ * global.css).
  */
 interface Props {
   person?: Contributor;
@@ -17,81 +17,68 @@ const { person, index = 0 } = Astro.props;
 const [head, tail] = person ? splitName(person.login) : ["", ""];
 ---
 
-<li class="step person" style={`--i: ${index}`} data-contributor>
-  <a href={person && profileUrl(person)} target="_blank" rel="noopener" class="step-slab">
-    <span class="rank" data-part="rank">{person && ordinal(index + 1)}</span>
-    <img
-      src={person && avatarUrl(person)}
-      alt=""
-      width="160"
-      height="160"
-      loading="lazy"
-      decoding="async"
-      referrerpolicy="no-referrer"
-      class="photo aspect-square shrink-0 rounded-full bg-raised"
-    />
-    <span class="step-text">
-      <span class="name font-display leading-tight font-semibold text-strong"><span data-part="name-head">{head}</span><span class="inline-flex max-w-full items-center gap-1 align-bottom"><span class="min-w-0 wrap-anywhere" data-part="name-tail">{tail}</span><span class="relative grid size-[1.15em] shrink-0 place-items-center" aria-hidden="true"><span class="absolute inset-[24%] rounded-full bg-white"></span><Icon name="heroicons:check-badge-20-solid" class="relative size-full text-tone-blue" is:inline /></span></span></span>
-      <span class="sr-only">, verified contributor, </span>
-      <span class="commits" data-part="commits">{person && commitLabel(person)}</span>
-      <span class="sr-only"> (opens in a new tab)</span>
+<li class="bar person" style={`--i: ${index}`} data-contributor>
+  <a href={person && profileUrl(person)} target="_blank" rel="noopener" class="bar-link">
+    <span class="bar-name"><span data-part="name-head">{head}</span><span class="tail"><span data-part="name-tail">{tail}</span><span class="tick" aria-hidden="true"><span class="absolute inset-[24%] rounded-full bg-white"></span><Icon name="heroicons:check-badge-20-solid" class="relative size-full text-tone-blue" is:inline /></span></span></span>
+    <span class="sr-only">, verified contributor, </span>
+    <span class="face">
+      <img
+        src={person && avatarUrl(person)}
+        alt=""
+        width="160"
+        height="160"
+        loading="lazy"
+        decoding="async"
+        referrerpolicy="no-referrer"
+        class="aspect-square w-full rounded-full bg-raised"
+      />
+      <span class="rank" data-part="rank">{person && ordinal(index + 1)}</span>
     </span>
+    <span class="sr-only">, </span>
+    <span class="bar-fill"><span class="bar-commits" data-part="commits">{person && commitLabel(person)}</span></span>
+    <span class="sr-only"> (opens in a new tab)</span>
   </a>
 </li>
 
 <style>
-  /* From 4th place on. The first three override it below. */
-  .person {
-    --medal: var(--qb-line-strong);
+  /* The end of the name and its tick stay together. */
+  .tail {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
   }
-  .photo {
-    width: 44px;
+  .tick {
+    position: relative;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 1.2em;
+    height: 1.2em;
   }
-  .name {
-    min-width: 0;
-    font-size: 15px;
+  .face {
+    position: relative;
+    width: min(100%, 48px);
+    margin-bottom: 12px;
   }
   .rank {
-    flex-shrink: 0;
-    width: 46px;
+    position: absolute;
+    bottom: -14px;
+    left: 50%;
+    translate: -50% 0;
     border-radius: 999px;
-    padding-block: 3px;
-    background-color: var(--qb-raised-2);
-    color: var(--qb-strong);
-    font-size: 13px;
-    line-height: 18px;
-    font-weight: 600;
-    text-align: center;
-  }
-  .commits {
-    flex-shrink: 0;
-    color: var(--qb-muted);
-    font-size: 14px;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-
-  .person:nth-child(-n + 3) .photo {
-    width: 60px;
-  }
-  .person:nth-child(-n + 3) .name {
-    font-size: 17px;
-  }
-  .person:nth-child(-n + 3) .commits {
-    color: var(--qb-strong);
-    font-weight: 600;
-  }
-  .person:nth-child(1) .photo {
-    width: 84px;
-  }
-  .person:nth-child(1) .name {
-    font-size: 20px;
-  }
-  .person:nth-child(1) .commits {
-    font-size: 17px;
+    padding: 1px 5px;
+    background-color: var(--medal, var(--qb-raised-2));
+    color: var(--on-medal, var(--qb-strong));
+    box-shadow: 0 0 0 2px var(--qb-page);
+    font-size: 10px;
+    line-height: 14px;
+    font-weight: 700;
   }
 
   /* Gold, silver and bronze. */
+  .person:nth-child(-n + 3) {
+    --on-medal: #27180a;
+  }
   .person:nth-child(1) {
     --medal: #fbbf24;
   }
@@ -101,65 +88,24 @@ const [head, tail] = person ? splitName(person.login) : ["", ""];
   .person:nth-child(3) {
     --medal: #e7a46b;
   }
-  .person:nth-child(-n + 3) .rank {
-    background-color: var(--medal);
-    color: #27180a;
+
+  @media (max-width: 1099px) {
+    /* The name is turned round as a whole; the tick turns back upright. */
+    .tick {
+      rotate: 180deg;
+    }
   }
 
-  @media (max-width: 767px) {
-    .photo {
-      width: 40px;
-    }
-    .name {
-      font-size: 14px;
+  @media (min-width: 768px) {
+    .face {
+      width: 56px;
+      margin-bottom: 6px;
     }
     .rank {
-      width: 40px;
+      bottom: -8px;
       font-size: 12px;
-    }
-    .commits {
-      font-size: 13px;
-    }
-    .person:nth-child(-n + 3) .photo {
-      width: 48px;
-    }
-    .person:nth-child(-n + 3) .name {
-      font-size: 15px;
-    }
-    .person:nth-child(1) .photo {
-      width: 60px;
-    }
-    .person:nth-child(1) .name {
-      font-size: 17px;
-    }
-    .person:nth-child(1) .commits {
-      font-size: 14px;
-    }
-  }
-
-  /* The narrowest phones: small enough that names stay on one line. */
-  @media (max-width: 359px) {
-    .photo {
-      width: 32px;
-    }
-    .rank {
-      width: 34px;
-      font-size: 11px;
-    }
-    .name {
-      font-size: 13px;
-    }
-    .person:nth-child(-n + 3) .photo {
-      width: 36px;
-    }
-    .person:nth-child(-n + 3) .name {
-      font-size: 14px;
-    }
-    .person:nth-child(1) .photo {
-      width: 44px;
-    }
-    .person:nth-child(1) .name {
-      font-size: 15px;
+      line-height: 16px;
+      padding-inline: 8px;
     }
   }
 </style>

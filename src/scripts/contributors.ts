@@ -39,7 +39,7 @@ function show(people: Contributor[]) {
   if (!list || people.length === 0 || next === shown) return;
   const cards = people.slice(0, MAX_SHOWN).flatMap((person, index) => card(person, index) ?? []);
   if (cards.length === 0) return;
-  // The "You?" step stays last, one below the final person.
+  // The "You?" bar stays last, one place after the final person.
   list.querySelectorAll("[data-contributor]").forEach((el) => el.remove());
   list.prepend(...cards);
   list.style.setProperty("--last", String(cards.length));

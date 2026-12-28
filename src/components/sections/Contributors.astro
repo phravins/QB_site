@@ -11,37 +11,34 @@ const people = buildContributors.slice(0, MAX_SHOWN);
 ---
 
 <section id="contributors" class="section-y" aria-labelledby="contributors-title">
-  <div class="wrap flex flex-col items-center gap-12 md:gap-16">
+  <div class="wrap flex flex-col items-center gap-8 md:gap-10">
     <SectionHeading id="contributors-title" eyebrow="Top contributors" icon="heroicons:trophy" title="The people" accent="building QuantumBilling.">
       Ranked by commits on GitHub. Send a pull request, and your name joins them.
     </SectionHeading>
 
-    <div class="flex w-full max-w-[1080px] flex-col items-center gap-10 md:gap-12">
-      <p class="inline-flex items-center gap-2.5 text-sm font-medium text-ink" data-reveal>
+    <div class="flex w-full max-w-[1136px] flex-col items-center gap-8">
+      <p class="inline-flex items-center gap-2.5 text-sm font-medium text-ink">
         <span class="live-dot" aria-hidden="true"></span>
         Live from GitHub
       </p>
       <ol
-        class="steps w-full"
+        class="bars w-full"
         style={`--last: ${people.length}`}
         aria-labelledby="contributors-title"
-        data-reveal="steps"
         data-contributors={links.contributorsApi}
         data-signature={signature}
       >
         {people.map((person, index) => <ContributorItem person={person} index={index} />)}
-        <li class="step" style="--i: var(--last)">
-          <a href={links.levelOneIssues} target="_blank" rel="noopener" class="step-slab step-open group">
+        <li class="bar bar-open" style="--i: var(--last)">
+          <a href={links.levelOneIssues} target="_blank" rel="noopener" class="bar-link">
+            <span class="bar-name">Your name</span>
             <span
-              class="flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-dashed border-line-strong text-[13px] font-medium text-muted transition-colors group-hover:border-accent group-hover:text-accent"
+              class="mb-1.5 flex aspect-square w-full max-w-14 items-center justify-center rounded-full border-2 border-dashed border-line-strong text-[10px] font-medium text-muted md:text-[13px]"
             >
               You?
             </span>
-            <span class="step-text">
-              <span class="font-display text-[15px] leading-tight font-semibold text-strong">Your name here</span>
-              <span class="text-sm text-accent">Pick a first issue</span>
-              <span class="sr-only">(opens in a new tab)</span>
-            </span>
+            <span class="bar-fill"><span class="bar-commits">Join in</span></span>
+            <span class="sr-only">: pick a first issue (opens in a new tab)</span>
           </a>
         </li>
       </ol>

@@ -132,7 +132,7 @@ export const featurePanels: ReadonlyArray<{
     body: "CGST, SGST or IGST, worked out from the place of supply, in numbered series you control. Send a PDF or a public link.",
     link: { label: "Read the business guide", href: links.businessGuide },
     shot: "invoice",
-    alt: "A paid GST tax invoice in QuantumBilling, with its tax breakdown and a demo IRN banner",
+    alt: "A GST tax invoice in QuantumBilling, with its line items and a demo IRN banner",
   },
   {
     title: "E-way bills",

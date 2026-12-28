@@ -20,7 +20,7 @@ const MAINTAINER = "phravins";
  */
 const AUTOMATED_IDS: ReadonlySet<number> = new Set([81847, 326739730]);
 
-/** The pyramid stays readable up to this many people; the total below it counts everyone. */
+/** The staircase stays readable up to this many people; the total below it counts everyone. */
 export const MAX_SHOWN = 21;
 
 /** Turns GitHub's answer into a ranking, most commits first, without the accounts above. */

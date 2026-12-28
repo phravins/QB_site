@@ -834,9 +834,88 @@ html.js .tablet {
 /* ---- Scroll reveal (only when JavaScript is running) --------------------- */
 
 /*
+ * A staircase going down to the right, one list item per step. Each step has
+ * its place in --i, and the list has the last step's place in --last.
+ */
+.steps {
+  --step-w: calc(100% - 60px);
+}
+
+.step {
+  width: var(--step-w);
+  margin-left: calc((100% - var(--step-w)) * var(--i) / var(--last));
+}
+
+.step-slab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 3px solid var(--medal, var(--qb-line-strong));
+  border-radius: 6px 14px;
+  background: linear-gradient(to bottom, var(--qb-raised), var(--qb-panel));
+  padding: 11px 14px 11px 10px;
+  box-shadow:
+    inset 0 0 0 1px var(--qb-line),
+    0 18px 30px -18px rgb(0 0 0 / 0.45);
+  transition:
+    border-color 0.2s ease,
+    translate 0.2s ease;
+}
+
+.step-slab:hover {
+  translate: 6px 0;
+  border-top-color: var(--medal, var(--qb-accent));
+}
+
+/* The free step, for whoever comes next. */
+.step-open {
+  border: 2px dashed var(--qb-line-strong);
+  background: none;
+  box-shadow: none;
+}
+
+.step-text {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+@media (max-width: 359px) {
+  .steps {
+    --step-w: calc(100% - 26px);
+  }
+
+  .step-slab {
+    gap: 8px;
+  }
+}
+
+@media (min-width: 48rem) {
+  .steps {
+    --step-w: 500px;
+  }
+
+  .step-slab {
+    gap: 16px;
+    padding: 12px 22px 12px 16px;
+  }
+
+  .step-text {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+}
+
+/*
  * One second, easing out. data-reveal="up" (the default) rises 100px,
- * "left" and "right" slide in 100px from that side, and "roll" raises the
- * letters of a SplitText title one after another.
+ * "left" and "right" slide in 100px from that side, "roll" raises the
+ * letters of a SplitText title one after another, and "steps" sets down the
+ * steps of the contributors staircase from the top.
  */
 html.js [data-reveal] {
   opacity: 0;
@@ -870,6 +949,25 @@ html.js [data-reveal="roll"].is-visible .split-letter {
   transform: none;
 }
 
+html.js [data-reveal="steps"] {
+  opacity: 1;
+  transform: none;
+}
+
+html.js [data-reveal="steps"] > .step {
+  opacity: 0;
+  transform: translate3d(-32px, -24px, 0);
+  transition:
+    opacity 0.6s var(--ease-out-quart),
+    transform 0.6s var(--ease-out-quart);
+  transition-delay: calc(var(--i) * 90ms);
+}
+
+html.js [data-reveal="steps"].is-visible > .step {
+  opacity: 1;
+  transform: none;
+}
+
 html.js [data-reveal].is-visible {
   opacity: 1;
   transform: none;
@@ -887,7 +985,9 @@ html.js [data-reveal].is-visible {
   }
 
   html.js [data-reveal="roll"] .split-letter,
+  html.js [data-reveal="steps"] > .step,
   html.js .tablet {
+    opacity: 1;
     transform: none;
     transition: none;
   }

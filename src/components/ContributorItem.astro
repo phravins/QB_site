@@ -3,9 +3,10 @@ import { Icon } from "astro-icon/components";
 import { avatarUrl, commitLabel, ordinal, profileUrl, splitName, type Contributor } from "../data/contributor-rules";
 
 /**
- * One person in the contributors pyramid. Without a person it is the blank that
+ * One step of the contributors staircase. Without a person it is the blank that
  * src/scripts/contributors.ts fills in the browser, through the data-part names.
- * Size, row and medal colour depend only on the item's place in the list.
+ * --i, the step's place counted from 0, sets how far along the stairs it stands
+ * (.step in global.css). Size and medal colour follow from the place too.
  */
 interface Props {
   person?: Contributor;
@@ -16,110 +17,149 @@ const { person, index = 0 } = Astro.props;
 const [head, tail] = person ? splitName(person.login) : ["", ""];
 ---
 
-<li class="person" data-contributor>
-  <a href={person && profileUrl(person)} target="_blank" rel="noopener" class="group flex max-w-full min-w-0 flex-col items-center text-center">
-    <span class="photo relative block shrink-0 transition-transform duration-200 group-hover:-translate-y-1">
-      <img
-        src={person && avatarUrl(person)}
-        alt=""
-        width="160"
-        height="160"
-        loading="lazy"
-        decoding="async"
-        referrerpolicy="no-referrer"
-        class="aspect-square w-full rounded-full border-4 border-panel bg-raised shadow-ring"
-      />
-      <span class="rank absolute -bottom-2.5 left-1/2 -translate-x-1/2 rounded-full px-2.5 py-0.5 text-xs leading-4 font-semibold ring-2 ring-page" data-part="rank">{person && ordinal(index + 1)}</span>
+<li class="step person" style={`--i: ${index}`} data-contributor>
+  <a href={person && profileUrl(person)} target="_blank" rel="noopener" class="step-slab">
+    <span class="rank" data-part="rank">{person && ordinal(index + 1)}</span>
+    <img
+      src={person && avatarUrl(person)}
+      alt=""
+      width="160"
+      height="160"
+      loading="lazy"
+      decoding="async"
+      referrerpolicy="no-referrer"
+      class="photo aspect-square shrink-0 rounded-full bg-raised"
+    />
+    <span class="step-text">
+      <span class="name font-display leading-tight font-semibold text-strong"><span data-part="name-head">{head}</span><span class="inline-flex max-w-full items-center gap-1 align-bottom"><span class="min-w-0 wrap-anywhere" data-part="name-tail">{tail}</span><span class="relative grid size-[1.15em] shrink-0 place-items-center" aria-hidden="true"><span class="absolute inset-[24%] rounded-full bg-white"></span><Icon name="heroicons:check-badge-20-solid" class="relative size-full text-tone-blue" is:inline /></span></span></span>
+      <span class="sr-only">, verified contributor, </span>
+      <span class="commits" data-part="commits">{person && commitLabel(person)}</span>
+      <span class="sr-only"> (opens in a new tab)</span>
     </span>
-    <span class="name mt-5 max-w-full font-display leading-tight font-semibold break-words text-strong"><span data-part="name-head">{head}</span><span class="inline-flex max-w-full items-center gap-1 align-bottom"><span class="min-w-0 wrap-anywhere" data-part="name-tail">{tail}</span><span class="relative grid size-[1.15em] shrink-0 place-items-center" aria-hidden="true"><span class="absolute inset-[24%] rounded-full bg-white"></span><Icon name="heroicons:check-badge-20-solid" class="relative size-full text-tone-blue" is:inline /></span></span></span>
-    <span class="mt-1 text-[13px] text-muted" data-part="commits">{person && commitLabel(person)}</span>
-    <span class="sr-only">, verified contributor (opens in a new tab)</span>
   </a>
 </li>
 
 <style>
-  /* From 7th place on. Earlier places override it below. */
+  /* From 4th place on. The first three override it below. */
   .person {
-    display: flex;
-    justify-content: center;
-    min-width: 0;
-    padding-inline: 4px;
-    flex-basis: 25%;
+    --medal: var(--qb-line-strong);
   }
   .photo {
-    width: 64px;
+    width: 44px;
   }
   .name {
-    font-size: 13px;
-  }
-  .rank {
-    background-color: var(--qb-raised-2);
-    color: var(--qb-strong);
-  }
-
-  .person:nth-child(-n + 6) {
-    flex-basis: 33.333%;
-  }
-  .person:nth-child(-n + 6) .photo {
-    width: 84px;
-  }
-  .person:nth-child(-n + 6) .name {
+    min-width: 0;
     font-size: 15px;
   }
-
-  .person:nth-child(-n + 3) {
-    flex-basis: 50%;
+  .rank {
+    flex-shrink: 0;
+    width: 46px;
+    border-radius: 999px;
+    padding-block: 3px;
+    background-color: var(--qb-raised-2);
+    color: var(--qb-strong);
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 600;
+    text-align: center;
   }
+  .commits {
+    flex-shrink: 0;
+    color: var(--qb-muted);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
   .person:nth-child(-n + 3) .photo {
-    width: 112px;
+    width: 60px;
   }
-
-  .person:nth-child(1) {
-    flex-basis: 100%;
+  .person:nth-child(-n + 3) .name {
+    font-size: 17px;
+  }
+  .person:nth-child(-n + 3) .commits {
+    color: var(--qb-strong);
+    font-weight: 600;
   }
   .person:nth-child(1) .photo {
-    width: 160px;
+    width: 84px;
   }
   .person:nth-child(1) .name {
     font-size: 20px;
   }
+  .person:nth-child(1) .commits {
+    font-size: 17px;
+  }
 
   /* Gold, silver and bronze. */
-  .person:nth-child(1) .rank {
-    background-color: #fbbf24;
-    color: #451a03;
+  .person:nth-child(1) {
+    --medal: #fbbf24;
   }
-  .person:nth-child(2) .rank {
-    background-color: #d4d4d8;
-    color: #18181b;
+  .person:nth-child(2) {
+    --medal: #d4d4d8;
   }
-  .person:nth-child(3) .rank {
-    background-color: #e7a46b;
-    color: #431407;
+  .person:nth-child(3) {
+    --medal: #e7a46b;
+  }
+  .person:nth-child(-n + 3) .rank {
+    background-color: var(--medal);
+    color: #27180a;
   }
 
   @media (max-width: 767px) {
-    /* Two to a row: three would run long names into each other. */
-    .person:nth-child(n + 4) {
-      flex-basis: 50%;
+    .photo {
+      width: 40px;
     }
-    .person:nth-child(1) .photo {
-      width: 128px;
+    .name {
+      font-size: 14px;
     }
-    .person:nth-child(n + 2) .photo {
-      width: 88px;
+    .rank {
+      width: 40px;
+      font-size: 12px;
     }
-    .person:nth-child(n + 4) .photo {
-      width: 72px;
-    }
-    .person:nth-child(n + 4) .name {
+    .commits {
       font-size: 13px;
     }
-    .person:nth-child(n + 6) .photo {
-      width: 64px;
+    .person:nth-child(-n + 3) .photo {
+      width: 48px;
     }
-    .person:nth-child(n + 8) .photo {
-      width: 56px;
+    .person:nth-child(-n + 3) .name {
+      font-size: 15px;
+    }
+    .person:nth-child(1) .photo {
+      width: 60px;
+    }
+    .person:nth-child(1) .name {
+      font-size: 17px;
+    }
+    .person:nth-child(1) .commits {
+      font-size: 14px;
+    }
+  }
+
+  /* The narrowest phones: small enough that names stay on one line. */
+  @media (max-width: 359px) {
+    .photo {
+      width: 32px;
+    }
+    .rank {
+      width: 34px;
+      font-size: 11px;
+    }
+    .name {
+      font-size: 13px;
+    }
+    .person:nth-child(-n + 3) .photo {
+      width: 36px;
+    }
+    .person:nth-child(-n + 3) .name {
+      font-size: 14px;
+    }
+    .person:nth-child(1) .photo {
+      width: 44px;
+    }
+    .person:nth-child(1) .name {
+      font-size: 15px;
     }
   }
 </style>

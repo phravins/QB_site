@@ -23,6 +23,7 @@ function card(person: Contributor, index: number): Node | null {
     const el = item.querySelector(`[data-part="${part}"]`);
     if (el) el.textContent = text;
   };
+  item.querySelector<HTMLElement>("[data-contributor]")?.style.setProperty("--i", String(index));
   const [head, tail] = splitName(person.login);
   set("rank", ordinal(index + 1));
   set("name-head", head);
@@ -38,9 +39,10 @@ function show(people: Contributor[]) {
   if (!list || people.length === 0 || next === shown) return;
   const cards = people.slice(0, MAX_SHOWN).flatMap((person, index) => card(person, index) ?? []);
   if (cards.length === 0) return;
-  // The "You?" circle stays last.
+  // The "You?" step stays last, one below the final person.
   list.querySelectorAll("[data-contributor]").forEach((el) => el.remove());
   list.prepend(...cards);
+  list.style.setProperty("--last", String(cards.length));
   document.querySelectorAll("[data-contributor-count]").forEach((el) => (el.textContent = String(people.length)));
   shown = next;
 }

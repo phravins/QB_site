@@ -18,7 +18,7 @@ const rows = [chips.slice(0, 3), chips.slice(3)];
   <div class="tex-hero-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
 
   <div class="wrap relative flex flex-col items-center gap-10 md:gap-14">
-    <h2 id="every-title" class="t-shout order-2 text-center">
+    <h2 id="every-title" class="t-shout order-2 text-center" data-rise>
       <span class="block text-[var(--qb-accent-dim)]">Every</span>{" "}
       <span class="block text-accent">contribution</span>{" "}
       <span class="block text-[var(--qb-accent-dim)]">counts</span>
@@ -26,7 +26,7 @@ const rows = [chips.slice(0, 3), chips.slice(3)];
 
     {
       rows.map((row, r) => (
-        <ul class:list={["flex flex-wrap justify-center gap-3 md:gap-10", r === 0 ? "order-1" : "order-3"]}>
+        <ul class:list={["flex flex-wrap justify-center gap-3 md:gap-10", r === 0 ? "order-1" : "order-3"]} data-rise>
           {row.map(({ label, tilt, way }) => {
             const external = /^https?:\/\//.test(way.href);
             return (

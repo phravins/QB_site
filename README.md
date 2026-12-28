@@ -92,9 +92,9 @@ Icons are [Heroicons](https://heroicons.com) and [Simple Icons](https://simpleic
 ### Accessibility and motion
 
 - Sliding rows pause on hover and on keyboard focus. Their repeated copies are hidden from screen readers and the keyboard.
-- Nothing moves in or changes because of scrolling.
+- Three things on the home page follow the scroll ([`src/scripts/scroll-effects.ts`](src/scripts/scroll-effects.ts)): the dashboard in the hero stands up, the sentence below it colours in letter by letter, and "Every contribution counts" rises into view. Everything else stays still.
 - The demo opens in a native `<dialog>`. Esc closes it, and focus goes back to the button that opened it.
-- With *reduce motion* turned on in the operating system, nothing animates. The silk stands still, the rows stop sliding, and the video does not autoplay.
+- With *reduce motion* turned on in the operating system, nothing animates. The silk stands still, the scroll effects show finished, the rows stop sliding, and the video does not autoplay.
 
 ## Deploying
 

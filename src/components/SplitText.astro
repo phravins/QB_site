@@ -1,0 +1,26 @@
+---
+/**
+ * Text set letter by letter, so scroll-effects.ts can colour each one. Screen readers get
+ * the whole text once and skip the letters. Words never break in the middle.
+ */
+interface Props {
+  text: string;
+}
+
+const words = Astro.props.text.split(" ");
+---
+
+<span class="sr-only">{Astro.props.text}</span>
+<span aria-hidden="true">
+  {
+    words.map((word) => (
+      <>
+        <span class="inline-block whitespace-nowrap">
+          {[...word].map((letter) => (
+            <span class="split-letter">{letter}</span>
+          ))}
+        </span>{" "}
+      </>
+    ))
+  }
+</span>

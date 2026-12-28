@@ -77,6 +77,7 @@
   --qb-accent-fill: #0ba5ec;
   --qb-accent-hover: #36bff6;
   --qb-on-accent: #03131d;
+  --qb-unlit: #3f3f3f;
 
   --qb-shadow-card: 0 0 0 1px rgb(255 255 255 / 0.07), 0 2px 4px rgb(0 0 0 / 0.5);
   --qb-shadow-ring: 0 0 0 1px rgb(255 255 255 / 0.08), 0 2px 3px rgb(0 0 0 / 0.4), 0 24px 68px rgb(0 0 0 / 0.35);
@@ -109,6 +110,7 @@
   --qb-accent-fill: #026aa2;
   --qb-accent-hover: #065986;
   --qb-on-accent: #ffffff;
+  --qb-unlit: #cfd3da;
 
   --qb-shadow-card: 0 0 0.5px 0.5px rgb(0 0 0 / 0.2), 0 1px 1px -0.5px rgb(0 0 0 / 0.08), 0 2px 4px rgb(0 0 0 / 0.1);
   --qb-shadow-ring:
@@ -774,6 +776,41 @@ html.js .hero-in {
 
 .glow {
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--qb-accent) 45%, transparent), 0 0 28px color-mix(in srgb, var(--qb-accent) 40%, transparent);
+}
+
+/* ---- Scroll effects (scroll-effects.ts) ---------------------------------- */
+
+/* Only with JavaScript and without reduced motion; otherwise all three show finished. */
+@media (prefers-reduced-motion: no-preference) {
+  /* The tablet lies back at the top of the page and stands up as it scrolls. */
+  html.js .tablet {
+    transform-origin: 50% 100%;
+    transform: perspective(1500px) rotateX(calc(var(--tilt, 1) * 24deg)) scale(calc(1 - var(--tilt, 1) * 0.05));
+  }
+
+  /* The statement colours in letter by letter. */
+  html.js [data-light-up] .split-letter {
+    color: var(--qb-unlit);
+    transition: color 0.25s;
+  }
+
+  html.js [data-light-up] .split-letter.is-lit {
+    color: var(--qb-strong);
+  }
+
+  /* "Every contribution counts" and its chips rise into view once. */
+  html.js [data-rise] {
+    opacity: 0;
+    transform: translate3d(0, 100px, 0);
+    transition:
+      opacity 1s var(--ease-out-quart),
+      transform 1s var(--ease-out-quart);
+  }
+
+  html.js [data-rise].is-visible {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ---- Contributor bars ---------------------------------------------------- */
